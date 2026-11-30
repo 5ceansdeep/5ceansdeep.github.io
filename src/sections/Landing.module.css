@@ -18,7 +18,7 @@
   bottom: 2vh;
   z-index: 3;
   margin: 0;
-  font: 400 min(21vw, 34vh) / 0.82 'Instrument Serif', serif;
+  font: 400 min(27vw, 43vh) / 0.8 'Instrument Serif', serif;
   letter-spacing: -0.01em;
   text-transform: uppercase;
   color: var(--accent);
