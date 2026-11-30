@@ -1,8 +1,8 @@
 // 팔레트 목록·저장. 색 값 자체는 src/index.css의 [data-palette='…'] 블록
 export const PALETTES = [
-  { id: 'bud', label: 'Dark Blue' },
-  { id: 'acid', label: 'Acid' },
-  { id: 'aubergine', label: 'Aubergine' },
+  { id: 'blue', label: 'Dark Blue' },
+  { id: 'cream', label: 'White Chocolate' },
+  { id: 'bud', label: 'June Bud' },
 ] as const
 
 const KEY = 'palette'
@@ -17,6 +17,6 @@ export function initPalette() {
   let saved: string | null = null
   try { saved = localStorage.getItem(KEY) } catch { /* 무시 */ }
   const id = new URLSearchParams(location.search).get('palette') ?? saved
-  // 목록에서 빠진 팔레트(예전 기본 oxblood)를 기억한 방문자는 기본값으로
+  // 목록에서 빠진 예전 팔레트를 기억한 방문자는 기본값으로
   if (id && PALETTES.some((p) => p.id === id)) document.documentElement.dataset.palette = id
 }

@@ -11,61 +11,51 @@
    --ink     본문 글자            --muted   보조 글자
    --line    구분선               --strap   3D 사원증 끈 색 */
 :root,
-[data-palette='bud'] { /* 기본. Dark Blue #1A0089 + June Bud #B8CE52, White Chocolate #FFF3D6 종이 */
-  --paper: #fff3d6;
-  --paper-2: #f7e8c4;
-  --sky: #e2eaa6;
-  --accent: #1a0089;
+/* 테마 3개: 보내 준 색 조합 그대로. 바탕색 / 글자색
+   --surface  카드 바탕(흰 카드 자리)   --on-accent accent 위 글자   --on-pop pop 위 글자 */
+[data-palette='blue'] { /* Dark Blue #1A0089 바탕 + White Chocolate #FFF3D6 글자 (기본) */
+  --paper: #1a0089;
+  --paper-2: #16007a;
+  --sky: #3a20b8;
+  --accent: #fff3d6;
   --pop: #b8ce52;
-  --ink: #140c3a;
-  --muted: #6c6580;
-  --line: #eadcb8;
-  --strap: #1a0089;
+  --ink: #fff3d6;
+  --muted: #b5addf;
+  --line: #4532ad;
+  --strap: #fff3d6;
+  --surface: #2611a0;
+  --on-accent: #1a0089;
+  --on-pop: #1a0089;
 }
 
-[data-palette='oxblood'] { /* 옥스블러드 + 머스터드, 본(bone) 종이. 에르메스 가죽·에디토리얼 잡지 */
-  --paper: #f4efe6;
-  --paper-2: #ece4d6;
-  --sky: #e8cdbd;
-  --accent: #6b1424;
-  --pop: #f0b429;
-  --ink: #1f1412;
-  --muted: #7a6760;
-  --line: #ddd0c0;
-  --strap: #4a0d18;
+[data-palette='cream'] { /* White Chocolate #FFF3D6 바탕 + 검은 글자 */
+  --paper: #fff3d6;
+  --paper-2: #f7e8c4;
+  --sky: #efe0b6;
+  --accent: #1c1a17;
+  --pop: #b8ce52;
+  --ink: #1c1a17;
+  --muted: #6e6455;
+  --line: #e6d6ae;
+  --strap: #1c1a17;
+  --surface: #fffaf0;
+  --on-accent: #fff3d6;
+  --on-pop: #1c1a17;
 }
-[data-palette='acid'] { /* 딥 포레스트 + 애시드 라임. 로빈후드·검로드 */
-  --paper: #f3f2ea;
-  --paper-2: #e9e8dc;
-  --sky: #dcef8a;
-  --accent: #16402a;
-  --pop: #c8f03c;
-  --ink: #0f1f16;
-  --muted: #5f6b60;
-  --line: #d6d8c6;
-  --strap: #16402a;
-}
-[data-palette='aubergine'] { /* 가지색 + 민트 */
-  --paper: #f4f1f5;
-  --paper-2: #ebe5ee;
-  --sky: #d8cbe3;
-  --accent: #3d1d4f;
-  --pop: #8fe3c4;
-  --ink: #1b1022;
-  --muted: #6d6175;
-  --line: #ddd3e3;
-  --strap: #2c1438;
-}
-[data-palette='klein'] { /* 이브 클라인 블루 + 시그널 오렌지 (예전 기본) */
-  --paper: #eef3fb;
-  --paper-2: #e3eaf7;
-  --sky: #a9c2f0;
-  --accent: #1a2cff;
-  --pop: #ff8a5c;
-  --ink: #0c0f2e;
-  --muted: #5d6585;
-  --line: #cfd7e8;
-  --strap: #172463;
+
+[data-palette='bud'] { /* June Bud #B8CE52 바탕 + 검은 글자 */
+  --paper: #b8ce52;
+  --paper-2: #adc447;
+  --sky: #cfe07c;
+  --accent: #1c1f0e;
+  --pop: #fff3d6;
+  --ink: #1c1f0e;
+  --muted: #4d5626;
+  --line: #9db23e;
+  --strap: #1c1f0e;
+  --surface: #fff3d6;
+  --on-accent: #b8ce52;
+  --on-pop: #1c1f0e;
 }
 
 :root {
