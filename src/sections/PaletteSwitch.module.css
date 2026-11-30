@@ -18,14 +18,14 @@
   letter-spacing: 0.06em;
   color: var(--muted);
 }
-/* 왼쪽 위 = 메인 색, 오른쪽 아래 = 두 번째 포인트 색 */
+/* 왼쪽 위 = 바탕색, 오른쪽 아래 = 글자색 */
 .swatch {
   width: 22px;
   height: 22px;
   padding: 0;
   border: 2px solid transparent;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--accent) 50%, var(--pop) 50%);
+  background: linear-gradient(135deg, var(--paper) 50%, var(--accent) 50%); /* 바탕 + 글자 조합 */
   background-clip: padding-box;
   cursor: pointer;
   transition: scale 0.15s;

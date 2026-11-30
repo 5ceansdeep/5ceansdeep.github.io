@@ -35,7 +35,7 @@
   position: sticky;
   top: 48px;
   padding: 44px 23px 18px;
-  background: #fff;
+  background: var(--surface);
   border-radius: 5px;
   box-shadow: 13px 5px 21.7px color-mix(in srgb, var(--ink) 22%, transparent);
 }
@@ -72,8 +72,8 @@
   color: var(--accent);
   transition: background 0.15s, color 0.15s;
 }
-.btn:hover { background: var(--accent); color: #fff; }
-.btn.primary { background: var(--accent); color: #fff; }
+.btn:hover { background: var(--accent); color: var(--on-accent); }
+.btn.primary { background: var(--accent); color: var(--on-accent); }
 
 /* ── 상세 ── */
 .tagsHead { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
@@ -86,15 +86,15 @@
   padding: 8px 14px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: color-mix(in srgb, #fff 55%, transparent);
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
   font: 14px/1 var(--type);
   letter-spacing: 0.03em;
   color: var(--ink);
   cursor: pointer;
   transition: background 0.15s, border-color 0.15s, color 0.15s;
 }
-.tag:hover { background: var(--pop); border-color: var(--pop); }
-.tag[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.tag:hover { background: var(--pop); border-color: var(--pop); color: var(--on-pop); }
+.tag[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .tag.plain { border-style: dashed; background: transparent; color: var(--muted); cursor: default; }
 
 /* 구현 목록: 한 줄 핵심어를 2열로. 태그를 고르면 해당 줄에 형광펜, 나머지는 흐리게 */
@@ -117,6 +117,7 @@
 .picking li.on { opacity: 1; }
 .picking li.on span {
   background: linear-gradient(transparent 50%, color-mix(in srgb, var(--pop) 75%, transparent) 50%);
+  color: var(--on-pop);
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
@@ -147,7 +148,7 @@
   display: flex;
   flex-direction: column;
   padding: 20px 20px 16px;
-  background: color-mix(in srgb, #fff 65%, transparent);
+  background: color-mix(in srgb, var(--surface) 65%, transparent);
   border: 1px solid var(--line);
   border-radius: 5px;
 }

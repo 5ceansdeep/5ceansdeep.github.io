@@ -18,7 +18,7 @@
   bottom: 2vh;
   z-index: 3;
   margin: 0;
-  font: 400 min(27vw, 43vh) / 0.8 'Instrument Serif', serif;
+  font: 400 min(23vw, 43vh) / 0.8 'Instrument Serif', serif; /* 가로 한도 23vw, 세로 한도 43vh */
   letter-spacing: -0.01em;
   text-transform: uppercase;
   color: var(--accent);
@@ -45,8 +45,8 @@
 }
 .tl { top: 28px; left: 32px; }
 .tr { top: 28px; right: 32px; }
-.br { bottom: 76px; right: 32px; /* 아래는 Color 버튼 자리 */ color: #fff; text-shadow: 0 1px 6px color-mix(in srgb, var(--accent) 40%, transparent); }
-.hint { top: 60%; left: calc(50% + 150px); padding: 5px 8px; background: var(--pop); color: var(--ink); }
+.br { bottom: 76px; right: 32px; /* 아래는 Color 버튼 자리 */ }
+.hint { top: 60%; left: calc(50% + 150px); padding: 5px 8px; background: var(--pop); color: var(--on-pop); }
 
 .srOnly {
   position: absolute;
