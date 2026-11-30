@@ -13,49 +13,49 @@
 :root,
 /* 테마 3개: 보내 준 색 조합 그대로. 바탕색 / 글자색
    --surface  카드 바탕(흰 카드 자리)   --on-accent accent 위 글자   --on-pop pop 위 글자 */
-[data-palette='blue'] { /* Dark Blue #1A0089 바탕 + White Chocolate #FFF3D6 글자 (기본) */
-  --paper: #1a0089;
-  --paper-2: #16007a;
-  --sky: #3a20b8;
-  --accent: #fff3d6;
-  --pop: #b8ce52;
-  --ink: #fff3d6;
-  --muted: #b5addf;
-  --line: #4532ad;
-  --strap: #fff3d6;
-  --surface: #2611a0;
-  --on-accent: #1a0089;
-  --on-pop: #1a0089;
+[data-palette='blue'] { /* Dark Blue 계열, 눈 피로 줄이려고 채도 낮춤 */
+  --paper: #1d1a52;
+  --paper-2: #19164a;
+  --sky: #2c2870;
+  --accent: #efe6d2;
+  --pop: #a6b35e;
+  --ink: #e6ddc9;
+  --muted: #a49fc4;
+  --line: #34306b;
+  --strap: #efe6d2;
+  --surface: #231f5e;
+  --on-accent: #1d1a52;
+  --on-pop: #1d1a52;
 }
 
-[data-palette='bean'] { /* Black Bean #081910 바탕 + 형광 초록 제목 #12F004, 연두 본문 #72D152 */
-  --paper: #081910;
-  --paper-2: #0b2016;
-  --sky: #123d1f;
-  --accent: #12f004;
-  --pop: #12f004;
-  --ink: #72d152;
-  --muted: #7ba56b;
-  --line: #1f3d29;
-  --strap: #72d152;
-  --surface: #0f2a1b;
-  --on-accent: #081910;
-  --on-pop: #081910;
+[data-palette='bean'] { /* Black Bean 계열, 형광 초록을 차분한 초록으로 */
+  --paper: #0c1a13;
+  --paper-2: #0f1f17;
+  --sky: #16301f;
+  --accent: #8fd47a;
+  --pop: #7cc466;
+  --ink: #b5cfa8;
+  --muted: #7e9a74;
+  --line: #213a2a;
+  --strap: #8fd47a;
+  --surface: #12261b;
+  --on-accent: #0c1a13;
+  --on-pop: #0c1a13;
 }
 
-[data-palette='orange'] { /* 주황 #F45B0F 바탕 + 크림 글자 #F8EAD0, 파랑 포인트 #1D94F8 */
-  --paper: #f45b0f;
-  --paper-2: #ec540a;
-  --sky: #ff7d36;
-  --accent: #f8ead0;
-  --pop: #1d94f8;
-  --ink: #f8ead0;
-  --muted: #ffd3b0;
-  --line: #f8864a;
-  --strap: #1d94f8;
-  --surface: #e04f07;
-  --on-accent: #f45b0f;
-  --on-pop: #f8ead0;
+[data-palette='orange'] { /* 주황 계열, 바탕을 탄 주황으로 낮춤 */
+  --paper: #9c4522;
+  --paper-2: #923f1f;
+  --sky: #ab5430;
+  --accent: #f3e6d0;
+  --pop: #2f6ea8;
+  --ink: #f0e2cb;
+  --muted: #f0c9aa;
+  --line: #b0603d;
+  --strap: #2f6ea8;
+  --surface: #8c3d1d;
+  --on-accent: #9c4522;
+  --on-pop: #f3e6d0;
 }
 
 :root {
