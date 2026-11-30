@@ -11,6 +11,18 @@
    --ink     본문 글자            --muted   보조 글자
    --line    구분선               --strap   3D 사원증 끈 색 */
 :root,
+[data-palette='bud'] { /* 기본. Dark Blue #1A0089 + June Bud #B8CE52, White Chocolate #FFF3D6 종이 */
+  --paper: #fff3d6;
+  --paper-2: #f7e8c4;
+  --sky: #e2eaa6;
+  --accent: #1a0089;
+  --pop: #b8ce52;
+  --ink: #140c3a;
+  --muted: #6c6580;
+  --line: #eadcb8;
+  --strap: #1a0089;
+}
+
 [data-palette='oxblood'] { /* 옥스블러드 + 머스터드, 본(bone) 종이. 에르메스 가죽·에디토리얼 잡지 */
   --paper: #f4efe6;
   --paper-2: #ece4d6;
