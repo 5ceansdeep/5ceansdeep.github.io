@@ -115,7 +115,9 @@
   box-decoration-break: clone;
 }
 
-.case { margin-top: 40px; }
+.casesHead { margin-top: 48px; }
+.case { margin-top: 20px; }
+.case + .case { margin-top: 40px; }
 .caseTitle { margin: 0; font: 800 clamp(22px, 2.6vw, 30px) / 1.15 var(--display); letter-spacing: -0.02em; color: var(--ink); }
 .caseBody { margin: 14px 0 0; }
 .caseBody div { display: grid; grid-template-columns: 88px 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }

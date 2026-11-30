@@ -58,4 +58,6 @@
 
 @media (max-width: 700px) {
   .hint { display: none; }
+  .br { display: none; } /* 폰에선 이름과 Color 버튼에 겹침 */
+  .name { bottom: 72px; } /* Color 버튼(오른쪽 아래 고정) 위로 */
 }

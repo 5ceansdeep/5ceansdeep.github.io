@@ -8,14 +8,14 @@ export default function Projects() {
   const list = useRef<HTMLOListElement>(null)
   const [seen, setSeen] = useState(false)
 
-  // 화면에 들어오면 카드가 올라옴 (한 번만)
+  // 목록 윗부분이 화면에 들어오면 카드가 올라옴 (한 번만). 비율로 재면 모바일처럼 목록이 길 때 끝까지 안 나타남
   useEffect(() => {
     const io = new IntersectionObserver(([e]) => {
       if (e.isIntersecting) {
         setSeen(true)
         io.disconnect()
       }
-    }, { threshold: 0.15 })
+    }, { rootMargin: '0px 0px -15% 0px' })
     io.observe(list.current!)
     return () => io.disconnect()
   }, [])
@@ -77,11 +77,13 @@ function Entry({ p, i }: { p: Project; i: number }) {
           ))}
         </ul>
 
+        {p.cases.length > 0 && <p className={`${s.label} ${s.casesHead}`}>TROUBLESHOOTING</p>}
         {p.cases.map((c) => (
           <section key={c.title} className={s.case}>
             <h4 className={s.caseTitle}>{c.title}</h4>
             <dl className={s.caseBody}>
               <div><dt>PROBLEM</dt><dd>{c.problem}</dd></div>
+              <div><dt>CAUSE</dt><dd>{c.cause}</dd></div>
               <div><dt>SOLUTION</dt><dd>{c.solution}</dd></div>
               <div><dt>RESULT</dt><dd className={s.result}>{c.result}</dd></div>
             </dl>
