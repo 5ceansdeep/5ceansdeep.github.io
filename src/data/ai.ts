@@ -41,7 +41,7 @@ export const aiCases: AiCase[] = [
     where: 'CABINET',
     title: '서비스 안에 LLM 넣기',
     points: [
-      'Gemini로 편지를 곡 설명 형식으로 풀어 쓰고 임베딩해 861곡 중 30곡을 고른 뒤, LLM으로 재정렬',
+      'Gemini로 편지를 곡 설명 형식으로 풀어 쓰고 임베딩해 869곡 중 30곡을 고른 뒤, LLM으로 재정렬',
       '평가 세트로 재현율을 재며 개선하고, 수치가 떨어진 시도 3건은 되돌림 (곡 풀 평균 보정 43% → 68%)',
     ],
     tools: ['Gemini API', '임베딩', 'LLM 재정렬'],
