@@ -28,34 +28,34 @@
   --on-pop: #1a0089;
 }
 
-[data-palette='cream'] { /* White Chocolate #FFF3D6 바탕 + 검은 글자 */
-  --paper: #fff3d6;
-  --paper-2: #f7e8c4;
-  --sky: #efe0b6;
-  --accent: #1c1a17;
-  --pop: #b8ce52;
-  --ink: #1c1a17;
-  --muted: #6e6455;
-  --line: #e6d6ae;
-  --strap: #1c1a17;
-  --surface: #fffaf0;
-  --on-accent: #fff3d6;
-  --on-pop: #1c1a17;
+[data-palette='bean'] { /* Black Bean #081910 바탕 + 형광 초록 제목 #12F004, 연두 본문 #72D152 */
+  --paper: #081910;
+  --paper-2: #0b2016;
+  --sky: #123d1f;
+  --accent: #12f004;
+  --pop: #12f004;
+  --ink: #72d152;
+  --muted: #7ba56b;
+  --line: #1f3d29;
+  --strap: #72d152;
+  --surface: #0f2a1b;
+  --on-accent: #081910;
+  --on-pop: #081910;
 }
 
-[data-palette='bud'] { /* June Bud #B8CE52 바탕 + 검은 글자 */
-  --paper: #b8ce52;
-  --paper-2: #adc447;
-  --sky: #cfe07c;
-  --accent: #1c1f0e;
-  --pop: #fff3d6;
-  --ink: #1c1f0e;
-  --muted: #4d5626;
-  --line: #9db23e;
-  --strap: #1c1f0e;
-  --surface: #fff3d6;
-  --on-accent: #b8ce52;
-  --on-pop: #1c1f0e;
+[data-palette='orange'] { /* 주황 #F45B0F 바탕 + 크림 글자 #F8EAD0, 파랑 포인트 #1D94F8 */
+  --paper: #f45b0f;
+  --paper-2: #ec540a;
+  --sky: #ff7d36;
+  --accent: #f8ead0;
+  --pop: #1d94f8;
+  --ink: #f8ead0;
+  --muted: #ffd3b0;
+  --line: #f8864a;
+  --strap: #1d94f8;
+  --surface: #e04f07;
+  --on-accent: #f45b0f;
+  --on-pop: #f8ead0;
 }
 
 :root {

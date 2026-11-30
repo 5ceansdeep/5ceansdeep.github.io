@@ -1,8 +1,8 @@
 // 팔레트 목록·저장. 색 값 자체는 src/index.css의 [data-palette='…'] 블록
 export const PALETTES = [
   { id: 'blue', label: 'Dark Blue' },
-  { id: 'cream', label: 'White Chocolate' },
-  { id: 'bud', label: 'June Bud' },
+  { id: 'bean', label: 'Black Bean' },
+  { id: 'orange', label: 'Orange' },
 ] as const
 
 const KEY = 'palette'
