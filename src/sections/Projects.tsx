@@ -77,18 +77,36 @@ function Entry({ p, i }: { p: Project; i: number }) {
           ))}
         </ul>
 
+        {p.stats && (
+          <dl className={s.stats}>
+            {p.stats.map((st) => <div key={st.label}><dt>{st.label}</dt><dd>{st.value}</dd></div>)}
+          </dl>
+        )}
+
         {p.cases.length > 0 && <p className={`${s.label} ${s.casesHead}`}>TROUBLESHOOTING</p>}
-        {p.cases.map((c) => (
-          <section key={c.title} className={s.case}>
-            <h4 className={s.caseTitle}>{c.title}</h4>
-            <dl className={s.caseBody}>
-              <div><dt>PROBLEM</dt><dd>{c.problem}</dd></div>
-              <div><dt>CAUSE</dt><dd>{c.cause}</dd></div>
-              <div><dt>SOLUTION</dt><dd>{c.solution}</dd></div>
-              <div><dt>RESULT</dt><dd className={s.result}>{c.result}</dd></div>
-            </dl>
-          </section>
-        ))}
+        <div className={s.cases}>
+          {p.cases.map((c) => (
+            <section key={c.title} className={s.case}>
+              {c.metric && <p className={s.metric}><b>{c.metric.value}</b><span>{c.metric.label}</span></p>}
+              <h4 className={s.caseTitle}>{c.title}</h4>
+              <dl className={s.caseShort}>
+                <div><dt>문제</dt><dd>{c.short.problem}</dd></div>
+                <div><dt>원인</dt><dd>{c.short.cause}</dd></div>
+                <div><dt>해결</dt><dd>{c.short.solution}</dd></div>
+              </dl>
+              {/* 긴 설명은 접어 둠 */}
+              <details className={s.more}>
+                <summary>자세히</summary>
+                <dl className={s.caseBody}>
+                  <div><dt>PROBLEM</dt><dd>{c.problem}</dd></div>
+                  <div><dt>CAUSE</dt><dd>{c.cause}</dd></div>
+                  <div><dt>SOLUTION</dt><dd>{c.solution}</dd></div>
+                  <div><dt>RESULT</dt><dd>{c.result}</dd></div>
+                </dl>
+              </details>
+            </section>
+          ))}
+        </div>
       </div>
     </li>
   )
