@@ -22,6 +22,7 @@ export type Project = {
   stack: string[] // 중요한 순서로
   thumbnail?: string // public/ 기준 경로. 사원증 증명사진 자리(작게)
   screenshot?: string // public/ 기준 경로. 오른쪽 큰 제목 아래 넓은 화면 캡처
+  screenshot2?: string // 옆에 나란히 놓을 두 번째 화면 (폰 화면처럼 세로로 긴 것)
   note?: string // 사원증 카드 맨 아래 작은 안내 한 줄 (예: 화면 비공개 사유)
   github?: string
   live?: string
@@ -134,10 +135,12 @@ export const projects: Project[] = [
     stack: ['React Native', 'React', 'Figma'],
     thumbnail: '/ttiring.webp',
     screenshot: '/ttiring-list.webp', // 장학금 공지 목록 (폰 화면)
+    screenshot2: '/ttiring-detail.webp', // 공지 상세 (폰 화면)
     highlights: [
       { text: '여러 기관 사이트의 공지를 한곳에서 조회·필터·알림', uses: [] },
       { text: '사용자 설문과 페르소나로 MVP 기능 우선순위 결정, DAU·MAU·리텐션 지표 설계', uses: [] },
-      { text: 'Figma UI 설계와 React Native 앱 프론트엔드 개발, 백엔드 팀원과 API 협업', uses: ['Figma', 'React Native', 'React'] },
+      { text: 'Figma로 앱 UI 설계', uses: ['Figma'] },
+      { text: 'React Native 앱 프론트엔드 개발, 백엔드 팀원과 API 협업', uses: ['React Native', 'React'] },
       { text: '인천대학교 창업지원단 프로젝트(제9기 INU Startup Frontier)로 선정되어 싱가포르 SWITCH 박람회 참관', uses: [] },
       { text: '싱가포르 연수에서 유학생 대상 다국어 확장 검토', uses: [] },
     ],
