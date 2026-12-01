@@ -70,7 +70,14 @@ function Entry({ p, i }: { p: Project; i: number }) {
         <p className={s.headline}>{p.summary}</p>
         {p.screenshot && (p.screenshot.endsWith('.mp4')
           ? <video className={s.shot} src={p.screenshot} aria-label={`${p.name} 화면`} autoPlay muted loop playsInline preload="none" />
-          : <img className={s.shot} src={p.screenshot} alt={`${p.name} 화면`} loading="lazy" decoding="async" />)}
+          : p.screenshot2
+            ? (
+              <div className={s.shots}>
+                <img className={s.shot} src={p.screenshot} alt={`${p.name} 화면`} loading="lazy" decoding="async" />
+                <img className={s.shot} src={p.screenshot2} alt={`${p.name} 화면 2`} loading="lazy" decoding="async" />
+              </div>
+            )
+            : <img className={s.shot} src={p.screenshot} alt={`${p.name} 화면`} loading="lazy" decoding="async" />)}
 
         <div className={s.blocks}>
           <div className={s.block}>

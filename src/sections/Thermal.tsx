@@ -117,7 +117,7 @@ export default function Thermal() {
     let raf = 0, last = 0
     const loop = (now: number) => {
       raf = requestAnimationFrame(loop)
-      if (now - last < 33) return
+      if (now - last < 50) return // 20fps
       last = now
       draw(now)
     }

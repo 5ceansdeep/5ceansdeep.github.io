@@ -88,6 +88,8 @@
   color: var(--accent);
 }
 /* 큰 화면 캡처: 둥근 모서리 + 그림자. 높이 상한이 있어서 세로 폰 화면은 폰 크기로 줄고, 가로 화면은 칸 폭까지 */
+.shots { display: flex; gap: 20px; align-items: flex-start; }
+.shots .shot { min-width: 0; flex: 0 1 auto; max-width: calc(50% - 10px); }
 .shot {
   display: block;
   width: auto;
