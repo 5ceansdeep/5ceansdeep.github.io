@@ -17,7 +17,7 @@ const SLOT = { w: 0.587, h: 0.153, y: CARD.h / 2 - 0.179 } // 카드 윗부분 �
 const ANCHOR = { x: 2.91, y: 6.96 } // 화면 위로 숨은 끈 고정점
 const JOINT = 0.565 // 카드 윗변에서 끈이 모이는 금속 캡까지 높이 (Figma V 꼭짓점 y≈182)
 // 끈 마디 수. 마디 길이는 고정(고정점~금속 캡 직선거리 ÷ 마디 수)이라 끈 전체 길이가 절대 안 변함
-const SEGMENTS = 16 // 많을수록 천처럼 부드럽게 휨. 마디 사이가 넓으면 그 틈으로 끈이 카드를 뚫고 지나감
+const SEGMENTS = 24 // 많을수록 천처럼 부드럽게 휨. 마디 사이가 넓으면 그 틈으로 끈이 카드를 뚫고 지나감
 const STRAP_SAG = 0.25 // 처음 끈이 늘어진 정도(unit). 이만큼 여유 길이가 생겨 천처럼 늘어지고 흔들림
 const STRAP_W = 0.2
 const CAP_LEAD = 0.12 // 캡 위 이만큼은 끈이 곧게 들어감
@@ -26,7 +26,7 @@ const CAP_TUCK = 0.05 // 끈 끝을 캡 안으로 밀어 넣는 깊이 (단면 �
 const END_GAP = 0.11 // 두 끈 끝이 캡 안에서 나란히 들어가도록 가운데서 벌리는 거리. 0이면 두 끈이 겹쳐 서로 뚫고 지나감
 const STRAP_T = 0.025 // 끈 두께
 const STRAP_TEX_LEN = 0.4 // 끈 텍스처 한 장이 덮는 길이 (unit)
-const RIBBON_STEPS = 48
+const RIBBON_STEPS = 128 // 끈 길이 방향 폴리곤 수. 적으면 꺾일 때 각진 종이처럼 보임
 
 // 손으로 만져보며 맞추는 값
 const GRAVITY = -12 // 낮을수록 느릿느릿 흔들림 (주기 ∝ 1/√g)
@@ -43,6 +43,7 @@ const CLICK_SLOP = 5 // px, 이보다 덜 움직이면 클릭
 const SEG_RADIUS = 0.11 // 끈 마디 충돌 반경. 카드에 부딪히는 두께
 // 충돌 그룹: 끈 마디(0)는 카드(1)하고만 부딪힘. 끈끼리는 안 부딪혀야 엉키지 않음
 const STRAP_GROUP = interactionGroups(0, [1])
+const CAP_SEG_GROUP = interactionGroups(0, []) // 캡에 물린 마지막 마디는 클립 충돌체와 늘 겹쳐 있으니 충돌 끔
 const CARD_GROUP = interactionGroups(1, [0])
 
 type BodyRef = RefObject<RapierRigidBody>
@@ -138,8 +139,8 @@ function Badge() {
     const ang = c.angvel(), rot = c.rotation()
     c.setAngvel({ x: ang.x, y: ang.y - rot.y * 0.25, z: ang.z }, true)
 
-    left.update(tmp.q)
-    right.update(tmp.q)
+    left.update(tmp.q, delta)
+    right.update(tmp.q, delta)
   })
 
   const linkAt = (e: ThreeEvent<PointerEvent>) => (e.object.name === 'face' && e.uv ? face.hit(e.uv) : undefined)
@@ -180,10 +181,12 @@ function Badge() {
       {left.mesh}
       {right.mesh}
       <RigidBody
-        ref={card} {...segProps} position={[0, CARD_Y, 0]}
+        ref={card} {...segProps} ccd position={[0, CARD_Y, 0]}
         linearDamping={CARD_DAMPING} angularDamping={CARD_ANGULAR_DAMPING}
       >
         <CuboidCollider args={[CARD.w / 2, CARD.h / 2, CARD.d / 2]} collisionGroups={CARD_GROUP} friction={0.2} />
+        {/* 클립·고리·캡 자리 충돌체: 없으면 끈이 고리를 그냥 통과함 */}
+        <CuboidCollider args={[0.25, JOINT / 2, 0.06]} position={[0, CARD.h / 2 + JOINT / 2, 0]} collisionGroups={CARD_GROUP} friction={0.2} />
         <group
           onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp}
           onPointerOut={() => { document.body.style.cursor = '' }}
@@ -502,7 +505,8 @@ function useStrap(side: -1 | 1, card: BodyRef, tex: ReturnType<typeof strapTextu
     return {
       geo,
       // 마디 위치 + 캡 바로 위 보조점 1개: 끈이 캡에 사선으로 꽂히지 않고 똑바로 들어가게
-      curve: new THREE.CatmullRomCurve3([...refs, null].map(() => new THREE.Vector3()), false, 'chordal'),
+      curve: new THREE.CatmullRomCurve3([...refs, null].map(() => new THREE.Vector3()), false, 'centripetal'), // centripetal: 점 간격이 고르지 않아도 튀어나가며 꼬이지 않음
+      sm: refs.map(() => new THREE.Vector3()), ready: false, // 화면에 그리는 마디 위치(물리 위치를 부드럽게 따라감)
       up: new THREE.Vector3(), lead: new THREE.Vector3(), off: new THREE.Vector3(),
       p: new THREE.Vector3(), tan: new THREE.Vector3(), side: new THREE.Vector3(), n: new THREE.Vector3(),
       cardX: new THREE.Vector3(), corners: [0, 1, 2, 3].map(() => new THREE.Vector3()),
@@ -510,10 +514,18 @@ function useStrap(side: -1 | 1, card: BodyRef, tex: ReturnType<typeof strapTextu
   }, [])
 
   // 위쪽은 화면을 향하고, 카드 쪽으로 갈수록 카드 가로축에 맞춰 꼬임
-  const update = (cardRot: THREE.Quaternion) => {
+  const update = (cardRot: THREE.Quaternion, delta: number) => {
     if (refs.some((b) => !b.current)) return
     const pts = r.curve.points
-    refs.forEach((b, i) => pts[i].copy(b.current.translation() as THREE.Vector3))
+    // 물리 마디는 매 프레임 미세하게 떨려서 그대로 이으면 끈이 구깃구깃함 → 그리는 위치만 lerp로 따라가게.
+    // 멀리 벌어졌을수록 빨리 따라감 (Vercel 랜야드 방식). 양 끝(고정점·캡)은 정확한 위치
+    refs.forEach((b, i) => {
+      const t = b.current.translation() as THREE.Vector3
+      if (!r.ready || i === 0 || i === SEGMENTS) r.sm[i].copy(t)
+      else r.sm[i].lerp(t, Math.min(1, delta * (10 + THREE.MathUtils.clamp(r.sm[i].distanceTo(t), 0.1, 1) * 40)))
+      pts[i].copy(r.sm[i])
+    })
+    r.ready = true
     // 마지막 마디(=캡 위치)를 보조점으로 옮기고, 끝점은 캡 안쪽으로 살짝 밀어 넣음.
     // 보조점 방향은 끈이 오던 방향과 카드 위쪽 사이 → 캡 바로 위에서 갑자기 꺾이지 않음
     r.up.set(0, 1, 0).applyQuaternion(cardRot)
@@ -557,13 +569,12 @@ function useStrap(side: -1 | 1, card: BodyRef, tex: ReturnType<typeof strapTextu
     r.geo.computeBoundingSphere()
   }
 
-  // ponytail: 끈 마디가 떨리면 Vercel 랜야드처럼 마디 위치를 lerp로 부드럽게
   const bodies = refs.map((ref, i) =>
     i === 0
       ? <RigidBody key={i} ref={ref} type="fixed" position={at(0)} />
       : (
-        <RigidBody key={i} ref={ref} {...segProps} position={at(i / SEGMENTS)}>
-          <BallCollider args={[SEG_RADIUS]} mass={SEG_MASS} collisionGroups={STRAP_GROUP} friction={0.2} />
+        <RigidBody key={i} ref={ref} {...segProps} ccd position={at(i / SEGMENTS)}>
+          <BallCollider args={[SEG_RADIUS]} mass={SEG_MASS} collisionGroups={i === SEGMENTS ? CAP_SEG_GROUP : STRAP_GROUP} friction={0.2} />
         </RigidBody>
       ),
   )
