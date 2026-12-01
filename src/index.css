@@ -64,8 +64,8 @@ html[data-palette='ascii'] { --display: var(--type); --sans: var(--type); --seri
 [data-palette='ascii'] .paper::before { opacity: 0.08; }
 [data-palette='ascii'] .eyebrow::before { content: '> '; }
 [data-palette='ascii'] .display { letter-spacing: -0.02em; }
-/* 고정폭은 글자가 넓어서 첫 화면 큰 이름이 화면 밖으로 나감 → 줄임 */
-[data-palette='ascii'] main > section:first-child :is(h1, p[aria-hidden]) { font-size: min(16vw, 36vh); }
+/* 첫 화면 큰 이름은 모든 테마에서 Instrument Serif 유지 */
+[data-palette='ascii'] main > section:first-child :is(h1, p[aria-hidden]) { font-family: 'Instrument Serif', serif; }
 
 :root {
   /* 영문 폰트 뒤에 항상 Pretendard: 한글이 폰트마다 다른 시스템 글꼴(바탕·굴림·맑은 고딕)로 섞이지 않게 */
