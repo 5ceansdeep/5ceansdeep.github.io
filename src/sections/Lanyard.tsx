@@ -7,6 +7,8 @@ import {
   type RapierRigidBody, type RigidBodyProps,
 } from '@react-three/rapier'
 import { profile } from '../data/profile.ts'
+import { usePalette } from '../palette.ts'
+import { C as CELL, drawCell } from './Ascii.tsx'
 
 // 1 unit = Figma 100px, 원점 = 화면 중앙 (Figma 640, 416)
 const CARD_SCALE = 0.8 // Figma 카드(324x435) 대비 크기
@@ -55,15 +57,19 @@ const segProps: RigidBodyProps = {
 
 export default function Lanyard() {
   const visible = useOnScreen()
+  const ascii = usePalette() === 'ascii'
+  const overlay = useRef<HTMLCanvasElement>(null)
   return (
-    // fov 25에서 z=18.77이면 화면 높이가 8.32 unit = Figma 832px
+    <>
+    {/* fov 25에서 z=18.77이면 화면 높이가 8.32 unit = Figma 832px */}
     <Canvas
       dpr={[1, 1.5]} // 고해상도 화면에서도 1.5배까지만 그림 (2배 대비 픽셀 절반 남짓)
       frameloop={visible ? 'always' : 'never'} // 첫 화면이 안 보이면 렌더·물리 멈춤
       shadows="variance"
       gl={{ toneMapping: THREE.NeutralToneMapping }} // 흰 카드가 회색으로 안 죽는 톤 매핑
       camera={{ position: [0, 0, 18.77], fov: 25 }}
-      style={{ position: 'absolute', inset: 0, zIndex: 4 }} // 이름(3) 위, 외곽선 이름(5) 아래
+      // 이름(3), 외곽선 이름(5)보다 위. 아스키 테마에선 3D 화면은 투명하게 두고(드래그는 그대로) 위 캔버스에 무늬로 다시 그림
+      style={{ position: 'absolute', inset: 0, zIndex: 6, opacity: ascii ? 0 : 1 }}
     >
       <ambientLight intensity={0.5} />
       <directionalLight
@@ -85,8 +91,54 @@ export default function Lanyard() {
       <Physics gravity={[0, GRAVITY, 0]} timeStep={1 / 60} numSolverIterations={SOLVER_ITERATIONS}>
         <Badge />
       </Physics>
+      {ascii && <AsciiPass target={overlay} />}
     </Canvas>
+    {ascii && <canvas ref={overlay} aria-hidden style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', zIndex: 6, pointerEvents: 'none' }} />}
+    </>
   )
+}
+
+// 아스키 필터: 매 프레임 3D 화면을 칸(8px)마다 읽어 진하기에 따라 배경 아스키 그림과 같은 무늬로 그림
+function AsciiPass({ target }: { target: RefObject<HTMLCanvasElement | null> }) {
+  const small = useMemo(() => document.createElement('canvas'), [])
+  const last = useRef(0)
+  useFrame(({ gl, scene, camera, clock }) => {
+    gl.render(scene, camera) // priority가 있으면 직접 그려야 함. 그린 직후라 픽셀을 읽을 수 있음
+    const out = target.current
+    const t = clock.elapsedTime
+    if (!out || t - last.current < 1 / 30) return // 30fps
+    last.current = t
+    const w = out.clientWidth, h = out.clientHeight
+    const cols = Math.ceil(w / CELL), rows = Math.ceil(h / CELL)
+    if (small.width !== cols || small.height !== rows) { small.width = cols; small.height = rows }
+    const sg = small.getContext('2d', { willReadFrequently: true })!
+    sg.clearRect(0, 0, cols, rows)
+    sg.drawImage(gl.domElement, 0, 0, cols, rows)
+    const px = sg.getImageData(0, 0, cols, rows).data
+    const dpr = Math.min(devicePixelRatio, 1.5)
+    if (out.width !== Math.round(w * dpr)) { out.width = Math.round(w * dpr); out.height = Math.round(h * dpr) }
+    const g = out.getContext('2d')!
+    g.setTransform(dpr, 0, 0, dpr, 0, 0)
+    g.clearRect(0, 0, w, h)
+    const css = getComputedStyle(document.documentElement)
+    const ink = css.getPropertyValue('--accent').trim() || '#1c1ca8'
+    const paper = css.getPropertyValue('--paper').trim() || '#eef2fc'
+    // 불투명한 칸(카드·끈)은 바탕색으로 먼저 덮어 뒤 이름 글자가 비치지 않게
+    g.fillStyle = paper
+    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+      if (px[(y * cols + x) * 4 + 3] > 200) g.fillRect(x * CELL, y * CELL, CELL, CELL)
+    }
+    g.fillStyle = ink
+    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+      const i = (y * cols + x) * 4, a = px[i + 3] / 255
+      if (a < 0.05) continue
+      const lum = (0.2126 * px[i] + 0.7152 * px[i + 1] + 0.0722 * px[i + 2]) / 255
+      const v = a * (0.15 + 0.85 * Math.pow(1 - lum, 0.7)) // 흰 카드는 성긴 무늬, 글자·사진·끈은 촘촘하게
+      const lv = Math.max(1, Math.min(7, Math.round(v * 7)))
+      drawCell(g, lv, x * CELL, y * CELL)
+    }
+  }, 1)
+  return null
 }
 
 type Grab = { local: THREE.Vector3; x: number; y: number; moved: boolean }

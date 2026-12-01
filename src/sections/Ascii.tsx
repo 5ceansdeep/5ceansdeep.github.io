@@ -7,9 +7,9 @@ import { usePalette } from '../palette.ts'
 // 그림은 만들어 냄: 음영 있는 도형을 작은 캔버스에 그려 칸마다 밝기 → 비트맵 무늬 단계로 바꿈
 // 단계: 0 빈칸 · 1 점 · 2 + · 3 × · 4 ○ · 5 성긴 체크 · 6 촘촘한 체크 · 7 꽉 찬 칸 (밝을수록 빽빽)
 const LEVELS = 7
-const C = 8 // 칸 한 변(px)
+export const C = 8 // 칸 한 변(px)
 // 무늬 한 칸 그리기. 8px 칸 안에 1~2px 사각형들로 (픽셀 폰트처럼 각지게)
-function drawCell(g: CanvasRenderingContext2D, lv: number, x: number, y: number) {
+export function drawCell(g: CanvasRenderingContext2D, lv: number, x: number, y: number) {
   const r = (a: number, b: number, w: number, h: number) => g.fillRect(x + a, y + b, w, h)
   switch (lv) {
     case 1: r(3, 3, 2, 2); break
@@ -210,10 +210,15 @@ export default function Ascii() {
       }
       g.globalAlpha = 1
       // 본문 자리 지우기 (화면에 보이는 것만)
+      // 글자 자리는 잘라내지 않고 옅게만 (그림 모양은 그대로 보이게)
+      g.globalCompositeOperation = 'destination-out'
+      g.globalAlpha = 0.8
       for (const r of clear) {
         const sy = r.y - scrollY
-        if (sy < h && sy + r.h > 0) g.clearRect(r.x, sy, r.w, r.h)
+        if (sy < h && sy + r.h > 0) g.fillRect(r.x, sy, r.w, r.h)
       }
+      g.globalCompositeOperation = 'source-over'
+      g.globalAlpha = 1
     }
     raf = requestAnimationFrame(frame)
     return () => { clearInterval(remeasure); cancelAnimationFrame(raf); removeEventListener('resize', size); removeEventListener('resize', resetFloor) }
