@@ -3,7 +3,7 @@ export const profile = {
   firstName: 'OH',
   lastName: 'SOOHYUN',
   role: ['frontend', 'developer'],
-  photo: '/profile.webp' as string | undefined, // public/profile.webp. 배경을 투명하게 따서 사원증의 테마 색 칸 위에 얹힘
+  photo: '/profile.jpg' as string | undefined, // public/profile.jpg
   email: 'su5653@naver.com', // 맨 아래 Contact 줄
   github: '5ceansdeep', // GitHub 활동 패널이 이 계정을 불러옴
   links: [
