@@ -52,7 +52,9 @@ const CW = FONT * 0.6, LH = FONT * 1.1 // 글자 한 칸 폭·줄 높이 (고정
 const SPAWN_MS = 2200 // 새 그림 떨어뜨리는 간격
 const GRAVITY = 900 // px/s²
 const MAX_GRAINS = 3500 // 바닥에 남는 글자 알갱이 최대 수 (넘으면 오래된 것부터 지움)
-const GRAIN_LIFE = 5 // 초, 바닥에 쌓인 알갱이가 사라지기까지
+const GRAIN_LIFE = 40 // 초, 바닥에 쌓인 알갱이가 사라지기까지 (바닥이 페이지 맨 끝이라 내려가 볼 때까지 남아 있게)
+const MAX_SPEED = 260 // px/s, 그림 낙하 최고 속도. 페이지가 길어서 끝없이 빨라지지 않게
+const MAX_PIECES = 14 // 동시에 떨어지는 그림 수 (화면 밖에서 떨어지는 중인 것 포함)
 
 // 도형 → 글자 줄들. cols칸 폭, 줄 수는 글자 칸 비율(CW/LH)로 맞춰서 찌그러지지 않게
 function toAscii(shape: Shape, cols: number) {
@@ -97,14 +99,17 @@ export default function Ascii() {
     // 바닥 높이를 칸마다 기억 → 알갱이가 그 위에 쌓여 모래 언덕처럼
     let floor: number[] = []
     const col = (x: number) => Math.max(0, Math.min(floor.length - 1, Math.floor(x / CW)))
-    const resetFloor = () => { floor = Array.from({ length: Math.ceil(w / CW) + 1 }, () => h) }
+    // 좌표는 전부 페이지 기준(스크롤 포함). 바닥 = 마지막 섹션 끝 = 문서 맨 아래
+    let bottomY = 0
+    const resetFloor = () => { bottomY = document.documentElement.scrollHeight; floor = Array.from({ length: Math.ceil(w / CW) + 1 }, () => bottomY) }
     resetFloor()
     addEventListener('resize', resetFloor)
 
     const spawn = () => {
       const art = ARTS[Math.floor(Math.random() * ARTS.length)]
       const width = Math.max(...art.map((l) => l.length)) * CW
-      pieces.push({ art, x: Math.random() * Math.max(1, w - width), y: -art.length * LH, vy: 40 + Math.random() * 80 })
+      // 지금 보고 있는 화면 바로 위에서 떨어지기 시작
+      pieces.push({ art, x: Math.random() * Math.max(1, w - width), y: scrollY - art.length * LH, vy: 40 + Math.random() * 80 })
     }
     // 부서지기: 공백 아닌 글자마다 알갱이 하나, 위·옆으로 튀게
     const shatter = (p: Piece) => {
@@ -123,7 +128,8 @@ export default function Ascii() {
       raf = requestAnimationFrame(frame)
       const dt = Math.min(0.05, (now - last) / 1000)
       last = now
-      if (now > nextSpawn) { spawn(); nextSpawn = now + SPAWN_MS * (0.6 + Math.random() * 0.8) }
+      if (document.documentElement.scrollHeight !== bottomY) resetFloor() // 페이지 길이가 바뀌면(이미지 로드 등) 바닥 다시
+      if (now > nextSpawn && pieces.length < MAX_PIECES) { spawn(); nextSpawn = now + SPAWN_MS * (0.6 + Math.random() * 0.8) }
 
       g.clearRect(0, 0, w, h)
       g.font = `${FONT}px 'Courier Prime', monospace`
@@ -134,11 +140,13 @@ export default function Ascii() {
       g.globalAlpha = 0.5
       for (let i = pieces.length - 1; i >= 0; i--) {
         const p = pieces[i]
-        p.vy += GRAVITY * 0.35 * dt // 그림은 천천히 (종이처럼)
+        p.vy = Math.min(MAX_SPEED, p.vy + GRAVITY * 0.35 * dt) // 그림은 천천히 (종이처럼)
         p.y += p.vy * dt
         const bottom = p.y + p.art.length * LH
-        if (bottom >= h - 2) { shatter(p); pieces.splice(i, 1); continue }
-        p.art.forEach((line, r) => g.fillText(line, p.x, p.y + r * LH))
+        if (bottom >= bottomY - 2) { shatter(p); pieces.splice(i, 1); continue }
+        const sy = p.y - scrollY // 화면 위치
+        if (sy > h || sy + p.art.length * LH < 0) continue // 화면 밖이면 안 그림
+        p.art.forEach((line, r) => g.fillText(line, p.x, sy + r * LH))
       }
 
       // 모래 알갱이: 튀었다가 떨어져 바닥(또는 먼저 쌓인 알갱이 위)에 멈춤, 쌓인 뒤 서서히 사라짐
@@ -157,10 +165,12 @@ export default function Ascii() {
           }
         } else {
           q.age += dt
-          if (q.age > GRAIN_LIFE) { floor[col(q.x)] = Math.min(h, floor[col(q.x)] + LH * 0.35); grains.splice(i, 1); continue }
+          if (q.age > GRAIN_LIFE) { floor[col(q.x)] = Math.min(bottomY, floor[col(q.x)] + LH * 0.35); grains.splice(i, 1); continue }
         }
+        const sy = q.y - scrollY
+        if (sy < -LH || sy > h) continue
         g.globalAlpha = 0.4 * (q.rest ? 1 - q.age / GRAIN_LIFE : 1)
-        g.fillText(q.ch, q.x, q.y)
+        g.fillText(q.ch, q.x, sy)
       }
       g.globalAlpha = 1
     }
