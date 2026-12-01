@@ -3,7 +3,8 @@ export const profile = {
   firstName: 'OH',
   lastName: 'SOOHYUN',
   role: ['frontend', 'developer'],
-  photo: '/profile.jpg', // public/profile.jpg
+  // photo: '/profile.jpg', // public/profile.jpg. 주석 처리함: 사진 칸은 테마 색 상자로 표시
+  photo: undefined as string | undefined,
   email: 'su5653@naver.com', // 맨 아래 Contact 줄
   github: '5ceansdeep', // GitHub 활동 패널이 이 계정을 불러옴
   links: [
