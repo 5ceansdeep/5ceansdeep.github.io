@@ -18,7 +18,7 @@
   bottom: 2vh;
   z-index: 3;
   margin: 0;
-  font: 400 min(23vw, 43vh) / 0.8 'Instrument Serif', serif; /* 가로 한도 23vw, 세로 한도 43vh */
+  font: 400 min(23vw, 43vh) / 0.8 var(--serif); /* 가로 한도 23vw, 세로 한도 43vh */
   letter-spacing: -0.01em;
   text-transform: uppercase;
   color: var(--accent);
@@ -38,7 +38,7 @@
   position: absolute;
   z-index: 6;
   margin: 0;
-  font: 600 15px/1 'Inter', sans-serif;
+  font: 600 15px/1 var(--sans);
   letter-spacing: 0.01em;
   color: color-mix(in srgb, var(--accent) 45%, var(--sky));
   pointer-events: none;

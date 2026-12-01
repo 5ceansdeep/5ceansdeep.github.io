@@ -2,73 +2,95 @@
 
 /* ── 색 토큰 ──────────────────────────────────────────────
    사이트 전체 색은 여기서만 정함. 기본값은 index.html의 <html data-palette="…">.
-   방문자는 오른쪽 아래 Color 버튼으로 바꿀 수 있고(마지막 선택 기억), 주소 뒤 ?palette=acid 로도 열림.
-   팔레트 추가: 아래 블록 복사 + src/palette.ts 목록에 한 줄.
-   새 팔레트는 아래 블록 하나 복사해서 이름·값만 바꾸면 됨.
-   --paper   페이지 바탕          --paper-2 섹션 바탕(살짝 진하게)
-   --sky     번진 배경 빛          --accent  메인 포인트(제목·버튼·그래프). 바탕 위 글자로 읽혀야 함
-   --pop     두 번째 포인트. 배경 칠하기 전용(태그·버튼 hover, 하이라이트). 그 위 글자는 --ink
-   --ink     본문 글자            --muted   보조 글자
-   --line    구분선               --strap   3D 사원증 끈 색 */
-:root,
-/* 테마 3개: 보내 준 색 조합 그대로. 바탕색 / 글자색
-   --surface  카드 바탕(흰 카드 자리)   --on-accent accent 위 글자   --on-pop pop 위 글자 */
-[data-palette='blue'] { /* Dark Blue 계열, 눈 피로 줄이려고 채도 낮춤 */
-  --paper: #1d1a52;
-  --paper-2: #19164a;
-  --sky: #2c2870;
-  --accent: #efe6d2;
-  --pop: #a6b35e;
-  --ink: #e6ddc9;
-  --muted: #a49fc4;
-  --line: #34306b;
-  --strap: #efe6d2;
-  --surface: #231f5e;
-  --on-accent: #1d1a52;
-  --on-pop: #1d1a52;
+   방문자는 오른쪽 아래 Color 버튼으로 바꿀 수 있고(마지막 선택 기억), 주소 뒤 ?palette=lilac 로도 열림.
+   테마는 바탕색 + 글자색 두 개 조합. 테마마다 아래 5개만 정하고 나머지는 섞어서 만듦.
+   팔레트 추가: 한 줄 복사 + src/palette.ts 목록에 한 줄.
+   --paper   바탕                  --accent  글자·포인트(제목·버튼·그래프)
+   --pop     형광펜·hover 바탕      --on-pop  pop 위 글자
+   --strap   3D 사원증 끈 색 (Lanyard가 읽으니 꼭 #rrggbb) */
+:root, [data-palette] {
+  --paper-2: color-mix(in srgb, var(--paper) 94%, black);   /* 섹션 바탕 */
+  --sky: color-mix(in srgb, var(--paper) 85%, white);       /* 번진 배경 빛 */
+  --ink: var(--accent);                                      /* 본문 */
+  --muted: color-mix(in srgb, var(--accent) 72%, var(--paper));
+  --line: color-mix(in srgb, var(--accent) 22%, var(--paper));
+  --surface: color-mix(in srgb, var(--paper) 86%, var(--accent)); /* 카드 바탕: 글자색 쪽으로 섞어 바탕과 분리 */
+  --on-accent: var(--paper);
+  --card: color-mix(in srgb, #fcf7ef 95%, var(--paper));     /* 카드: 테마 바탕이 살짝 밴 크림 */
+  --card-ink: var(--accent);                                 /* 카드 글자. 글자가 크림인 테마는 따로 지정 */
 }
+:root, [data-palette='blue'] { --paper: #2b60ee; --accent: #fcf7ef; --pop: #ffd166; --on-pop: #1c2bb5; --strap: #ffd166; --card-ink: #1c2bb5; }
+[data-palette='lilac']  { --paper: #d8c1e6; --accent: #1c2bb5; --pop: #ffd166; --on-pop: #1c2bb5; --strap: #1c2bb5; }
+[data-palette='yellow'] { --paper: #ffd166; --accent: #d40000; --pop: #d8c1e6; --on-pop: #1c2bb5; --strap: #d40000; }
+[data-palette='tomato'] { --paper: #d9441f; --accent: #fcf7ef; --pop: #ffd166; --on-pop: #1c2bb5; --strap: #fcf7ef; --card-ink: #8a2410; }
+[data-palette='green']  { --paper: #4a834a; --accent: #fcf7ef; --pop: #ffd166; --on-pop: #1c2bb5; --strap: #fcf7ef; --card-ink: #24502a; }
+[data-palette='sky']    { --paper: #a3d3ff; --accent: #1c2bb5; --pop: #ffd166; --on-pop: #1c2bb5; --strap: #1c2bb5; }
+[data-palette='volt']   { --paper: #4728fe; --accent: #defe28; --pop: #defe28; --on-pop: #4728fe; --strap: #defe28; --card-ink: #4728fe; } /* 보라 바탕 + 라임 글자. 카드는 크림 위 보라 */
+[data-palette='thermal'] { --paper: #e4dfc8; --accent: #2a1215; --pop: #f2953f; --on-pop: #2a1215; --strap: #d8402f; --card: #f6f2e4; } /* 열화상: 크림 바탕 + 고동 글자. 배경은 src/sections/Thermal.tsx 캔버스 */
+/* 열화상 테마: 섹션 바탕을 비워서 뒤의 움직이는 열화상 캔버스가 보이게. 종이 결(.paper::before)은 그대로 → 필름 입자 */
+[data-palette='thermal'] main > section {
+  /* 과학실 모눈종이: 굵은 칸 80px + 가는 칸 16px. 섹션 바탕은 비워서 뒤 열화상 캔버스가 보임 */
+  background:
+    linear-gradient(color-mix(in srgb, var(--accent) 12%, transparent) 1px, transparent 1px) 0 0 / 80px 80px,
+    linear-gradient(90deg, color-mix(in srgb, var(--accent) 12%, transparent) 1px, transparent 1px) 0 0 / 80px 80px,
+    linear-gradient(color-mix(in srgb, var(--accent) 5%, transparent) 1px, transparent 1px) 0 0 / 16px 16px,
+    linear-gradient(90deg, color-mix(in srgb, var(--accent) 5%, transparent) 1px, transparent 1px) 0 0 / 16px 16px;
+}
+/* 섹션 번호 라벨을 시료 라벨처럼: ▣ SPECIMEN 01 — Selected Work */
+[data-palette='thermal'] .eyebrow::before { content: '▣ SPECIMEN '; }
 
-[data-palette='bean'] { /* Black Bean 계열, 형광 초록을 차분한 초록으로 */
-  --paper: #0c1a13;
-  --paper-2: #0f1f17;
-  --sky: #16301f;
-  --accent: #8fd47a;
-  --pop: #7cc466;
-  --ink: #b5cfa8;
-  --muted: #7e9a74;
-  --line: #213a2a;
-  --strap: #8fd47a;
-  --surface: #12261b;
-  --on-accent: #0c1a13;
-  --on-pop: #0c1a13;
+/* ── 바닷속: 수면(햇빛 든 청록) → 심해(검정)로 내려감. 공기방울·수심계는 src/sections/Ocean.tsx ── */
+[data-palette='ocean'] { --paper: #0d6f8c; --accent: #c8fbf3; --pop: #ffd166; --on-pop: #06283a; --strap: #e8d9b5; --card: #efe4c9; --card-ink: #0a3a4f; }
+/* 페이지 전체 높이에 걸친 바다 그라디언트 → 스크롤할수록 어두워짐 */
+[data-palette='ocean'] body {
+  background: linear-gradient(#1a93b0 0%, #0d6f8c 12%, #08465f 30%, #042638 52%, #021320 75%, #010509 100%);
 }
+[data-palette='ocean'] main > section { background: transparent; }
+[data-palette='ocean'] .paper::before { opacity: 0.12; } /* 종이 결은 거의 지움 (물속이라) */
+/* 섹션 라벨 앞에 수심 (섹션 순서: 랜딩, 프로젝트, AI, GitHub, 경력) */
+[data-palette='ocean'] main > section:nth-of-type(2) .eyebrow::before { content: '↓ 200m · '; }
+[data-palette='ocean'] main > section:nth-of-type(3) .eyebrow::before { content: '↓ 1,000m · '; }
+[data-palette='ocean'] main > section:nth-of-type(4) .eyebrow::before { content: '↓ 2,000m · '; }
+[data-palette='ocean'] main > section:nth-of-type(5) .eyebrow::before { content: '↓ 4,000m · '; }
+/* 큰 제목은 물빛에 살짝 번지게 */
+[data-palette='ocean'] .display { text-shadow: 0 0 18px rgba(120, 255, 230, 0.35); }
+/* 첫 화면 사원증(3D 캔버스)이 물속처럼 일렁임 */
+/* ponytail: SVG 변위 필터라 화면 전체 크기에서 무거울 수 있음. 버벅이면 scale을 줄이거나 animate를 빼기 */
+[data-palette='ocean'] main > section:first-child canvas { filter: url(#water); }
 
-[data-palette='orange'] { /* 주황 계열, 바탕을 탄 주황으로 낮춤 */
-  --paper: #9c4522;
-  --paper-2: #923f1f;
-  --sky: #ab5430;
-  --accent: #f3e6d0;
-  --pop: #2f6ea8;
-  --ink: #f0e2cb;
-  --muted: #f0c9aa;
-  --line: #b0603d;
-  --strap: #2f6ea8;
-  --surface: #8c3d1d;
-  --on-accent: #9c4522;
-  --on-pop: #f3e6d0;
-}
+/* ── 아스키 아트: 검은 터미널 + 전부 고정폭 글꼴. 떨어지며 부서지는 아스키 그림은 src/sections/Ascii.tsx ── */
+[data-palette='ascii'] { --paper: #0c0c0c; --accent: #ededed; --pop: #ffb000; --on-pop: #0c0c0c; --strap: #ededed; --card: #ededed; --card-ink: #0c0c0c; }
+/* 글꼴 변수는 아래 :root에서 정하니 html[...]로 우선순위를 올려 덮어씀 */
+html[data-palette='ascii'] { --display: var(--type); --sans: var(--type); --serif: var(--type); }
+[data-palette='ascii'] main > section { background: transparent; }
+[data-palette='ascii'] .paper::before { opacity: 0.08; }
+[data-palette='ascii'] .eyebrow::before { content: '[ '; }
+[data-palette='ascii'] .eyebrow::after { content: ' ]'; }
+[data-palette='ascii'] .display { letter-spacing: -0.02em; }
+/* 고정폭은 글자가 넓어서 첫 화면 큰 이름이 화면 밖으로 나감 → 줄임 */
+[data-palette='ascii'] main > section:first-child :is(h1, p[aria-hidden]) { font-size: min(16vw, 36vh); }
+/* 둥근 모서리 → 각진 상자 + 점선 테두리 (터미널 창처럼) */
+[data-palette='ascii'] main > section :is(article, img, button, section) { border-radius: 0 !important; } /* Color 버튼은 빼고 섹션 안만 */
+[data-palette='ascii'] main article { outline: 1px dashed var(--card-ink); outline-offset: -8px; box-shadow: none; }
+/* 큰 제목에 열화상 번짐 (빨강 → 주황 → 파랑 테두리) */
+[data-palette='thermal'] .display { text-shadow: 0 0 4px #d8402f, 0 0 14px #f2953f, 0 0 30px #4a6ad8; }
 
 :root {
-  --display: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
-  --serif: 'Instrument Serif', serif;
-  --type: 'Courier Prime', ui-monospace, monospace;
+  /* 영문 폰트 뒤에 항상 Pretendard: 한글이 폰트마다 다른 시스템 글꼴(바탕·굴림·맑은 고딕)로 섞이지 않게 */
+  --kr: 'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic';
+  --display: 'Inter Tight', var(--kr), sans-serif;
+  --sans: 'Inter', var(--kr), sans-serif;
+  --serif: 'Instrument Serif', var(--kr), serif;
+  --type: 'Courier Prime', var(--kr), monospace;
 }
 
 body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--serif);
+  font-family: var(--sans); /* 본문. 세리프는 이름처럼 큰 글자에만 */
+  word-break: keep-all;      /* 한글이 단어 중간에서 안 끊기게 (전 섹션 공통) */
+  overflow-wrap: break-word; /* 대신 너무 긴 영문·URL은 넘치지 않게 끊음 */
 }
 
 a { color: inherit; }

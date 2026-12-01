@@ -1,0 +1,74 @@
+/* 열화상 테마 전용 장식 (Thermal.tsx). 'thermal' 테마일 때만 그려짐 */
+
+/* 움직이는 열화상 밭: 작은 캔버스를 크게 늘리고 blur로 번지게. 가장자리 비침 막으려고 살짝 키움 */
+.field {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  filter: blur(14px);
+  transform: scale(1.05);
+}
+
+/* 커서 십자선 + 온도 (위치는 JS가 transform으로) */
+.probe {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+.cross {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  translate: -50% -50%;
+  background:
+    linear-gradient(var(--accent), var(--accent)) center / 1px 100% no-repeat,
+    linear-gradient(var(--accent), var(--accent)) center / 100% 1px no-repeat;
+  /* 가운데는 비워서 가리키는 점이 보이게 */
+  mask: radial-gradient(circle, transparent 4px, #000 4.5px);
+}
+.reading {
+  position: absolute;
+  left: 14px;
+  top: 10px;
+  padding: 2px 5px;
+  background: var(--accent);
+  color: var(--paper);
+  font: 700 11px/1.2 var(--type);
+  white-space: nowrap;
+}
+
+/* 왼쪽 아래 온도 눈금 (열화상 카메라 화면처럼) */
+.scale {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 50;
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  pointer-events: none;
+  font: 700 10px/1 var(--type);
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+.scale i {
+  width: 10px;
+  height: 120px;
+  border: 1px solid var(--accent);
+  /* Thermal.tsx STOPS와 같은 색표 (위가 뜨거움) */
+  background: linear-gradient(#3a0d14, #a81f33 10%, #d8402f 22%, #f2953f 38%, #f4c25a 50%, #3f5fd0 57%, #4a6ad8 64%, #c9d6ad 70%, #e4dfc8);
+}
+.scale b { margin-top: 4px; font-weight: 400; }
+
+@media (pointer: coarse) {
+  .probe { display: none; } /* 터치는 커서가 없음 */
+}
+@media (max-width: 700px) {
+  .scale { bottom: 76px; } /* Color 버튼 위로 */
+}

@@ -32,3 +32,6 @@
 }
 .swatch:hover { scale: 1.12; }
 .swatch[aria-pressed='true'] { outline: 2px solid var(--ink); outline-offset: 1px; }
+.swatch[data-palette='thermal'] { background: radial-gradient(circle at 35% 35%, #3a0d14, #d8402f 25%, #f2953f 42%, #4a6ad8 62%, #e4dfc8 80%); } /* 열화상은 색표로 */
+.swatch[data-palette='ocean'] { background: linear-gradient(#1a93b0, #042638 60%, #010509); } /* 바다는 수면 → 심해 */
+.swatch[data-palette='ascii'] { background: #0c0c0c; color: #ededed; font: 700 9px/18px var(--type); } .swatch[data-palette='ascii']::after { content: '>_'; } /* 아스키는 터미널 프롬프트 */

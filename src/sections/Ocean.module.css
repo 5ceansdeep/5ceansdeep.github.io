@@ -1,0 +1,55 @@
+/* 바닷속 테마 전용 (Ocean.tsx). 'ocean' 테마일 때만 그려짐 */
+
+/* 방울·빛줄기·플랑크톤 캔버스. 화면에 고정, 클릭은 그대로 아래로 통과 */
+.sea {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* 오른쪽 수심계. --d(0~1) = 얼마나 내려왔는지 → 눈금 막대 채움 */
+.meter {
+  position: fixed;
+  right: 20px;
+  top: 50%;
+  z-index: 50;
+  translate: 0 -50%;
+  display: grid;
+  justify-items: end;
+  gap: 4px;
+  padding-right: 14px;
+  pointer-events: none;
+  font: 700 12px/1 var(--type);
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+.meter span { font-family: var(--sans); font-weight: 500; color: var(--muted); }
+/* 세로 눈금선 + 지금 깊이 표시 */
+.meter::before {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: -80px;
+  width: 2px;
+  height: 200px;
+  background:
+    linear-gradient(var(--accent), var(--accent)) 0 0 / 100% calc(var(--d, 0) * 100%) no-repeat,
+    color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+/* 폰: 본문을 가리지 않게 오른쪽 위 작은 배지로 (눈금선 없이) */
+@media (max-width: 700px) {
+  .meter {
+    top: 12px;
+    right: 12px;
+    translate: none;
+    padding: 6px 8px;
+    border-radius: 6px;
+    background: color-mix(in srgb, #010509 55%, transparent);
+    font-size: 10px;
+  }
+  .meter::before { display: none; }
+}

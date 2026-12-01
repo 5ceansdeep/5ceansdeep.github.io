@@ -4,6 +4,9 @@ import Timeline from './sections/Timeline.tsx'
 import Ai from './sections/Ai.tsx'
 import Github from './sections/Github.tsx'
 import PaletteSwitch from './sections/PaletteSwitch.tsx'
+import Thermal from './sections/Thermal.tsx'
+import Ocean from './sections/Ocean.tsx'
+import Ascii from './sections/Ascii.tsx'
 
 export default function App() {
   return (
@@ -13,6 +16,9 @@ export default function App() {
       <Ai />
       <Github />
       <Timeline />
+      <Thermal />
+      <Ocean />
+      <Ascii />
       <PaletteSwitch />
     </main>
   )

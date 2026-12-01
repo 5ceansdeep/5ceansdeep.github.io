@@ -2,7 +2,6 @@
 .ai {
   background: var(--paper-2);
   padding: 120px 64px;
-  word-break: keep-all;
 }
 
 .head { margin-bottom: 40px; }
