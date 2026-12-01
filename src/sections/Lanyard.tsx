@@ -102,8 +102,9 @@ function Badge() {
   const left = useStrap(-1, card, strapTex)
   const right = useStrap(1, card, strapTex)
   const geo = useMemo(() => ({ body: cardGeometry(), face: faceGeometry() }), [])
-  const face = useFace()
-  const back = useBack()
+  const face = useFace(palette)
+  const back = useBack(palette)
+  const cardColor = useMemo(() => cardColors().card, [palette])
   const grab = useRef<Grab | null>(null)
   const kicked = useRef(false)
   const tmp = useMemo(() => ({
@@ -193,7 +194,7 @@ function Badge() {
         >
           {/* 카드 몸체: 둥근 모서리 + 끈 구멍 뚫린 PVC 판, 표면 코팅 광택 */}
           <mesh geometry={geo.body} castShadow receiveShadow>
-            <meshPhysicalMaterial color="#fff" roughness={0.55} clearcoat={1} clearcoatRoughness={0.18} />
+            <meshPhysicalMaterial color={cardColor} roughness={0.55} clearcoat={1} clearcoatRoughness={0.18} />
           </mesh>
           {/* 앞면 인쇄. 텍스처라서 조명·코팅 반사를 같이 받음 */}
           <mesh name="face" geometry={geo.face} position-z={CARD.d / 2 + 0.0008} receiveShadow>
@@ -274,7 +275,31 @@ function faceGeometry() {
 }
 
 // 카드 앞면을 캔버스에 그려 텍스처로. 좌표는 Figma 카드 px (324x435)
-function useFace() {
+// 사원증 색: CSS 토큰(--card, --card-ink, --pop, --on-pop)을 캔버스가 읽을 수 있는 rgb로 바꿈
+function cardColors() {
+  const probe = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!
+  const el = document.createElement('i')
+  document.body.appendChild(el)
+  const rgb = (v: string, fallback: string) => {
+    el.style.color = fallback
+    el.style.color = v
+    probe.clearRect(0, 0, 1, 1)
+    probe.fillStyle = getComputedStyle(el).color
+    probe.fillRect(0, 0, 1, 1)
+    const [r, g, b] = probe.getImageData(0, 0, 1, 1).data
+    return [r, g, b]
+  }
+  const card = rgb('var(--card)', '#fff')
+  const ink = rgb('var(--card-ink)', '#000')
+  const photo = rgb('var(--pop)', '#ddd')
+  const onPhoto = rgb('var(--on-pop)', '#000')
+  el.remove()
+  const css = (c: number[]) => `rgb(${c[0]},${c[1]},${c[2]})`
+  const mix = (t: number) => css(card.map((v, i) => Math.round(v + (ink[i] - v) * t)))
+  return { card: css(card), ink: css(ink), photo: css(photo), onPhoto: css(onPhoto), line: mix(0.2), muted: mix(0.55) }
+}
+
+function useFace(palette?: string) {
   return useMemo(() => {
     const W = 324, H = 435, S = 4
     const c = document.createElement('canvas')
@@ -289,12 +314,13 @@ function useFace() {
     const serif = (px: number) => `${px}px "Instrument Serif", serif`
 
     const draw = () => {
+      const C = cardColors()
       g.setTransform(S, 0, 0, S, 0, 0)
-      g.fillStyle = '#fff'
+      g.fillStyle = C.card
       g.fillRect(0, 0, W, H)
-      g.fillStyle = '#000'
+      g.fillStyle = C.ink
       g.textBaseline = 'top'
-      g.strokeStyle = '#000'
+      g.strokeStyle = C.ink
       g.lineWidth = 0.5
       // 가는 세리프가 작은 카드에서 흐려지지 않게 획을 살짝 두껍게
       const text = (t: string, x: number, y: number) => { g.strokeStyle = g.fillStyle; g.fillText(t, x, y); g.strokeText(t, x, y) }
@@ -311,21 +337,21 @@ function useFace() {
         g.drawImage(photo, px + (104 - photo.width * k) / 2, py + (130 - photo.height * k) / 2, photo.width * k, photo.height * k)
         g.restore()
       } else {
-        g.fillStyle = '#fafafa'
+        g.fillStyle = C.photo
         g.fillRect(px, py, 104, 130)
-        g.fillStyle = '#999'
+        g.fillStyle = C.onPhoto
         g.font = serif(16)
         g.textAlign = 'center'
         g.fillText('photo', px + 52, py + 57)
         g.textAlign = 'left'
       }
-      g.strokeStyle = '#e5e5e5'
+      g.strokeStyle = C.line
       g.lineWidth = 1
       g.strokeRect(px + 0.5, py + 0.5, 103, 129)
 
-      g.fillStyle = '#ccc'
+      g.fillStyle = C.line
       g.fillRect(34, 313, W - 68, 1)
-      g.fillStyle = '#000'
+      g.fillStyle = C.ink
       g.font = serif(40)
       text(`${profile.firstName} ${profile.lastName}`, 34, 329)
 
@@ -354,11 +380,11 @@ function useFace() {
       return links.find((l) => x >= l.x && x <= l.x + l.w && y >= l.y && y <= l.y + l.h)?.href
     }
     return { tex, hit }
-  }, [])
+  }, [palette])
 }
 
 // 카드 뒷면: 실제 사원증 뒷면처럼 '주우면 돌려주세요' + 항목 몇 줄 + 바코드. 내용은 profile.back
-function useBack() {
+function useBack(palette?: string) {
   const tex = useMemo(() => {
     const W = 324, H = 435, S = 4
     const c = document.createElement('canvas')
@@ -372,10 +398,11 @@ function useBack() {
     const mono = (px: number, w = 400) => `${w} ${px}px "Courier Prime", monospace`
 
     const draw = () => {
+      const C = cardColors()
       g.setTransform(S, 0, 0, S, 0, 0)
-      g.fillStyle = '#fff'
+      g.fillStyle = C.card
       g.fillRect(0, 0, W, H)
-      g.fillStyle = '#000'
+      g.fillStyle = C.ink
       g.textBaseline = 'top'
 
       // 윗부분은 끈 구멍 자리라 비워 둠
@@ -383,15 +410,15 @@ function useBack() {
       g.fillText('IF FOUND, PLEASE RETURN TO', 34, 74)
       g.font = serif(26)
       g.fillText(profile.back.returnTo, 34, 92)
-      g.fillStyle = '#ccc'
+      g.fillStyle = C.line
       g.fillRect(34, 132, W - 68, 1)
 
       let y = 150
       for (const { label, value } of profile.back.fields) {
-        g.fillStyle = '#888'
+        g.fillStyle = C.muted
         g.font = mono(10, 700)
         g.fillText(label, 34, y)
-        g.fillStyle = '#000'
+        g.fillStyle = C.ink
         g.font = serif(20)
         g.fillText(value, 34, y + 14)
         y += 44
@@ -403,7 +430,7 @@ function useBack() {
       while (x < W - 34) {
         const code = seed.charCodeAt(i % seed.length) + i * 7
         const w = 1 + (code % 3)
-        if (i % 2 === 0) { g.fillStyle = '#000'; g.fillRect(x, 352, w, 40) }
+        if (i % 2 === 0) { g.fillStyle = C.ink; g.fillRect(x, 352, w, 40) }
         x += w + 1 + ((code >> 2) % 2)
         i++
       }
@@ -415,7 +442,7 @@ function useBack() {
     draw()
     Promise.all([document.fonts.load(serif(20)), document.fonts.load(mono(10))]).then(draw)
     return t
-  }, [])
+  }, [palette])
   useEffect(() => () => tex.dispose(), [tex])
   return tex
 }
