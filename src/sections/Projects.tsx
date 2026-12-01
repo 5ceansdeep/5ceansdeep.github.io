@@ -45,7 +45,7 @@ function Entry({ p, i }: { p: Project; i: number }) {
       {/* 사원증 모양 카드: 이름·기간·역할·링크 */}
       {/* card·card-slot: 테마별 카드 모양(src/theme-cards.css)이 잡는 이름 */}
       <article className={`${s.badge} card`}>
-        <span className={`${s.slot} card-slot`} aria-hidden />
+        {/* <span className={`${s.slot} card-slot`} aria-hidden /> 끈 구멍: 카드 비율이 어색해서 뺌 */}
         {/* 첫 화면 사원증처럼: 왼쪽 번호·이름, 오른쪽 증명사진 자리에 대표 그림 */}
         <div className={s.idRow}>
           <div>
