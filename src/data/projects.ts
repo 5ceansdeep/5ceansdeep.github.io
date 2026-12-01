@@ -37,8 +37,8 @@ export const projects: Project[] = [
     period: '2026.03 — 2026.11',
     role: '졸업작품 · 개인',
     stack: ['Next.js', 'React Three Fiber', 'NestJS', 'TypeScript', 'React', 'Zustand', 'Tailwind CSS', 'Prisma', 'PostgreSQL', 'Gemini API', 'Vercel', 'Railway', 'Playwright'],
-    thumbnail: '/cabinet.png',
-    screenshot: '/cabinet-demo.gif', // 로컬 실행 녹화: 편지 '친구들이랑 드라이브' → 디스크 도착 → 넘기기 → 재생
+    thumbnail: '/cabinet.webp',
+    screenshot: '/cabinet-demo.mp4', // 로컬 실행 녹화: 편지 '친구들이랑 드라이브' → 디스크 도착 → 넘기기 → 재생
     github: 'https://github.com/5ceansdeep/cabinet',
     // live: 'https://cabinet-flame-zeta.vercel.app', // 백엔드 내려가 있음. 다시 켜면 주석 해제
     // 출처: 졸업 발표 자료(2026.11), cabinet 레포 docs/recommend-journey.md, 커밋 efa606d
@@ -103,8 +103,8 @@ export const projects: Project[] = [
     period: '2025.07 — 2025.09', // GitHub 레포 커밋 기간 기준
     role: 'Frontend · 웹 소모임 토이 프로젝트',
     stack: ['React', 'JavaScript', 'Create React App', 'Vercel'],
-    thumbnail: '/saymary.png',
-    screenshot: '/saymary-coaching.png',
+    thumbnail: '/saymary.webp',
+    screenshot: '/saymary-coaching.webp',
     github: 'https://github.com/5ceansdeep/saymary_frontend',
     highlights: [
       { text: '웹 개발 동아리 ComWith 소모임 토이 프로젝트, 소규모 프로젝트 최우수 선정', uses: ['React', 'JavaScript'] },
@@ -132,8 +132,8 @@ export const projects: Project[] = [
     period: '2025.04 — 2026.01',
     role: 'Frontend · 기획 · 창업동아리 멋진으른',
     stack: ['React Native', 'React', 'Figma'],
-    thumbnail: '/ttiring.png',
-    screenshot: '/ttiring-list.png', // 장학금 공지 목록 (폰 화면)
+    thumbnail: '/ttiring.webp',
+    screenshot: '/ttiring-list.webp', // 장학금 공지 목록 (폰 화면)
     highlights: [
       { text: '여러 기관 사이트의 공지를 한곳에서 조회·필터·알림', uses: [] },
       { text: '사용자 설문과 페르소나로 MVP 기능 우선순위 결정, DAU·MAU·리텐션 지표 설계', uses: [] },
