@@ -36,9 +36,9 @@
   top: 48px;
   padding: 44px 23px 18px;
   background: var(--surface);
-  border-radius: 5px;
+  border-radius: var(--card-radius);
   border: 1px solid var(--line);
-  box-shadow: 8px 10px 24px rgba(0, 0, 0, 0.25);
+  box-shadow: var(--card-shadow);
 }
 .slot {
   position: absolute;
@@ -178,7 +178,8 @@
   padding: 20px 20px 16px;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 5px;
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
 }
 .metric { display: flex; flex-direction: column; gap: 4px; margin: 0 0 14px; }
 .metric b { font: 900 clamp(26px, 2.6vw, 34px) / 1 var(--display); letter-spacing: -0.02em; color: var(--accent); }
