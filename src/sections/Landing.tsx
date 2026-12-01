@@ -1,6 +1,9 @@
 import { profile } from '../data/profile.ts'
-import Lanyard from './Lanyard.tsx'
+import { lazy, Suspense } from 'react'
 import s from './Landing.module.css'
+
+// 3D 사원증(three.js + 물리 엔진)은 따로 받아서 글자가 먼저 뜨게
+const Lanyard = lazy(() => import('./Lanyard.tsx'))
 
 export default function Landing() {
   return (
@@ -19,7 +22,7 @@ export default function Landing() {
         </nav>
       </div>
 
-      <Lanyard />
+      <Suspense fallback={null}><Lanyard /></Suspense>
 
       {/* 같은 이름을 외곽선만 사원증 앞에 한 번 더 → 카드 위로 글자 윤곽이 비침 */}
       <p className={`${s.name} ${s.outline}`} aria-hidden>

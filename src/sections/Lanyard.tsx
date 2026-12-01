@@ -54,9 +54,12 @@ const segProps: RigidBodyProps = {
 }
 
 export default function Lanyard() {
+  const visible = useOnScreen()
   return (
     // fov 25에서 z=18.77이면 화면 높이가 8.32 unit = Figma 832px
     <Canvas
+      dpr={[1, 1.5]} // 고해상도 화면에서도 1.5배까지만 그림 (2배 대비 픽셀 절반 남짓)
+      frameloop={visible ? 'always' : 'never'} // 첫 화면이 안 보이면 렌더·물리 멈춤
       shadows="variance"
       gl={{ toneMapping: THREE.NeutralToneMapping }} // 흰 카드가 회색으로 안 죽는 톤 매핑
       camera={{ position: [0, 0, 18.77], fov: 25 }}
@@ -274,6 +277,21 @@ function faceGeometry() {
   return geo
 }
 
+// 첫 화면(사원증)이 화면에 보이는지. 스크롤해 내려가거나 탭을 숨기면 false
+function useOnScreen() {
+  const [inView, setInView] = useState(true)
+  const [shown, setShown] = useState(!document.hidden)
+  useEffect(() => {
+    const el = document.querySelector('main > section:first-child')
+    const io = el && new IntersectionObserver(([e]) => setInView(e.isIntersecting))
+    if (el && io) io.observe(el)
+    const onVis = () => setShown(!document.hidden)
+    document.addEventListener('visibilitychange', onVis)
+    return () => { io?.disconnect(); document.removeEventListener('visibilitychange', onVis) }
+  }, [])
+  return inView && shown
+}
+
 // 카드 앞면을 캔버스에 그려 텍스처로. 좌표는 Figma 카드 px (324x435)
 // 사원증 색: CSS 토큰(--card, --card-ink, --pop, --on-pop)을 캔버스가 읽을 수 있는 rgb로 바꿈
 function cardColors() {
@@ -334,6 +352,8 @@ function useFace(palette?: string) {
         g.beginPath()
         g.rect(px, py, 104, 130)
         g.clip()
+        g.fillStyle = C.photo // 누끼 딴 사진 뒤 배경은 테마 색
+        g.fillRect(px, py, 104, 130)
         g.drawImage(photo, px + (104 - photo.width * k) / 2, py + (130 - photo.height * k) / 2, photo.width * k, photo.height * k)
         g.restore()
       } else {

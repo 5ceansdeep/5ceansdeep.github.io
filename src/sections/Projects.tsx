@@ -52,7 +52,7 @@ function Entry({ p, i }: { p: Project; i: number }) {
             <p className={s.no}>PROJECT No.{no(i)}</p>
             <h3 className={s.name}>{p.name}</h3>
           </div>
-          {p.thumbnail && <img className={s.thumb} src={p.thumbnail} alt="" />}
+          {p.thumbnail && <img className={s.thumb} src={p.thumbnail} alt="" loading="lazy" decoding="async" />}
         </div>
         <dl className={s.info}>
           <div><dt>PERIOD</dt><dd>{p.period}</dd></div>
@@ -68,7 +68,9 @@ function Entry({ p, i }: { p: Project; i: number }) {
       <div className={s.detail}>
         {/* 오른쪽: 큰 한 줄 소개 + 라벨 붙은 블록 2열 (왼쪽 STACK·수치, 오른쪽 구현 목록) */}
         <p className={s.headline}>{p.summary}</p>
-        {p.screenshot && <img className={s.shot} src={p.screenshot} alt={`${p.name} 화면`} loading="lazy" />}
+        {p.screenshot && (p.screenshot.endsWith('.mp4')
+          ? <video className={s.shot} src={p.screenshot} aria-label={`${p.name} 화면`} autoPlay muted loop playsInline preload="none" />
+          : <img className={s.shot} src={p.screenshot} alt={`${p.name} 화면`} loading="lazy" decoding="async" />)}
 
         <div className={s.blocks}>
           <div className={s.block}>

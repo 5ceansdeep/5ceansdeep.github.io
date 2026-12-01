@@ -109,7 +109,7 @@ export default function Ascii() {
     const g = c.getContext('2d')!
     let w = 0, h = 0
     const size = () => {
-      const dpr = Math.min(devicePixelRatio, 2)
+      const dpr = Math.min(devicePixelRatio, 1.5)
       w = innerWidth; h = innerHeight
       c.width = w * dpr; c.height = h * dpr
       g.setTransform(dpr, 0, 0, dpr, 0, 0)
@@ -163,6 +163,7 @@ export default function Ascii() {
     let raf = 0, last = performance.now(), nextSpawn = 0
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame)
+      if (now - last < 30) return // 30fps면 충분
       const dt = Math.min(0.05, (now - last) / 1000)
       last = now
       if (document.documentElement.scrollHeight !== bottomY) resetFloor() // 페이지 길이가 바뀌면(이미지 로드 등) 바닥 다시

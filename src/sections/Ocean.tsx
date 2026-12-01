@@ -96,7 +96,7 @@ export default function Ocean() {
     const g = fc.getContext('2d')!
     let w = 0, h = 0
     const size = () => {
-      const dpr = Math.min(devicePixelRatio, 2)
+      const dpr = Math.min(devicePixelRatio, 1.5)
       w = innerWidth; h = innerHeight
       fc.width = w * dpr; fc.height = h * dpr
       g.setTransform(dpr, 0, 0, dpr, 0, 0)
