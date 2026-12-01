@@ -56,15 +56,7 @@ html[data-palette='ascii'] .card::after {
   letter-spacing: 0.1em;
   color: var(--muted);
 }
-html[data-palette='ascii'] .card > :last-child::after {
-  content: '▌';
-  margin-left: 6px;
-  animation: card-blink 1s steps(1) infinite;
-}
-@keyframes card-blink { 50% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) {
-  html[data-palette='ascii'] .card > :last-child::after { animation: none; }
-}
+/* 카드 끝 깜빡이는 입력 커서(▌)는 뺌 */
 html[data-palette='ascii'] .card-slot { display: none; }
 html[data-palette='ascii'] .card img { mix-blend-mode: normal !important; filter: grayscale(1) contrast(1.1); }
 
