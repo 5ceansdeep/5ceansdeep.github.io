@@ -20,7 +20,9 @@ export type Project = {
   period: string
   role: string
   stack: string[] // 중요한 순서로
-  thumbnail?: string // public/ 기준 경로
+  thumbnail?: string // public/ 기준 경로. 사원증 증명사진 자리(작게)
+  screenshot?: string // public/ 기준 경로. 오른쪽 큰 제목 아래 넓은 화면 캡처
+  note?: string // 사원증 카드 맨 아래 작은 안내 한 줄 (예: 화면 비공개 사유)
   github?: string
   live?: string
   highlights: Highlight[] // 한 줄 핵심어로 짧게
@@ -35,6 +37,8 @@ export const projects: Project[] = [
     period: '2026.03 — 2026.11',
     role: '졸업작품 · 개인',
     stack: ['Next.js', 'React Three Fiber', 'NestJS', 'TypeScript', 'React', 'Zustand', 'Tailwind CSS', 'Prisma', 'PostgreSQL', 'Gemini API', 'Vercel', 'Railway', 'Playwright'],
+    thumbnail: '/cabinet.png',
+    screenshot: '/cabinet-demo.gif', // 로컬 실행 녹화: 편지 '친구들이랑 드라이브' → 디스크 도착 → 넘기기 → 재생
     github: 'https://github.com/5ceansdeep/cabinet',
     // live: 'https://cabinet-flame-zeta.vercel.app', // 백엔드 내려가 있음. 다시 켜면 주석 해제
     // 출처: 졸업 발표 자료(2026.11), cabinet 레포 docs/recommend-journey.md, 커밋 efa606d
@@ -99,6 +103,8 @@ export const projects: Project[] = [
     period: '2025.07 — 2025.09', // GitHub 레포 커밋 기간 기준
     role: 'Frontend · 웹 소모임 토이 프로젝트',
     stack: ['React', 'JavaScript', 'Create React App', 'Vercel'],
+    thumbnail: '/saymary.png',
+    screenshot: '/saymary-coaching.png',
     github: 'https://github.com/5ceansdeep/saymary_frontend',
     highlights: [
       { text: '웹 개발 동아리 ComWith 소모임 토이 프로젝트, 소규모 프로젝트 최우수 선정', uses: ['React', 'JavaScript'] },
@@ -111,6 +117,7 @@ export const projects: Project[] = [
     period: '2026.11 — 진행 중',
     role: 'Frontend · 기획 · 2인 개발',
     stack: ['React', 'TypeScript', 'Vite', 'React Router', 'Tailwind CSS', 'Figma'], // 본인 담당(프론트·디자인)만. 백엔드는 팀원
+    note: '회사 프로젝트라 화면·코드는 공개하지 않음',
     // 레포 비공개 → 링크 없음. 회사 프로젝트라 회사·고객사 이름, 내부 요구사항·수치는 빼고 맡은 역할만
     highlights: [
       { text: 'PRD 공동 작성, 디자인 시스템과 Figma 프로토타입 제작', uses: ['Figma'] },
@@ -124,14 +131,15 @@ export const projects: Project[] = [
     summary: '흩어진 교내 공지를 한곳에서 보는 학내 공지 통합 플랫폼',
     period: '2025.04 — 2026.01',
     role: 'Frontend · 기획 · 창업동아리 멋진으른',
-    stack: ['React', 'Figma'],
+    stack: ['React Native', 'React', 'Figma'],
+    thumbnail: '/ttiring.png',
+    screenshot: '/ttiring-list.png', // 장학금 공지 목록 (폰 화면)
     highlights: [
       { text: '여러 기관 사이트의 공지를 한곳에서 조회·필터·알림', uses: [] },
       { text: '사용자 설문과 페르소나로 MVP 기능 우선순위 결정, DAU·MAU·리텐션 지표 설계', uses: [] },
-      { text: 'Figma UI 설계와 React 프론트엔드 개발, 백엔드 팀원과 API 협업', uses: ['Figma', 'React'] },
+      { text: 'Figma UI 설계와 React Native 앱 프론트엔드 개발, 백엔드 팀원과 API 협업', uses: ['Figma', 'React Native', 'React'] },
       { text: '인천대학교 창업지원단 프로젝트(제9기 INU Startup Frontier)로 선정되어 싱가포르 SWITCH 박람회 참관', uses: [] },
       { text: '싱가포르 연수에서 유학생 대상 다국어 확장 검토', uses: [] },
-      { text: 'MVP까지 구현, 팀 해체로 배포 전 중단', uses: [] },
     ],
     cases: [],
   },

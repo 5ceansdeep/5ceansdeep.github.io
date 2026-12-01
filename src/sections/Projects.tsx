@@ -43,16 +43,22 @@ function Entry({ p, i }: { p: Project; i: number }) {
   return (
     <li className={s.entry}>
       {/* 사원증 모양 카드: 이름·기간·역할·링크 */}
-      <article className={s.badge}>
-        <span className={s.slot} aria-hidden />
-        <p className={s.no}>PROJECT No.{no(i)}</p>
-        {p.thumbnail && <div className={s.thumb}><img src={p.thumbnail} alt="" /></div>}
-        <h3 className={s.name}>{p.name}</h3>
-        <p className={s.summary}>{p.summary}</p>
+      {/* card·card-slot: 테마별 카드 모양(src/theme-cards.css)이 잡는 이름 */}
+      <article className={`${s.badge} card`}>
+        <span className={`${s.slot} card-slot`} aria-hidden />
+        {/* 첫 화면 사원증처럼: 왼쪽 번호·이름, 오른쪽 증명사진 자리에 대표 그림 */}
+        <div className={s.idRow}>
+          <div>
+            <p className={s.no}>PROJECT No.{no(i)}</p>
+            <h3 className={s.name}>{p.name}</h3>
+          </div>
+          {p.thumbnail && <img className={s.thumb} src={p.thumbnail} alt="" />}
+        </div>
         <dl className={s.info}>
           <div><dt>PERIOD</dt><dd>{p.period}</dd></div>
           <div><dt>ROLE</dt><dd>{p.role}</dd></div>
         </dl>
+        {p.note && <p className={s.note}>{p.note}</p>}
         <div className={s.links}>
           {p.github && <a className={s.btn} href={p.github} target="_blank" rel="noreferrer">GitHub ↗</a>}
           {p.live && <a className={`${s.btn} ${s.primary}`} href={p.live} target="_blank" rel="noreferrer">Live ↗</a>}
@@ -60,33 +66,47 @@ function Entry({ p, i }: { p: Project; i: number }) {
       </article>
 
       <div className={s.detail}>
-        <div className={s.tagsHead}>
-          <p className={s.label}>STACK</p>
-          <p className={s.hint}>{pick ? `${pick}를 쓴 곳` : '눌러서 어디에 썼는지 보기'}</p>
-        </div>
-        <div className={s.tags} role="group" aria-label="기술 스택: 누르면 쓰인 곳 강조">
-          {tags.map((t) => (
-            <button key={t} className={s.tag} aria-pressed={pick === t} onClick={() => setPick(pick === t ? null : t)}>{t}</button>
-          ))}
-          {rest.map((t) => <span key={t} className={`${s.tag} ${s.plain}`}>{t}</span>)}
-        </div>
+        {/* 오른쪽: 큰 한 줄 소개 + 라벨 붙은 블록 2열 (왼쪽 STACK·수치, 오른쪽 구현 목록) */}
+        <p className={s.headline}>{p.summary}</p>
+        {p.screenshot && <img className={s.shot} src={p.screenshot} alt={`${p.name} 화면`} loading="lazy" />}
 
-        <ul className={`${s.highlights} ${pick ? s.picking : ''}`}>
-          {p.highlights.map((h) => (
-            <li key={h.text} className={pick && h.uses.includes(pick) ? s.on : undefined}><span>{h.text}</span></li>
-          ))}
-        </ul>
+        <div className={s.blocks}>
+          <div className={s.block}>
+            <div className={s.tagsHead}>
+              <p className={s.label}>STACK</p>
+              <p className={s.hint}>{pick ? `${pick}를 쓴 곳` : '눌러서 어디에 썼는지 보기'}</p>
+            </div>
+            <div className={s.tags} role="group" aria-label="기술 스택: 누르면 쓰인 곳 강조">
+              {tags.map((t) => (
+                <button key={t} className={s.tag} aria-pressed={pick === t} onClick={() => setPick(pick === t ? null : t)}>{t}</button>
+              ))}
+              {rest.map((t) => <span key={t} className={`${s.tag} ${s.plain}`}>{t}</span>)}
+            </div>
 
-        {p.stats && (
-          <dl className={s.stats}>
-            {p.stats.map((st) => <div key={st.label}><dt>{st.label}</dt><dd>{st.value}</dd></div>)}
-          </dl>
-        )}
+            {p.stats && (
+              <>
+                <p className={`${s.label} ${s.statsHead}`}>NUMBERS</p>
+                <dl className={s.stats}>
+                  {p.stats.map((st) => <div key={st.label}><dt>{st.label}</dt><dd>{st.value}</dd></div>)}
+                </dl>
+              </>
+            )}
+          </div>
+
+          <div className={s.block}>
+            <p className={s.label}>WHAT I BUILT</p>
+            <ul className={`${s.highlights} ${pick ? s.picking : ''}`}>
+              {p.highlights.map((h) => (
+                <li key={h.text} className={pick && h.uses.includes(pick) ? s.on : undefined}><span>{h.text}</span></li>
+              ))}
+            </ul>
+          </div>
+        </div>
 
         {p.cases.length > 0 && <p className={`${s.label} ${s.casesHead}`}>TROUBLESHOOTING</p>}
         <div className={s.cases}>
           {p.cases.map((c) => (
-            <section key={c.title} className={s.case}>
+            <section key={c.title} className={`${s.case} card`}>
               {c.metric && <p className={s.metric}><b>{c.metric.value}</b><span>{c.metric.label}</span></p>}
               <h4 className={s.caseTitle}>{c.title}</h4>
               <dl className={s.caseShort}>

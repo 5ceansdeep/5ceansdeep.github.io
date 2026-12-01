@@ -5,7 +5,6 @@
     var(--paper-2);
   padding: 120px 64px;
   overflow-x: clip;
-  word-break: keep-all;
 }
 
 .header {
@@ -17,7 +16,8 @@
 
 .entry {
   display: grid;
-  grid-template-columns: minmax(220px, 260px) minmax(0, 960px);
+  grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
+  max-width: 1200px;
   gap: clamp(32px, 6vw, 88px);
   align-items: start;
 }
@@ -37,7 +37,8 @@
   padding: 44px 23px 18px;
   background: var(--surface);
   border-radius: 5px;
-  box-shadow: 13px 5px 21.7px color-mix(in srgb, var(--ink) 22%, transparent);
+  border: 1px solid var(--line);
+  box-shadow: 8px 10px 24px rgba(0, 0, 0, 0.25);
 }
 .slot {
   position: absolute;
@@ -51,16 +52,18 @@
   box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.3), 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 .no { margin: 8px 0 0; font: 10px/1 var(--type); letter-spacing: 0.12em; color: var(--muted); }
-.thumb { margin-top: 16px; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 3px; }
-.thumb img { width: 100%; height: 100%; object-fit: cover; }
-.name { margin: 14px 0 0; text-wrap: balance; font-size: 32px; font-weight: 400; line-height: 1.1; }
-.summary { margin: 6px 0 0; font-size: 15px; line-height: 1.35; font-style: italic; color: var(--muted); }
+.idRow { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.idRow > div { min-width: 0; }
+/* 흰 바탕 그림을 multiply로 크림 카드에 녹임 (흰 네모 안 보이게) */
+.thumb { flex: none; width: 64px; height: auto; margin-top: 4px; border-radius: 3px; mix-blend-mode: multiply; }
+.name { margin: 14px 0 0; text-wrap: balance; font-family: var(--serif); font-size: 34px; overflow-wrap: anywhere; /* 아주 좁을 때만 이름 안에서 끊음 */ font-weight: 400; line-height: 1.1; }
 
 .info { margin: 18px 0 0; }
 .info div { display: flex; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); }
 .info dt { flex: none; width: 52px; font: 10px/1.6 var(--type); letter-spacing: 0.08em; color: var(--muted); }
 .info dd { margin: 0; font-size: 15px; line-height: 1.3; }
 
+.note { margin: 14px 0 0; font-size: 13px; line-height: 1.4; color: var(--muted); }
 .links { display: flex; gap: 8px; margin-top: 16px; }
 .btn {
   padding: 6px 12px;
@@ -75,10 +78,35 @@
 .btn:hover { background: var(--accent); color: var(--on-accent); }
 .btn.primary { background: var(--accent); color: var(--on-accent); }
 
-/* ── 상세 ── */
+/* ── 상세: 큰 한 줄 소개 + 블록 2열 ── */
+.headline {
+  margin: 0;
+  max-width: 18em;
+  font: 800 clamp(26px, 3.4vw, 44px) / 1.2 var(--display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: var(--accent);
+}
+/* 큰 화면 캡처: 둥근 모서리 + 그림자. 높이 상한이 있어서 세로 폰 화면은 폰 크기로 줄고, 가로 화면은 칸 폭까지 */
+.shot {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 560px;
+  height: auto;
+  margin-top: 28px;
+  border-radius: 8px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+}
+.blocks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px clamp(24px, 4vw, 56px);
+  margin-top: 40px;
+}
 .tagsHead { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
 .label { margin: 0; font: 700 12px/1 var(--type); letter-spacing: 0.06em; color: var(--accent); }
-.hint { margin: 0; font: 400 13px/1 var(--type); color: var(--muted); }
+.hint { margin: 0; font: 400 13px/1 var(--sans); color: var(--muted); }
 
 /* 기술 태그: 원래 필터 태그 모양(알약), 크기만 키움. 누르면 accent */
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
@@ -97,12 +125,10 @@
 .tag[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .tag.plain { border-style: dashed; background: transparent; color: var(--muted); cursor: default; }
 
-/* 구현 목록: 한 줄 핵심어를 2열로. 태그를 고르면 해당 줄에 형광펜, 나머지는 흐리게 */
+/* 구현 목록: 한 줄씩. 태그를 고르면 해당 줄에 형광펜, 나머지는 흐리게 */
 .highlights {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
-  gap: 0 32px;
-  margin: 28px 0 0;
+  margin: 14px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -113,27 +139,29 @@
   line-height: 1.4;
   transition: opacity 0.2s;
 }
-.picking li { opacity: 0.3; }
+.picking li { opacity: 0.55; }
 .picking li.on { opacity: 1; }
 .picking li.on span {
-  background: linear-gradient(transparent 50%, color-mix(in srgb, var(--pop) 75%, transparent) 50%);
+  background: var(--pop);
+  padding: 1px 4px;
+  border-radius: 2px;
   color: var(--on-pop);
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
 
 /* 베타 수치: 큰 숫자 한 줄 */
+.statsHead { margin-top: 32px; }
 .stats {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-  gap: 16px;
-  margin: 28px 0 0;
-  padding: 18px 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 16px;
+  margin: 14px 0 0;
+  padding: 16px 0 0;
   border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
 }
 .stats div { display: flex; flex-direction: column-reverse; gap: 6px; }
-.stats dt { font: 11px/1.3 var(--type); letter-spacing: 0.04em; color: var(--muted); }
+.stats dt { font: 13px/1.3 var(--sans); color: var(--muted); }
 .stats dd { margin: 0; font: 900 clamp(28px, 3vw, 40px) / 1 var(--display); letter-spacing: -0.02em; color: var(--accent); }
 
 /* 트러블슈팅: 사례마다 카드 한 장. 결과 수치 크게, 문제·원인·해결 한 줄씩, 긴 설명은 접기 */
@@ -148,13 +176,13 @@
   display: flex;
   flex-direction: column;
   padding: 20px 20px 16px;
-  background: color-mix(in srgb, var(--surface) 65%, transparent);
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 5px;
 }
 .metric { display: flex; flex-direction: column; gap: 4px; margin: 0 0 14px; }
 .metric b { font: 900 clamp(26px, 2.6vw, 34px) / 1 var(--display); letter-spacing: -0.02em; color: var(--accent); }
-.metric span { font: 11px/1.3 var(--type); color: var(--muted); }
+.metric span { font: 13px/1.3 var(--sans); color: var(--muted); }
 .caseTitle { margin: 0; font: 800 19px/1.25 var(--display); letter-spacing: -0.01em; color: var(--ink); }
 .caseShort { margin: 12px 0 0; }
 .caseShort div { display: grid; grid-template-columns: 34px 1fr; gap: 8px; padding: 6px 0; border-top: 1px solid var(--line); }
@@ -172,6 +200,20 @@
 @media (max-width: 860px) {
   .projects { padding: 80px 16px; }
   .entry { grid-template-columns: 1fr; }
-  .badge { position: static; max-width: 300px; }
+  .badge { position: static; max-width: 360px; }
   .tagsHead { flex-direction: column; gap: 8px; }
+
 }
+
+/* 카드(사원증·트러블슈팅)는 테마 상관없이 크림 바탕 + 진한 글자. 안쪽 토큰을 카드 기준으로 바꿔 끼움 */
+.badge, .case {
+  --accent: var(--card-ink);
+  --ink: var(--card-ink);
+  --muted: color-mix(in srgb, var(--card-ink) 65%, var(--card));
+  --line: color-mix(in srgb, var(--card-ink) 18%, var(--card));
+  --on-accent: var(--card);
+  background: var(--card);
+  color: var(--ink);
+  border-color: transparent;
+}
+@media (max-width: 1100px) { .blocks { grid-template-columns: 1fr; } }
