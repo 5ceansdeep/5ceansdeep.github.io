@@ -1,12 +1,26 @@
 import { useEffect, useRef } from 'react'
 import { usePalette } from '../palette.ts'
 
-// 아스키 아트 테마 배경: 그림이 화면 위에서 무작위로 떨어지다 바닥에 닿으면 글자 하나하나로 부서져
+// 비트맵(픽셀) 테마 배경: 그림이 화면 위에서 무작위로 떨어지다 페이지 맨 끝에 닿으면 칸 하나하나로 부서져
 // 모래처럼 흩어지고 쌓였다가 사라짐. 'ascii' 테마일 때만. 움직임 줄이기 설정이면 아무것도 안 그림
 
-// 그림은 손으로 안 그리고 만들어 냄: 음영 있는 도형을 작은 캔버스에 그려 픽셀 밝기 → 글자 밀도로 바꿈
-// (밝을수록 빽빽한 글자. 레퍼런스처럼 명암이 글자로 표현됨)
-const RAMP = " .'`^,:;Il!i><~+_-?][}{1)(|/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$"
+// 그림은 만들어 냄: 음영 있는 도형을 작은 캔버스에 그려 칸마다 밝기 → 비트맵 무늬 단계로 바꿈
+// 단계: 0 빈칸 · 1 점 · 2 + · 3 × · 4 ○ · 5 성긴 체크 · 6 촘촘한 체크 · 7 꽉 찬 칸 (밝을수록 빽빽)
+const LEVELS = 7
+const C = 8 // 칸 한 변(px)
+// 무늬 한 칸 그리기. 8px 칸 안에 1~2px 사각형들로 (픽셀 폰트처럼 각지게)
+function drawCell(g: CanvasRenderingContext2D, lv: number, x: number, y: number) {
+  const r = (a: number, b: number, w: number, h: number) => g.fillRect(x + a, y + b, w, h)
+  switch (lv) {
+    case 1: r(3, 3, 2, 2); break
+    case 2: r(3, 1, 2, 6); r(1, 3, 6, 2); break
+    case 3: r(1, 1, 2, 2); r(5, 1, 2, 2); r(3, 3, 2, 2); r(1, 5, 2, 2); r(5, 5, 2, 2); break
+    case 4: r(2, 1, 4, 1); r(2, 6, 4, 1); r(1, 2, 1, 4); r(6, 2, 1, 4); break
+    case 5: r(0, 0, 2, 2); r(4, 0, 2, 2); r(2, 2, 2, 2); r(6, 2, 2, 2); r(0, 4, 2, 2); r(4, 4, 2, 2); r(2, 6, 2, 2); r(6, 6, 2, 2); break
+    case 6: r(0, 0, 7, 2); r(0, 5, 7, 2); r(0, 2, 2, 3); r(5, 2, 2, 3); break // 굵은 테 네모
+    case 7: r(0, 0, 7, 7); break
+  }
+}
 type Shape = { aspect: number; draw: (g: CanvasRenderingContext2D) => void } // 단위 정사각형(0~1)에 그림. aspect = 높이/폭
 const radial = (g: CanvasRenderingContext2D, x: number, y: number, r: number) => {
   const gr = g.createRadialGradient(x, y, 0, x, y, r)
@@ -47,18 +61,19 @@ const SHAPES: Shape[] = [
     g.globalCompositeOperation = 'source-over'
   } },
 ]
-const FONT = 13 // px
-const CW = FONT * 0.6, LH = FONT * 1.1 // 글자 한 칸 폭·줄 높이 (고정폭 글꼴)
 const SPAWN_MS = 2200 // 새 그림 떨어뜨리는 간격
 const GRAVITY = 900 // px/s²
 const MAX_GRAINS = 3500 // 바닥에 남는 글자 알갱이 최대 수 (넘으면 오래된 것부터 지움)
 const GRAIN_LIFE = 40 // 초, 바닥에 쌓인 알갱이가 사라지기까지 (바닥이 페이지 맨 끝이라 내려가 볼 때까지 남아 있게)
 const MAX_SPEED = 260 // px/s, 그림 낙하 최고 속도. 페이지가 길어서 끝없이 빨라지지 않게
+// 글자·카드·사진 자리는 그림을 지워서, 그림이 본문 '뒤로' 지나가는 것처럼 (글자 위에 안 겹치게)
+const KEEP_CLEAR = 'main > section :is(h1, h2, h3, h4, p, li, dt, dd, a, button, summary, img, .card)'
+const CLEAR_PAD = 6 // px, 지우는 칸 여유
 const MAX_PIECES = 14 // 동시에 떨어지는 그림 수 (화면 밖에서 떨어지는 중인 것 포함)
 
-// 도형 → 글자 줄들. cols칸 폭, 줄 수는 글자 칸 비율(CW/LH)로 맞춰서 찌그러지지 않게
-function toAscii(shape: Shape, cols: number) {
-  const rows = Math.round((cols * shape.aspect * CW) / LH)
+// 도형 → 칸별 단계(2차원 배열). 칸이 정사각형이라 줄 수 = 칸 수 × 비율
+function toCells(shape: Shape, cols: number) {
+  const rows = Math.round(cols * shape.aspect)
   const c = document.createElement('canvas'); c.width = cols; c.height = rows
   const g = c.getContext('2d', { willReadFrequently: true })!
   g.setTransform(cols, 0, 0, rows, 0, 0)
@@ -66,12 +81,23 @@ function toAscii(shape: Shape, cols: number) {
   const d = g.getImageData(0, 0, cols, rows).data
   return Array.from({ length: rows }, (_, y) => Array.from({ length: cols }, (_, x) => {
     const i = (y * cols + x) * 4, v = (d[i] / 255) * (d[i + 3] / 255)
-    return v < 0.04 ? ' ' : RAMP[Math.min(RAMP.length - 1, Math.floor(v * RAMP.length))]
-  }).join(''))
+    return v < 0.04 ? 0 : Math.min(LEVELS, 1 + Math.floor(v * LEVELS))
+  }))
 }
 
-type Piece = { art: string[]; x: number; y: number; vy: number }
-type Grain = { ch: string; x: number; y: number; vx: number; vy: number; rest: number; age: number }
+// 그림 한 장을 미리 캔버스에 그려 둠 (매 프레임은 이 그림을 붙이기만)
+function toSprite(cells: number[][], color: string) {
+  const c = document.createElement('canvas')
+  c.width = cells[0].length * C; c.height = cells.length * C
+  const g = c.getContext('2d')!
+  g.fillStyle = color
+  cells.forEach((row, y) => row.forEach((lv, x) => drawCell(g, lv, x * C, y * C)))
+  return c
+}
+
+type Art = { cells: number[][]; sprite: HTMLCanvasElement }
+type Piece = { art: Art; x: number; y: number; vy: number }
+type Grain = { lv: number; x: number; y: number; vx: number; vy: number; rest: number; age: number }
 
 export default function Ascii() {
   const on = usePalette() === 'ascii'
@@ -90,33 +116,44 @@ export default function Ascii() {
     }
     size()
     addEventListener('resize', size)
-    const color = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#eee'
+    const color = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#1c1ca8'
 
     // 도형마다 크기 두 가지씩 미리 만들어 둠
-    const ARTS = SHAPES.flatMap((sh) => [toAscii(sh, 40), toAscii(sh, 60)])
+    const ARTS: Art[] = SHAPES.flatMap((sh) => [36, 54].map((n) => { const cells = toCells(sh, n); return { cells, sprite: toSprite(cells, color) } }))
     const pieces: Piece[] = []
     const grains: Grain[] = []
     // 바닥 높이를 칸마다 기억 → 알갱이가 그 위에 쌓여 모래 언덕처럼
     let floor: number[] = []
-    const col = (x: number) => Math.max(0, Math.min(floor.length - 1, Math.floor(x / CW)))
+    const col = (x: number) => Math.max(0, Math.min(floor.length - 1, Math.floor(x / C)))
     // 좌표는 전부 페이지 기준(스크롤 포함). 바닥 = 마지막 섹션 끝 = 문서 맨 아래
     let bottomY = 0
-    const resetFloor = () => { bottomY = document.documentElement.scrollHeight; floor = Array.from({ length: Math.ceil(w / CW) + 1 }, () => bottomY) }
+    const resetFloor = () => { bottomY = document.documentElement.scrollHeight; floor = Array.from({ length: Math.ceil(w / C) + 1 }, () => bottomY) }
     resetFloor()
     addEventListener('resize', resetFloor)
 
+    // 비워 둘 자리(페이지 좌표). 레이아웃이 바뀌니 1초마다 다시 잼
+    let clear: { x: number; y: number; w: number; h: number }[] = []
+    const measure = () => {
+      clear = [...document.querySelectorAll(KEEP_CLEAR)].map((el) => {
+        const r = el.getBoundingClientRect()
+        return { x: r.left - CLEAR_PAD, y: r.top + scrollY - CLEAR_PAD, w: r.width + CLEAR_PAD * 2, h: r.height + CLEAR_PAD * 2 }
+      }).filter((r) => r.w > CLEAR_PAD * 2 && r.h > CLEAR_PAD * 2)
+    }
+    measure()
+    const remeasure = setInterval(measure, 1000)
+
     const spawn = () => {
       const art = ARTS[Math.floor(Math.random() * ARTS.length)]
-      const width = Math.max(...art.map((l) => l.length)) * CW
+      const width = art.sprite.width
       // 지금 보고 있는 화면 바로 위에서 떨어지기 시작
-      pieces.push({ art, x: Math.random() * Math.max(1, w - width), y: scrollY - art.length * LH, vy: 40 + Math.random() * 80 })
+      pieces.push({ art, x: Math.random() * Math.max(1, w - width), y: scrollY - art.sprite.height, vy: 40 + Math.random() * 80 })
     }
     // 부서지기: 공백 아닌 글자마다 알갱이 하나, 위·옆으로 튀게
     const shatter = (p: Piece) => {
-      p.art.forEach((line, r) => [...line].forEach((ch, k) => {
-        if (ch === ' ') return
+      p.art.cells.forEach((row, r) => row.forEach((lv, k) => {
+        if (!lv) return
         grains.push({
-          ch, x: p.x + k * CW, y: p.y + r * LH,
+          lv, x: p.x + k * C, y: p.y + r * C,
           vx: (Math.random() - 0.5) * 220, vy: -Math.random() * 260 - 40, rest: 0, age: 0,
         })
       }))
@@ -132,21 +169,19 @@ export default function Ascii() {
       if (now > nextSpawn && pieces.length < MAX_PIECES) { spawn(); nextSpawn = now + SPAWN_MS * (0.6 + Math.random() * 0.8) }
 
       g.clearRect(0, 0, w, h)
-      g.font = `${FONT}px 'Courier Prime', monospace`
-      g.textBaseline = 'top'
       g.fillStyle = color
 
       // 떨어지는 그림
-      g.globalAlpha = 0.5
+      g.globalAlpha = 0.9
       for (let i = pieces.length - 1; i >= 0; i--) {
         const p = pieces[i]
         p.vy = Math.min(MAX_SPEED, p.vy + GRAVITY * 0.35 * dt) // 그림은 천천히 (종이처럼)
         p.y += p.vy * dt
-        const bottom = p.y + p.art.length * LH
+        const bottom = p.y + p.art.sprite.height
         if (bottom >= bottomY - 2) { shatter(p); pieces.splice(i, 1); continue }
         const sy = p.y - scrollY // 화면 위치
-        if (sy > h || sy + p.art.length * LH < 0) continue // 화면 밖이면 안 그림
-        p.art.forEach((line, r) => g.fillText(line, p.x, sy + r * LH))
+        if (sy > h || sy + p.art.sprite.height < 0) continue // 화면 밖이면 안 그림
+        g.drawImage(p.art.sprite, Math.round(p.x), Math.round(sy))
       }
 
       // 모래 알갱이: 튀었다가 떨어져 바닥(또는 먼저 쌓인 알갱이 위)에 멈춤, 쌓인 뒤 서서히 사라짐
@@ -158,24 +193,29 @@ export default function Ascii() {
           q.vx *= 0.98
           if (q.x < 0 || q.x > w) q.vx *= -0.5
           const k = col(q.x)
-          if (q.y + LH >= floor[k]) { // 닿음 → 그 칸 위에 얹고 칸 높이를 올림
-            q.y = floor[k] - LH * 0.7
-            floor[k] -= LH * 0.35
+          if (q.y + C >= floor[k]) { // 닿음 → 그 칸 위에 얹고 칸 높이를 올림
+            q.y = floor[k] - C * 0.7
+            floor[k] -= C * 0.35
             q.rest = 1
           }
         } else {
           q.age += dt
-          if (q.age > GRAIN_LIFE) { floor[col(q.x)] = Math.min(bottomY, floor[col(q.x)] + LH * 0.35); grains.splice(i, 1); continue }
+          if (q.age > GRAIN_LIFE) { floor[col(q.x)] = Math.min(bottomY, floor[col(q.x)] + C * 0.35); grains.splice(i, 1); continue }
         }
         const sy = q.y - scrollY
-        if (sy < -LH || sy > h) continue
-        g.globalAlpha = 0.4 * (q.rest ? 1 - q.age / GRAIN_LIFE : 1)
-        g.fillText(q.ch, q.x, sy)
+        if (sy < -C || sy > h) continue
+        g.globalAlpha = 0.85 * (q.rest ? 1 - q.age / GRAIN_LIFE : 1)
+        drawCell(g, q.lv, Math.round(q.x), Math.round(sy))
       }
       g.globalAlpha = 1
+      // 본문 자리 지우기 (화면에 보이는 것만)
+      for (const r of clear) {
+        const sy = r.y - scrollY
+        if (sy < h && sy + r.h > 0) g.clearRect(r.x, sy, r.w, r.h)
+      }
     }
     raf = requestAnimationFrame(frame)
-    return () => { cancelAnimationFrame(raf); removeEventListener('resize', size); removeEventListener('resize', resetFloor) }
+    return () => { clearInterval(remeasure); cancelAnimationFrame(raf); removeEventListener('resize', size); removeEventListener('resize', resetFloor) }
   }, [on])
 
   if (!on) return null
