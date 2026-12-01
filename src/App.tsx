@@ -7,19 +7,19 @@ import PaletteSwitch from './sections/PaletteSwitch.tsx'
 import Thermal from './sections/Thermal.tsx'
 import Ocean from './sections/Ocean.tsx'
 import Ascii from './sections/Ascii.tsx'
-import Eyecatch from './sections/Eyecatch.tsx'
+// import Eyecatch from './sections/Eyecatch.tsx' // 미소녀 아이캐치: 주석 처리
 
 export default function App() {
   return (
     <main>
       <Landing />
-      <Eyecatch ep={1} />
+      {/* <Eyecatch ep={1} /> */}
       <Projects />
-      <Eyecatch ep={2} />
+      {/* <Eyecatch ep={2} /> */}
       <Ai />
-      <Eyecatch ep={3} />
+      {/* <Eyecatch ep={3} /> */}
       <Github />
-      <Eyecatch ep={4} />
+      {/* <Eyecatch ep={4} /> */}
       <Timeline />
       <Thermal />
       <Ocean />
