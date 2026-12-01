@@ -1,43 +1,27 @@
 /* 컨셉 테마별 카드 모양. 대상: Projects의 사원증 카드·트러블슈팅 카드(.card), 사원증 끈 구멍(.card-slot)
    글자·색 토큰은 그대로 쓰고 겉모양만 바꿈. 섹션 모듈 CSS보다 뒤에 와야 해서 html[...]로 우선순위를 올림 */
 
-/* ── 바다: 조개껍데기. 위는 둥근 부채꼴, 아래 가운데에 경첩, 바닥에서 퍼지는 골(줄무늬) + 진주빛 ── */
+/* ── 바다: 자개(조개 안쪽 진주층). 카드 모양은 그대로 두고, 표면이 보는 각도 따라 무지갯빛으로 은은히 비침
+   + 위에 가리비 엠블럼(public/shell.svg). 사원증은 끈 구멍 자리에 큰 가리비, 트러블슈팅 카드는 오른쪽 위에 작게 ── */
 html[data-palette='ocean'] .card {
-  border: 0;
-  border-radius: 48% 48% 18px 18px / 64px 64px 18px 18px;
-  padding-top: 52px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 14px;
   background:
-    repeating-conic-gradient(from -60deg at 50% 108%, transparent 0deg 7deg, rgba(150, 110, 70, 0.1) 7deg 9deg) , /* 골 */
-    radial-gradient(120% 60% at 30% 0%, rgba(255, 255, 255, 0.75), transparent 60%),                                 /* 진주 광택 */
-    linear-gradient(160deg, #fbf1e1, #f3dcd2 45%, #e6d9ef 80%, #d9ecee);                                            /* 분홍·보라·청록 진주빛 */
-  box-shadow: 0 14px 30px rgba(0, 20, 40, 0.35), inset 0 -6px 0 rgba(150, 110, 70, 0.12);
+    radial-gradient(90% 60% at 15% 0%, rgba(255, 255, 255, 0.9), transparent 60%),             /* 위쪽 광택 */
+    conic-gradient(from 210deg at 70% 120%, rgba(255, 200, 220, 0.35), rgba(200, 230, 255, 0.35),
+      rgba(210, 255, 235, 0.3), rgba(255, 240, 200, 0.3), rgba(255, 200, 220, 0.35)),           /* 자개 무지갯빛 */
+    linear-gradient(170deg, #fbf7f1, #f1e9e4);
+  box-shadow: 0 18px 40px rgba(0, 25, 45, 0.35), inset 0 1px 0 #fff, inset 0 0 24px rgba(255, 255, 255, 0.55);
 }
-/* 경첩(아래 가운데 작은 귀) */
-html[data-palette='ocean'] .card::after {
+html[data-palette='ocean'] .card-slot { display: none; }
+html[data-palette='ocean'] .card::before {
   content: '';
   position: absolute;
-  left: 50%;
-  bottom: -10px;
-  width: 64px;
-  height: 14px;
-  translate: -50% 0;
-  border-radius: 0 0 14px 14px;
-  background: #ead8c8;
-  box-shadow: 0 4px 8px rgba(0, 20, 40, 0.25);
+  background: url('/shell.svg') center / contain no-repeat;
+  filter: drop-shadow(0 2px 2px rgba(120, 60, 50, 0.2));
 }
-html[data-palette='ocean'] .card-slot { display: none; } /* 조개엔 끈 구멍 대신 → 맨 위 진주 */
-html[data-palette='ocean'] article.card::before {
-  content: '';
-  position: absolute;
-  top: 16px;
-  left: 50%;
-  width: 18px;
-  height: 18px;
-  translate: -50% 0;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #fff, #e9e4f2 45%, #b9b3cc);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
-}
+html[data-palette='ocean'] article.card::before { top: -22px; left: 50%; width: 48px; height: 50px; translate: -50% 0; }
+html[data-palette='ocean'] section.card::before { top: 14px; right: 14px; width: 26px; height: 27px; opacity: 0.85; }
 
 /* ── 열화상: 비커. 위에 주둥이, 왼쪽 눈금(ml), 유리 광택, 바닥에 데워진 액체 ── */
 html[data-palette='thermal'] .card {
