@@ -1,49 +1,31 @@
-/* 아이캐치: 세로로 긴 패널 3장. 들어올 때 1·3번은 위에서, 2번은 아래에서 차례로 밀려 들어옴 */
+/* 아이캐치: 비스듬히 잘린 띠 두 개. 위 띠는 왼쪽에서, 아래 띠(색 반전)는 오른쪽에서 하나씩 밀려 들어옴 */
 .eyecatch {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  padding: 64px 64px 24px;
-  background: var(--paper);
-}
-.panel {
-  aspect-ratio: 3 / 5; /* 화면 크기와 상관없이 같은 구도 */
-  max-height: 76vh;
+  gap: 18px;
+  padding: 72px 0 32px;
+  background: transparent;
   overflow: hidden;
-  border: 2px solid var(--accent);
-  background: var(--paper);
 }
-.panel canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-  translate: 0 -105%;
-  transition: translate 0.55s cubic-bezier(0.2, 0.9, 0.25, 1);
+.band {
+  height: clamp(140px, 26vh, 260px);
+  /* 위 띠: 왼쪽은 화면 끝까지, 오른쪽 끝이 아래로 비스듬히 */
+  clip-path: polygon(0 0, 68% 0, 94% 100%, 0 100%);
 }
-.panel:nth-child(2) canvas { translate: 0 105%; transition-delay: 0.18s; }
-.panel:nth-child(3) canvas { transition-delay: 0.36s; }
-.in .panel canvas { translate: 0 0; }
-
-/* 아래 자막 줄: 회차 · 제목 · つづく */
-.caption {
-  grid-column: 1 / -1;
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin: 8px 0 0;
-  font: 700 13px/1 var(--type);
-  letter-spacing: 0.08em;
-  color: var(--accent);
-  opacity: 0;
-  transition: opacity 0.3s 0.7s;
+/* 띠 자리는 그대로 두고 안의 그림만 밀려 들어옴 (자리가 화면에 있어야 스크롤 감지가 됨) */
+.band canvas { translate: -100% 0; transition: translate 0.7s cubic-bezier(0.2, 0.9, 0.25, 1); }
+/* 아래 띠: 오른쪽은 화면 끝까지, 왼쪽 끝이 비스듬히. 그림은 색 반전 */
+.band.flip {
+  clip-path: polygon(3% 0, 100% 0, 100% 100%, 13% 100%);
+  filter: invert(1);
 }
-.caption b { font-size: clamp(20px, 3vw, 32px); }
-.in .caption { opacity: 1; }
+.band.flip canvas { translate: 100% 0; }
+.band.in canvas { translate: 0 0; }
+.band canvas { display: block; width: 100%; height: 100%; }
 
 @media (max-width: 700px) {
-  .eyecatch { padding: 48px 16px 16px; gap: 4px; }
-
+  .eyecatch { padding: 48px 0 16px; gap: 10px; }
+  .band { height: 120px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .panel canvas, .caption { translate: none; opacity: 1; transition: none; }
+  .band canvas { translate: none; transition: none; }
 }

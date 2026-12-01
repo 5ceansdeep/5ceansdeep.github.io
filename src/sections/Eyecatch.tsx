@@ -2,9 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { usePalette } from '../palette.ts'
 import s from './Eyecatch.module.css'
 
-// 비트맵 테마(ascii) 전용 '아이캐치': 섹션 들어가기 전, 애니 중간 광고 전 화면처럼
-// 세로로 긴 패널 3장(눈 → 얼굴 → 상반신)이 위·아래에서 번갈아 밀려 들어옴 (짠 짠 짠).
-// 그림은 코드로 그린 오리지널 소녀를 네모 망점(하프톤)으로 바꿔서 그림
+// 비트맵 테마(ascii) 전용 '아이캐치': 섹션 들어가기 전, 비스듬히 잘린 띠 두 개가 스크롤할 때 하나씩 밀려 들어옴.
+// 위 띠는 눈 클로즈업, 아래 띠는 같은 소녀를 색 반전해서. 그림은 코드로 그린 오리지널 소녀를 네모 망점(하프톤)으로
 
 type Expr = 'smile' | 'wink' | 'surprised' | 'calm'
 const CELL = 6 // 망점 한 칸(px)
@@ -89,11 +88,12 @@ function drawGirl(g: CanvasRenderingContext2D, expr: Expr) {
   g.beginPath(); g.moveTo(0.5, 0.18); g.bezierCurveTo(0.52, 0.08, 0.62, 0.06, 0.6, 0.12); g.bezierCurveTo(0.58, 0.1, 0.54, 0.12, 0.51, 0.18); g.fillStyle = HAIR; g.fill(); outline(0.008)
 }
 
-// 소녀 그림의 일부(crop: 중심 x·y, 폭)를 패널 크기 망점으로
+// 소녀 그림의 일부(crop: 중심 x·y, 폭)를 띠 크기 망점으로. 분홍 바탕 + 파란 망점 (키치하게)
+const BG = '#ff6fae'
 function render(canvas: HTMLCanvasElement, expr: Expr, crop: [number, number, number]) {
   const W = canvas.clientWidth, H = canvas.clientHeight
   if (!W || !H) return
-  const dpr = Math.min(devicePixelRatio, 2)
+  const dpr = Math.min(devicePixelRatio, 1.5)
   canvas.width = W * dpr; canvas.height = H * dpr
   const cols = Math.ceil(W / CELL), rows = Math.ceil(H / CELL)
   // 1) 칸 수만큼 작은 캔버스에 해당 부분을 그림 → 픽셀 하나 = 망점 한 칸 밝기
@@ -106,59 +106,53 @@ function render(canvas: HTMLCanvasElement, expr: Expr, crop: [number, number, nu
   // 2) 어두운 칸일수록 큰 파란 네모
   const g = canvas.getContext('2d')!
   g.setTransform(dpr, 0, 0, dpr, 0, 0)
-  g.clearRect(0, 0, W, H)
+  g.fillStyle = BG
+  g.fillRect(0, 0, W, H)
   g.fillStyle = INK
   for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
     const dark = 1 - d[(y * cols + x) * 4] / 255
     const size = Math.round((CELL - 1) * Math.sqrt(dark))
-    if (size < 1) { g.fillRect(x * CELL + CELL / 2 - 0.5, y * CELL + CELL / 2 - 0.5, 1, 1); continue } // 흰 곳도 아주 작은 점 (망점 결)
+    if (size < 1) continue
     const o = (CELL - size) / 2
     g.fillRect(x * CELL + o, y * CELL + o, size, size)
   }
 }
 
-// 섹션별 아이캐치: 회차, 제목, 표정
-const EPISODES: Record<number, { title: string; expr: Expr }> = {
-  1: { title: 'PROJECTS', expr: 'smile' },
-  2: { title: 'WITH AI', expr: 'wink' },
-  3: { title: 'ACTIVITY', expr: 'surprised' },
-  4: { title: 'HISTORY', expr: 'calm' },
-}
-// 패널 3장 = 눈 클로즈업 → 얼굴 → 상반신 (crop: 중심 x, 중심 y, 폭)
-const SHOTS: [number, number, number][] = [[0.5, 0.52, 0.34], [0.5, 0.55, 0.62], [0.5, 0.78, 0.95]]
+// 섹션별 표정
+const EXPR: Record<number, Expr> = { 1: 'smile', 2: 'wink', 3: 'surprised', 4: 'calm' }
+// 띠 두 개의 구도 (crop: 중심 x, 중심 y, 폭). 위 = 눈, 아래 = 얼굴 아래쪽(볼, 입, 리본)
+const SHOTS: [number, number, number][] = [[0.5, 0.5, 0.62], [0.5, 0.72, 0.9]]
 
-export default function Eyecatch({ ep }: { ep: number }) {
-  const on = usePalette() === 'ascii'
-  const box = useRef<HTMLDivElement>(null)
+function Band({ expr, shot, flip }: { expr: Expr; shot: [number, number, number]; flip?: boolean }) {
+  const ref = useRef<HTMLDivElement>(null)
   const [seen, setSeen] = useState(false)
-  const { title, expr } = EPISODES[ep]
-
   useEffect(() => {
-    if (!on) return
-    const el = box.current!
-    const draw = () => el.querySelectorAll('canvas').forEach((c, i) => render(c, expr, SHOTS[i]))
+    const el = ref.current!
+    const c = el.querySelector('canvas')!
+    const draw = () => render(c, expr, shot)
     draw()
     const ro = new ResizeObserver(draw)
     ro.observe(el)
-    // 화면에 35% 들어오면 짠짠짠 (한 번만)
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect() } }, { threshold: 0.35 })
+    // 띠마다 따로: 화면에 40% 들어오면 밀려 들어옴 (한 번만)
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect() } }, { threshold: 0.4 })
     io.observe(el)
     return () => { ro.disconnect(); io.disconnect() }
-  }, [on, expr])
-
-  if (!on) return null
+  }, [expr, shot])
   return (
-    <div ref={box} className={`${s.eyecatch} ${seen ? s.in : ''}`} aria-hidden>
-      {SHOTS.map((_, i) => (
-        <div key={i} className={s.panel}>
-          <canvas />
-        </div>
-      ))}
-      <p className={s.caption}>
-        <span>EP.{String(ep).padStart(2, '0')}</span>
-        <b>{title}</b>
-        <span>つづく →</span>
-      </p>
+    <div ref={ref} className={`${s.band} ${flip ? s.flip : ''} ${seen ? s.in : ''}`}>
+      <canvas />
+    </div>
+  )
+}
+
+export default function Eyecatch({ ep }: { ep: number }) {
+  const on = usePalette() === 'ascii'
+  if (!on) return null
+  const expr = EXPR[ep]
+  return (
+    <div className={s.eyecatch} aria-hidden>
+      <Band expr={expr} shot={SHOTS[0]} />
+      <Band expr={expr} shot={SHOTS[1]} flip />
     </div>
   )
 }
