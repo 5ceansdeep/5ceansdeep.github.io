@@ -20,12 +20,6 @@
   --card-ink: var(--accent);                                 /* 카드 글자. 글자가 크림인 테마는 따로 지정 */
 }
 :root, [data-palette='blue'] { --paper: #2b60ee; --accent: #fcf7ef; --pop: #ffd166; --on-pop: #1c2bb5; --strap: #ffd166; --card-ink: #1c2bb5; }
-[data-palette='lilac']  { --paper: #d8c1e6; --accent: #1c2bb5; --pop: #ffd166; --on-pop: #1c2bb5; --strap: #1c2bb5; }
-[data-palette='yellow'] { --paper: #ffd166; --accent: #d40000; --pop: #d8c1e6; --on-pop: #1c2bb5; --strap: #d40000; }
-[data-palette='tomato'] { --paper: #d9441f; --accent: #fcf7ef; --pop: #ffd166; --on-pop: #1c2bb5; --strap: #fcf7ef; --card-ink: #8a2410; }
-[data-palette='green']  { --paper: #4a834a; --accent: #fcf7ef; --pop: #ffd166; --on-pop: #1c2bb5; --strap: #fcf7ef; --card-ink: #24502a; }
-[data-palette='sky']    { --paper: #a3d3ff; --accent: #1c2bb5; --pop: #ffd166; --on-pop: #1c2bb5; --strap: #1c2bb5; }
-[data-palette='volt']   { --paper: #4728fe; --accent: #defe28; --pop: #defe28; --on-pop: #4728fe; --strap: #defe28; --card-ink: #4728fe; } /* 보라 바탕 + 라임 글자. 카드는 크림 위 보라 */
 [data-palette='thermal'] { --paper: #e4dfc8; --accent: #2a1215; --pop: #f2953f; --on-pop: #2a1215; --strap: #d8402f; --card: #f6f2e4; } /* 열화상: 크림 바탕 + 고동 글자. 배경은 src/sections/Thermal.tsx 캔버스 */
 /* 열화상 테마: 섹션 바탕을 비워서 뒤의 움직이는 열화상 캔버스가 보이게. 종이 결(.paper::before)은 그대로 → 필름 입자 */
 [data-palette='thermal'] main > section {

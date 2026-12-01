@@ -2,15 +2,9 @@ import { useEffect, useState } from 'react'
 
 // 팔레트 목록·저장. 색 값 자체는 src/index.css의 [data-palette='…'] 블록
 export const PALETTES = [
-  { id: 'blue', label: 'Cobalt' },
-  { id: 'lilac', label: 'Lilac' },
-  { id: 'yellow', label: 'Yellow' },
-  { id: 'tomato', label: 'Tomato' },
-  { id: 'green', label: 'Green' },
-  { id: 'sky', label: 'Sky' },
-  { id: 'volt', label: 'Volt' },
   { id: 'thermal', label: 'Thermal' },
-  { id: 'ocean', label: 'Ocean' },
+  { id: 'blue', label: 'Cobalt' },
+  { id: 'ocean', label: 'Ocean', hidden: true }, // 숨김: 버튼엔 안 나오고 ?palette=ocean 으로만 열림
   { id: 'ascii', label: 'ASCII' },
 ] as const
 

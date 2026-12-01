@@ -8,7 +8,7 @@ export default function PaletteSwitch() {
   return (
     <div className={s.switch} role="group" aria-label="사이트 색 바꾸기">
       <span className={s.label}>Color</span>
-      {PALETTES.map((p) => (
+      {PALETTES.filter((p) => !('hidden' in p)).map((p) => (
         <button
           key={p.id}
           data-palette={p.id}
