@@ -263,7 +263,8 @@
 }
 
 /* 큰 화면 아래 작은 화면들 (누르면 원본) */
-.gallery { display: flex; flex-wrap: wrap; gap: 12px; margin: 12px 0 0; }
-.gallery a { display: block; width: min(180px, calc(50% - 6px)); border-radius: 8px; overflow: hidden; border: 1px solid var(--line); transition: transform 0.2s; }
+.gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 12px 0 0; }
+@media (max-width: 600px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
+.gallery a { display: block; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); transition: transform 0.2s; }
 .gallery a:hover { transform: translateY(-2px); }
 .gallery img { display: block; width: 100%; height: auto; }
