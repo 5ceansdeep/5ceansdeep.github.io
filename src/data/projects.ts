@@ -165,7 +165,7 @@ export const projects: Project[] = [
     name: '회의실 예약 사이트',
     summary: '로그인 없이 외부인이 신청하고 관리자가 승인하는 공개 예약 서비스',
     period: '2026.11 — 진행 중',
-    role: '기획 · UX 설계 · Frontend (2인 개발)',
+    role: '기획 · UX 설계 · Frontend',
     stack: ['React', 'TypeScript', 'Vite', 'React Router', 'Tailwind CSS', 'Playwright', 'Figma'], // 본인 담당(프론트·디자인)만. 백엔드는 팀원
     note: '회사 소유 프로젝트라 화면·코드는 공개하지 않음',
     // 레포 비공개 → 링크 없음. 회사 프로젝트라 회사·고객사 이름, 내부 요구사항·수치는 빼고 맡은 역할만
