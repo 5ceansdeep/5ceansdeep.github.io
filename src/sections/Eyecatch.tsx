@@ -8,7 +8,7 @@ import s from './Eyecatch.module.css'
 // (위는 왼쪽에서, 아래는 오른쪽에서) → 3초 뒤 사라짐.
 // 그림은 사용자가 준 일러스트의 얼굴 클로즈업(public/eyecatch-face.webp)을 테마 색으로 다시 칠함.
 // 일반 테마는 테마 색 세 가지로 칠하고(어두운 곳 → 중간 → 밝은 곳), 아스키 테마는 배경 그림과 같은 칸 무늬로.
-// 아래 띠는 색 반전
+// 아래 띠도 위 띠와 같은 색 (CSS invert는 남색을 노랗게, 색 맞바꿈은 너무 어둡게 만들어서 둘 다 안 씀)
 const IMAGE = '/eyecatch-face.webp'
 const HOLD_MS = 3000
 
@@ -96,6 +96,7 @@ function paint(c: HTMLCanvasElement, img: HTMLImageElement, ascii: boolean) {
 function Band({ flip, img }: { flip?: boolean; img: HTMLImageElement }) {
   const ref = useRef<HTMLCanvasElement>(null)
   const ascii = usePalette() === 'ascii'
+  // 아래 띠도 위 띠와 같은 색 (맞바꾸면 얼굴 대부분이 진한 바탕이 돼서 너무 어두움)
   useEffect(() => { paint(ref.current!, img, ascii) }, [img, ascii])
   return (
     <div className={`${s.band} ${flip ? s.flip : ''}`}>
@@ -108,9 +109,10 @@ export default function Eyecatch({ ep }: { ep: number }) {
   const spot = useRef<HTMLDivElement>(null)
   const [img, setImg] = useState<HTMLImageElement | null>(null)
   const [phase, setPhase] = useState<'idle' | 'show' | 'out' | 'done'>('idle')
+  const on = usePalette() === 'ascii' // 아이캐치는 아스키(비트맵) 테마에서만
 
   useEffect(() => {
-    if (phase !== 'idle') return
+    if (!on || phase !== 'idle') return
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return
@@ -122,7 +124,7 @@ export default function Eyecatch({ ep }: { ep: number }) {
     const pre = new IntersectionObserver(([e]) => { if (e.isIntersecting) { loadImg().catch(() => {}); pre.disconnect() } }, { rootMargin: '100% 0px' })
     pre.observe(spot.current!)
     return () => { io.disconnect(); pre.disconnect() }
-  }, [phase])
+  }, [phase, on])
 
   useEffect(() => {
     if (phase === 'show') { const t = setTimeout(() => setPhase('out'), HOLD_MS); return () => clearTimeout(t) }
@@ -132,7 +134,7 @@ export default function Eyecatch({ ep }: { ep: number }) {
   return (
     <>
       <div ref={spot} className={s.spot} aria-hidden data-ep={ep} />
-      {img && (phase === 'show' || phase === 'out') && createPortal(
+      {on && img && (phase === 'show' || phase === 'out') && createPortal(
         <div className={`${s.overlay} ${phase === 'out' ? s.out : ''}`} aria-hidden>
           <Band img={img} />
           <Band img={img} flip />

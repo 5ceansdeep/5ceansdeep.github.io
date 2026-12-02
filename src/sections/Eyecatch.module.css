@@ -20,7 +20,6 @@
 /* 아래 띠: 오른쪽은 화면 끝까지, 왼쪽 끝이 비스듬히. 그림은 색 반전 */
 .band.flip {
   clip-path: polygon(4% 51.5%, 100% 51.5%, 100% 97%, 20% 97%);
-  filter: invert(1);
   animation-name: from-right;
   animation-delay: 0.35s;
 }
