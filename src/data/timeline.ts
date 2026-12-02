@@ -14,16 +14,4 @@ export const timeline: Event[] = [
     org: 'IT 서비스 기업 현장실습',
     desc: 'SI 기업에서 일학습병행 인턴 6개월 과정. 건설사업관리시스템(PMIS) 구축 프로젝트 참여',
   },
-  {
-    date: '2025.03 — 2026.01',
-    title: 'Startup Track · Product & Frontend',
-    org: '창업동아리 멋진으른 · 제9기 INU Startup Frontier',
-    desc: '학내 공지 통합 플랫폼 띠링인캠퍼스 기획·프론트엔드. 설문·페르소나로 MVP 우선순위를 정하고, 싱가포르 연수에서 유학생 대상 다국어 확장 검토',
-  },
-  {
-    date: '2025.03 — 2026.09',
-    title: 'Frontend Team · 소규모 프로젝트 최우수',
-    org: '웹 개발 동아리 ComWith',
-    desc: '프론트엔드팀 활동. 소모임 토이 프로젝트 Saymary(AI 음성 요약) 프론트엔드를 맡아 소규모 프로젝트 최우수 선정',
-  },
 ]
