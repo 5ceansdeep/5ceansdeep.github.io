@@ -6,14 +6,24 @@ import { SidePanel } from './SidePanel.tsx'
 
 const no = (i: number) => String(i + 1).padStart(2, '0')
 
-const main = projects.filter((p) => !p.minor)
-const minor = projects.filter((p) => p.minor)
-
 export default function Projects() {
-  const list = useRef<HTMLOListElement>(null)
+  const list = useRef<HTMLDivElement>(null)
   const [seen, setSeen] = useState(false)
+  // 한 번에 프로젝트 하나. 양옆 화살표로 넘김 (끝에서 처음으로 돌아감)
+  const [cur, setCur] = useState(0)
+  const [dir, setDir] = useState<1 | -1>(1)
+  const n = projects.length
+  const show = (k: number, d: 1 | -1) => {
+    setDir(d)
+    setCur(k)
+    // 프로젝트 머리가 화면 위로 지나가 있으면 머리로 올려 줌
+    const top = list.current!.getBoundingClientRect().top
+    if (top < 0) list.current!.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+  }
+  const go = (d: 1 | -1) => show((cur + d + n) % n, d)
+  const prev = projects[(cur - 1 + n) % n], next = projects[(cur + 1) % n]
 
-  // 목록 윗부분이 화면에 들어오면 카드가 올라옴 (한 번만). 비율로 재면 모바일처럼 목록이 길 때 끝까지 안 나타남
+  // 목록 윗부분이 화면에 들어오면 카드가 올라옴 (한 번만)
   useEffect(() => {
     const io = new IntersectionObserver(([e]) => {
       if (e.isIntersecting) {
@@ -31,22 +41,38 @@ export default function Projects() {
         <p className="eyebrow">01 — Selected Work</p>
         <h2 id="projects-title" className="display">Projects.</h2>
       </header>
-      <ol ref={list} className={`${s.list} ${seen ? s.seen : ''}`}>
-        {main.map((p, i) => <Entry key={p.name} p={p} i={i} />)}
-      </ol>
-      {minor.length > 0 && (
-        <div className={s.others}>
-          <h3 className={s.othersHead}>그 밖의 프로젝트</h3>
-          <div className={s.minorGrid}>
-            {minor.map((p) => <MinorCard key={p.name} p={p} />)}
-          </div>
+      <div ref={list} className={`${s.stage} ${seen ? s.seen : ''}`} aria-roledescription="carousel" aria-label="프로젝트">
+        <div className={s.arrowCol}>
+          <button type="button" className={s.arrow} onClick={() => go(-1)} aria-label={`이전 프로젝트: ${prev.name}`}>
+            <svg viewBox="0 0 40 120" aria-hidden><path d="M34 4 L 6 62 L 34 116" /></svg>
+          </button>
         </div>
-      )}
+        <div className={s.slide}>
+          <p className={s.counter} aria-live="polite">
+            <button type="button" className={s.miniArrow} onClick={() => go(-1)} aria-label={`이전 프로젝트: ${prev.name}`}>←</button>
+            <span>{no(cur)} / {no(n - 1)}</span>
+            <button type="button" className={s.miniArrow} onClick={() => go(1)} aria-label={`다음 프로젝트: ${next.name}`}>→</button>
+          </p>
+          <ol className={s.list}>
+            <Entry key={projects[cur].name} p={projects[cur]} i={cur} dir={dir} />
+          </ol>
+          <nav className={s.dots} aria-label="프로젝트 바로가기">
+            {projects.map((p, k) => (
+              <button key={p.name} type="button" aria-current={k === cur ? 'true' : undefined} onClick={() => show(k, k > cur ? 1 : -1)}>{p.name}</button>
+            ))}
+          </nav>
+        </div>
+        <div className={s.arrowCol}>
+          <button type="button" className={s.arrow} onClick={() => go(1)} aria-label={`다음 프로젝트: ${next.name}`}>
+            <svg viewBox="0 0 40 120" aria-hidden><path d="M6 4 L 36 62 L 6 116" /></svg>
+          </button>
+        </div>
+      </div>
     </section>
   )
 }
 
-function Entry({ p, i }: { p: Project; i: number }) {
+function Entry({ p, i, dir }: { p: Project; i: number; dir: 1 | -1 }) {
   // 탭: 개요는 늘, 트러블슈팅·도구 선택은 있을 때만. 탭이 하나면 탭 줄을 안 그림
   const tabs = [
     { id: 'overview', label: '개요' },
@@ -66,7 +92,7 @@ function Entry({ p, i }: { p: Project; i: number }) {
   }
 
   return (
-    <li className={s.entry}>
+    <li className={`${s.entry} ${dir > 0 ? s.fromRight : s.fromLeft}`}>
       {/* 한 단: 이름 · 기간 · 역할 · 링크를 한 줄로 */}
       <header className={s.top}>
         {p.thumbnail && <span className={s.thumbTile}><img className={s.thumb} src={p.thumbnail} alt="" loading="lazy" decoding="async" /></span>}
@@ -183,44 +209,6 @@ function Overview({ p }: { p: Project }) {
         {p.highlights.map((h) => <li key={h.text}>{h.text}</li>)}
       </ul>
       <p className={s.stackLine}>{p.stack.join(', ')}</p>
-    </>
-  )
-}
-
-// 그 밖의 프로젝트: 작은 카드. 누르면 오른쪽 패널에 화면과 내용
-function MinorCard({ p }: { p: Project }) {
-  const [open, setOpen] = useState(false)
-  return (
-    <>
-      <button type="button" className={`${s.minor} card`} onClick={() => setOpen(true)} aria-haspopup="dialog">
-        <span className={s.minorTop}>
-          {p.thumbnail && <img className={s.thumb} src={p.thumbnail} alt="" loading="lazy" decoding="async" />}
-          <span>
-            <span className={s.minorName}>{p.name}</span>
-            <span className={s.minorMeta}>{p.period} · {p.role}</span>
-          </span>
-        </span>
-        <span className={s.minorSummary}>{p.summary}</span>
-        <span className={s.open}>자세히 보기</span>
-      </button>
-      {open && (
-        <SidePanel kicker={`그 밖의 프로젝트 · ${p.period}`} title={p.name} onClose={() => setOpen(false)}>
-          <p className={s.panelMeta}>
-            <span>{p.role}</span>
-            {p.github && <a href={p.github} target="_blank" rel="noreferrer">GitHub ↗</a>}
-          </p>
-          <p className={s.panelSummary}>{p.summary}</p>
-          <div className={s.panelShots}><Shots p={p} /></div>
-          <Overview p={p} />
-          {p.gallery && (
-            <div className={`${s.gallery} ${s.panelGallery}`}>
-              {p.gallery.map((g, k) => (
-                <a key={g} href={g} target="_blank" rel="noreferrer"><img src={g} alt={`${p.name} 화면 ${k + 1}`} loading="lazy" decoding="async" /></a>
-              ))}
-            </div>
-          )}
-        </SidePanel>
-      )}
     </>
   )
 }

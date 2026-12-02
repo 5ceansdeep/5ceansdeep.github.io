@@ -12,13 +12,12 @@
   border-bottom: 1px solid var(--line);
 }
 
-.list { list-style: none; margin: 48px 0 0; padding: 0; }
+.list { list-style: none; margin: 0; padding: 0; }
 
 .entry {
   max-width: 760px;
   margin: 0 auto;
 }
-.entry + .entry { margin-top: 120px; padding-top: 56px; border-top: 1px solid var(--line); }
 
 /* 프로젝트 머리: 그림 타일 + 이름 + 기간·역할·링크 한 줄 */
 .top { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
@@ -35,27 +34,6 @@
   .entry { opacity: 1; translate: none; transition: none; }
 }
 
-/* ── 사원증 카드 ── */
-.badge {
-  position: sticky;
-  top: 48px;
-  padding: 22px 23px 18px; /* 끈 구멍 뺀 만큼 위 여백 줄임 */
-  background: var(--surface);
-  border-radius: var(--card-radius);
-  border: 1px solid var(--line);
-  box-shadow: var(--card-shadow);
-}
-.slot {
-  position: absolute;
-  top: 18px;
-  left: 50%;
-  width: 46px;
-  height: 10px;
-  translate: -50% 0;
-  border-radius: 999px;
-  background: var(--paper-2);
-  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.3), 0 1px 0 rgba(255, 255, 255, 0.8);
-}
 .no { margin-right: 12px; font: 400 14px/1 var(--type); letter-spacing: 0.08em; color: var(--muted); vertical-align: 0.5em; }
 .idRow { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .idRow > div { min-width: 0; }
@@ -212,7 +190,7 @@
 }
 
 /* 카드(사원증·트러블슈팅)는 테마 상관없이 크림 바탕 + 진한 글자. 안쪽 토큰을 카드 기준으로 바꿔 끼움 */
-.case, .minor {
+.case {
   --accent: var(--card-ink);
   --ink: var(--card-ink);
   --muted: color-mix(in srgb, var(--card-ink) 65%, var(--card));
@@ -309,28 +287,6 @@ button.case:hover .open { color: var(--accent); }
 .highlights li span { all: unset; }
 .stackLine { margin: 16px 0 0; font: 14px/1.6 var(--type); letter-spacing: 0.02em; color: var(--muted); }
 
-/* 그 밖의 프로젝트: 작은 카드 두 장 */
-.others { max-width: 760px; margin: 120px auto 0; padding-top: 56px; border-top: 1px solid var(--line); }
-.othersHead { margin: 0 0 20px; font: 800 clamp(22px, 2.6vw, 28px) / 1.2 var(--display); letter-spacing: -0.01em; color: var(--accent); }
-.minorGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-@media (max-width: 640px) { .minorGrid { grid-template-columns: 1fr; } }
-.minor {
-  appearance: none; font: inherit; text-align: left; cursor: pointer; width: 100%;
-  display: flex; flex-direction: column; gap: 12px;
-  padding: 20px;
-  border: 0; border-radius: var(--card-radius);
-  box-shadow: var(--card-shadow);
-  transition: transform .2s, box-shadow .2s;
-}
-.minor:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(0, 0, 0, 0.24); }
-.minor:focus-visible { outline: 3px solid var(--pop); outline-offset: 3px; }
-.minorTop { display: flex; align-items: center; gap: 12px; }
-.minorTop > span { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.minorName { font: 400 26px/1.1 var(--serif); color: var(--ink); }
-.minorMeta { font-size: 14px; color: var(--muted); }
-.minorSummary { font-size: 16px; line-height: 1.45; color: var(--ink); }
-.minor .open { padding-top: 4px; }
-
 /* 패널 안 (그 밖의 프로젝트) */
 .panelMeta { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: -6px 0 12px; font-size: 15px; color: var(--muted); }
 .panelMeta a { color: var(--ink); }
@@ -338,3 +294,60 @@ button.case:hover .open { color: var(--accent); }
 .panelShots .shot { max-height: 420px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18); }
 .panelShots + .highlights { margin-top: 24px; }
 .panelGallery { margin-top: 24px; }
+
+/* 프로젝트 넘기기: 가운데 한 개 + 양옆 큰 화살표 (화면 가운데에 붙어 따라옴) */
+.stage {
+  display: grid;
+  grid-template-columns: minmax(56px, 1fr) minmax(0, 760px) minmax(56px, 1fr);
+  gap: 16px;
+  margin-top: 48px;
+}
+.slide { min-width: 0; }
+.arrowCol { display: flex; justify-content: center; }
+.arrow {
+  position: sticky; top: calc(50vh - 80px);
+  display: grid; place-items: center;
+  width: 80px; height: 160px; padding: 0;
+  appearance: none; background: none; border: 0; border-radius: 12px; cursor: pointer;
+  color: var(--accent); opacity: .55;
+  transition: opacity .2s, color .2s, translate .2s;
+}
+.arrow svg { width: 40px; height: 120px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.arrow:hover { opacity: 1; color: var(--pop); }
+.arrowCol:first-child .arrow:hover { translate: -4px 0; }
+.arrowCol:last-child .arrow:hover { translate: 4px 0; }
+.arrow:focus-visible { opacity: 1; outline: 2px solid var(--pop); outline-offset: 2px; }
+
+/* 넘길 때 들어오는 방향 */
+.seen .fromRight { animation: from-right .45s cubic-bezier(.2, .8, .2, 1); }
+.seen .fromLeft { animation: from-left .45s cubic-bezier(.2, .8, .2, 1); }
+@keyframes from-right { from { opacity: 0; transform: translateX(48px); } }
+@keyframes from-left { from { opacity: 0; transform: translateX(-48px); } }
+
+/* 프로젝트 이름 바로가기: 아래 한 줄 */
+.dots { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); }
+.dots button {
+  appearance: none; cursor: pointer; padding: 8px 14px; border-radius: 999px;
+  border: 1px solid var(--line); background: none;
+  font: 600 14px/1 var(--sans); color: var(--muted);
+  transition: color .2s, background .2s, border-color .2s;
+}
+.dots button:hover { color: var(--ink); border-color: var(--ink); }
+.dots button[aria-current='true'] { background: var(--pop); border-color: var(--pop); color: var(--on-pop); }
+
+/* 좁은 화면: 양옆 화살표 대신 위에 붙는 작은 줄 */
+.counter { display: none; }
+@media (max-width: 860px) {
+  .stage { grid-template-columns: minmax(0, 1fr); }
+  .arrowCol { display: none; }
+  .counter {
+    position: sticky; top: 52px; z-index: 5;
+    display: flex; align-items: center; justify-content: space-between;
+    margin: 0 -16px 16px; padding: 8px 16px;
+    background: color-mix(in srgb, var(--paper-2) 94%, transparent);
+    font: 600 14px/1 var(--type); color: var(--muted);
+  }
+}
+.miniArrow { appearance: none; cursor: pointer; width: 44px; height: 36px; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--ink); font: 600 18px/1 var(--sans); }
+.miniArrow:active { background: var(--pop); color: var(--on-pop); }
+@media (prefers-reduced-motion: reduce) { .seen .fromRight, .seen .fromLeft { animation: none; } .arrow { transition: none; } }
