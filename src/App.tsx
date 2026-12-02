@@ -15,11 +15,8 @@ export default function App() {
       <Landing />
       <Eyecatch ep={1} />
       <Projects />
-      <Eyecatch ep={2} />
       <Ai />
-      <Eyecatch ep={3} />
       <Github />
-      <Eyecatch ep={4} />
       <Timeline />
       <Thermal />
       <Ocean />
