@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { projects, type Project } from '../data/projects.ts'
 import s from './Projects.module.css'
+import { CaseFigure } from './CaseFigure.tsx'
 
 const no = (i: number) => String(i + 1).padStart(2, '0')
 
@@ -116,6 +117,7 @@ function Entry({ p, i }: { p: Project; i: number }) {
         <div className={s.cases}>
           {p.cases.map((c) => (
             <section key={c.title} className={`${s.case} card`}>
+              {c.fig && <CaseFigure fig={c.fig} />}
               {c.metric && <p className={s.metric}><b>{c.metric.value}</b><span>{c.metric.label}</span></p>}
               <h4 className={s.caseTitle}>{c.title}</h4>
               <dl className={s.caseShort}>
