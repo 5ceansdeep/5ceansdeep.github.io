@@ -145,17 +145,17 @@ export const projects: Project[] = [
   },
   {
     name: 'PMIS 신규 모듈',
-    summary: '운영 중인 건설사업관리시스템에 전자기록 유효성 점검 모듈 추가',
+    summary: '운영 중인 건설사업관리시스템에 신규 모듈 추가',
     period: '2026.08 — 현재',
     role: 'SI 현장실습 · 일학습병행',
-    stack: ['Spring Boot', 'MyBatis', 'JSP', 'jQuery', 'DHTMLX', 'Claude Code', 'Playwright', 'Gitblit'],
+    stack: ['Spring Boot', 'MyBatis', 'JSP', 'jQuery', 'DHTMLX', 'Playwright', 'Gitblit'],
     note: '회사 소유 프로젝트라 화면·코드는 공개하지 않음',
     // 회사명·고객사·내부 수치(작업 건수, 결함 수)는 빼고 기술적 이력만
     highlights: [
-      { text: '운영 중인 레거시 시스템에 전자기록 유효성 점검 신규 모듈 추가', uses: ['Spring Boot', 'MyBatis', 'JSP'] },
+      { text: '운영 중인 레거시 시스템에 신규 모듈 추가', uses: ['Spring Boot', 'MyBatis', 'JSP'] },
       { text: '50여 개 화면으로 확장 적용', uses: ['JSP', 'jQuery', 'DHTMLX'] },
       { text: '화면별 첨부파일·점검 이력 데이터 처리 결함 수정, 조회 쿼리 오류 대응', uses: ['MyBatis'] },
-      { text: '요구사항을 규칙으로 정리해 AI 코딩 도구로 구현, 스킬·룰·훅으로 컨텍스트 관리', uses: ['Claude Code'] },
+      { text: '요구사항을 규칙으로 정리해 AI 코딩 도구로 구현, 스킬·룰·훅으로 컨텍스트 관리', uses: [] },
       { text: '화면 흐름은 Playwright로 자동 검증하고 사용자 흐름은 직접 검토', uses: ['Playwright'] },
       { text: 'Gitblit 형상관리와 품질(QA) 서버 반영 경험', uses: ['Gitblit'] },
     ],

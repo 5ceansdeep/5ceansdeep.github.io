@@ -1,5 +1,5 @@
 // 이력서 문서(오수현 이력서 프론트엔드) 기준. 공개 사이트라 회사명·고객사·연락처는 넣지 않음
-// 굵직한 경험 4개만. 학력·자격은 아래 credentials 한 줄로
+// 굵직한 경험만. 학력은 사원증 뒷면에만
 export type Event = {
   date: string
   title: string // 역할 · 맥락
@@ -15,12 +15,6 @@ export const timeline: Event[] = [
     desc: 'SI 기업에서 일학습병행 인턴 6개월 과정. 건설사업관리시스템(PMIS) 구축 프로젝트 참여',
   },
   {
-    date: '2026.10',
-    title: 'Hackathon · Frontend Prototype',
-    org: 'Adaptive Red Team',
-    desc: '여러 AI가 보안 점검을 나눠 맡는 아이디어를 보여주기 위한 시연용 프론트엔드 화면 구성',
-  },
-  {
     date: '2025.03 — 2026.01',
     title: 'Startup Track · Product & Frontend',
     org: '창업동아리 멋진으른 · 제9기 INU Startup Frontier',
@@ -32,10 +26,4 @@ export const timeline: Event[] = [
     org: '웹 개발 동아리 ComWith',
     desc: '프론트엔드팀 활동. 소모임 토이 프로젝트 Saymary(AI 음성 요약) 프론트엔드를 맡아 소규모 프로젝트 최우수 선정',
   },
-]
-
-export const credentials = [
-  '인천대학교 정보통신공학과 (2027.02 졸업 예정)',
-  '정보처리기사 (2026.12 발표 예정)',
-  'TOEIC Speaking IH',
 ]

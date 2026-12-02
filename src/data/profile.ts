@@ -17,6 +17,7 @@ export const profile = {
       { label: 'BASED IN', value: 'Seoul, KR' },
       { label: 'STACK', value: 'React · TypeScript · R3F' },
       { label: 'AVAILABLE', value: '2027.01 —' },
+      { label: 'EDUCATION · 2027.02 졸업 예정', value: '인천대학교 정보통신공학과' },
     ],
     returnTo: '5ceansdeep.github.io',
   },
