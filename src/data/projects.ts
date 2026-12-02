@@ -105,7 +105,6 @@ export const projects: Project[] = [
   },
   {
     name: '띠링인캠퍼스',
-    minor: true,
     summary: '흩어진 교내 공지를 한곳에서 보는 학내 공지 통합 플랫폼',
     period: '2025.03 — 2026.01',
     role: 'Frontend · 기획 · 창업동아리 멋진으른',
@@ -122,7 +121,6 @@ export const projects: Project[] = [
   },
   {
     name: 'Saymary',
-    minor: true,
     summary: 'AI 음성 요약 서비스',
     period: '2025.07 — 2025.09', // GitHub 레포 커밋 기간 기준
     role: 'Frontend · 웹 소모임 토이 프로젝트',
