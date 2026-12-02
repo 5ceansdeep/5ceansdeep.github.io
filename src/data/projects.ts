@@ -34,6 +34,7 @@ export type Project = {
   stats?: { value: string; label: string }[] // 큰 숫자 줄
   why?: { title: string; points: { head: string; body: string }[] }[] // 설계와 도구 선택 같은 결정 기록 (묶음 여러 개)
   cases: Case[] // 트러블슈팅
+  minor?: boolean // '그 밖의 프로젝트' 작은 카드로 (누르면 오른쪽 패널)
 }
 
 export const projects: Project[] = [
@@ -104,6 +105,7 @@ export const projects: Project[] = [
   },
   {
     name: '띠링인캠퍼스',
+    minor: true,
     summary: '흩어진 교내 공지를 한곳에서 보는 학내 공지 통합 플랫폼',
     period: '2025.03 — 2026.01',
     role: 'Frontend · 기획 · 창업동아리 멋진으른',
@@ -120,6 +122,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Saymary',
+    minor: true,
     summary: 'AI 음성 요약 서비스',
     period: '2025.07 — 2025.09', // GitHub 레포 커밋 기간 기준
     role: 'Frontend · 웹 소모임 토이 프로젝트',
