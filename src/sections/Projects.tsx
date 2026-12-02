@@ -113,6 +113,15 @@ function Entry({ p, i }: { p: Project; i: number }) {
           </div>
         </div>
 
+        {p.why && (
+          <>
+            <p className={`${s.label} ${s.casesHead}`}>{p.why.title}</p>
+            <dl className={s.why}>
+              {p.why.points.map((w) => <div key={w.head}><dt>{w.head}</dt><dd>{w.body}</dd></div>)}
+            </dl>
+          </>
+        )}
+
         {p.cases.length > 0 && <p className={`${s.label} ${s.casesHead}`}>TROUBLESHOOTING</p>}
         <div className={s.cases}>
           {p.cases.map((c) => (
