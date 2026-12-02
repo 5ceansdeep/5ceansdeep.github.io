@@ -31,6 +31,7 @@ export type Project = {
   live?: string
   highlights: Highlight[] // 한 줄 핵심어로 짧게
   stats?: { value: string; label: string }[] // 큰 숫자 줄
+  why?: { title: string; points: { head: string; body: string }[] } // 도구를 고른 이유 같은 결정 기록
   cases: Case[] // 트러블슈팅
 }
 
@@ -129,7 +130,7 @@ export const projects: Project[] = [
     summary: '로그인 없이 외부인이 신청하고 관리자가 승인하는 공개 예약 서비스',
     period: '2026.11 — 진행 중',
     role: '기획 · UX 설계 · Frontend (2인 개발)',
-    stack: ['React', 'TypeScript', 'Vite', 'React Router', 'Tailwind CSS', 'Figma'], // 본인 담당(프론트·디자인)만. 백엔드는 팀원
+    stack: ['React', 'TypeScript', 'Vite', 'React Router', 'Tailwind CSS', 'Playwright', 'Figma'], // 본인 담당(프론트·디자인)만. 백엔드는 팀원
     note: '회사 프로젝트라 화면·코드는 공개하지 않음',
     // 레포 비공개 → 링크 없음. 회사 프로젝트라 회사·고객사 이름, 내부 요구사항·수치는 빼고 맡은 역할만
     highlights: [
@@ -137,7 +138,17 @@ export const projects: Project[] = [
       { text: '디자인 시스템과 Figma 프로토타입 제작, 디자인팀과 프론트 구현 조율', uses: ['Figma'] },
       { text: 'API 명세와 ERD 작성에도 참여', uses: [] },
       { text: '날짜별 예약 현황 조회, 신청 폼 검증, 관리자 승인·거절 화면 개발', uses: ['React', 'TypeScript', 'Vite', 'React Router', 'Tailwind CSS'] },
+      { text: 'e2e 테스트: 백엔드 없이 /api/ 응답을 가로채 날짜·시간 케이스를 재현', uses: ['Playwright'] },
     ],
+    why: {
+      title: 'WHY PLAYWRIGHT',
+      points: [
+        { head: 'API 가로채기', body: 'e2e는 백엔드 없이 /api/ 요청을 가로채 가짜 응답으로 날짜·시간 케이스를 재현한다. route()가 이걸 기본 기능으로 지원해서 선택을 거의 결정했다.' },
+        { head: '자동 대기', body: 'React 비동기 렌더라 요소가 늦게 뜬다. 자동 대기 덕에 테스트가 덜 흔들린다. Selenium·Puppeteer는 대기를 손으로 넣어야 하고 잘 깨진다.' },
+        { head: '스크립트 하나로', body: '러너나 설정 없이 .mjs 하나를 npm run e2e로 돌린다. 라이브러리로도 바로 쓸 수 있다. Cypress는 자체 러너와 브라우저 안 실행 방식이라 이 용도엔 과했다.' },
+        { head: '설치 한 번', body: 'playwright install이 브라우저까지 받아 준다. Selenium은 드라이버 버전을 따로 맞춰야 해서 관리 비용이 든다.' },
+      ],
+    },
     // 공개 사이트라 파일 경로, 백엔드 설정 이름, 내부 수치는 빼고 문제·원인·해결만 (원문은 프로젝트 문서 '회의실예약-트러블슈팅')
     cases: [
       {
