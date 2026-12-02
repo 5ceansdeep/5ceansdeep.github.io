@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
-import { projects, type Project } from '../data/projects.ts'
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { createPortal } from 'react-dom'
+import { projects, type Project, type Case } from '../data/projects.ts'
 import s from './Projects.module.css'
 import { CaseFigure } from './CaseFigure.tsx'
 
@@ -40,6 +41,22 @@ function Entry({ p, i }: { p: Project; i: number }) {
   const used = new Set(p.highlights.flatMap((h) => h.uses))
   const tags = p.stack.filter((t) => used.has(t))
   const rest = p.stack.filter((t) => !used.has(t))
+  // 탭: 개요는 늘, 트러블슈팅·도구 선택은 있을 때만. 탭이 하나면 탭 줄을 안 그림
+  const tabs = [
+    { id: 'overview', label: '개요' },
+    ...(p.cases.length ? [{ id: 'cases', label: `트러블슈팅 ${p.cases.length}` }] : []),
+    ...(p.why ? [{ id: 'why', label: '기술 선택' }] : []),
+  ]
+  const [tab, setTab] = useState('overview')
+  const [open, setOpen] = useState<Case | null>(null)
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([])
+  const key = `p${i}`
+  const onTabKey = (e: KeyboardEvent, k: number) => {
+    const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0
+    if (!d) return
+    const n = (k + d + tabs.length) % tabs.length
+    setTab(tabs[n].id); tabRefs.current[n]?.focus()
+  }
 
   return (
     <li className={s.entry}>
@@ -69,6 +86,17 @@ function Entry({ p, i }: { p: Project; i: number }) {
       <div className={s.detail}>
         {/* 오른쪽: 큰 한 줄 소개 + 라벨 붙은 블록 2열 (왼쪽 STACK·수치, 오른쪽 구현 목록) */}
         <p className={s.headline}>{p.summary}</p>
+        {tabs.length > 1 && (
+          <div className={s.tabs} role="tablist" aria-label={`${p.name} 내용`}>
+            {tabs.map((t, k) => (
+              <button key={t.id} ref={(el) => { tabRefs.current[k] = el }} role="tab" id={`${key}-${t.id}`} aria-controls={`${key}-${t.id}-panel`}
+                aria-selected={tab === t.id} tabIndex={tab === t.id ? 0 : -1} className={s.tab}
+                onClick={() => setTab(t.id)} onKeyDown={(e) => onTabKey(e, k)}>{t.label}</button>
+            ))}
+          </div>
+        )}
+        <div role={tabs.length > 1 ? 'tabpanel' : undefined} id={`${key}-${tab}-panel`} aria-labelledby={tabs.length > 1 ? `${key}-${tab}` : undefined} className={s.panel} key={tab}>
+        {tab === 'overview' && <>
         {p.screenshot && (p.screenshot.endsWith('.mp4')
           ? <video className={s.shot} src={p.screenshot} aria-label={`${p.name} 화면`} autoPlay muted loop playsInline preload="none" />
           : p.screenshot2
@@ -120,41 +148,79 @@ function Entry({ p, i }: { p: Project; i: number }) {
           </div>
         </div>
 
-        {p.why && (
+        </>}
+
+        {tab === 'why' && p.why && (
           <>
-            <p className={`${s.label} ${s.casesHead}`}>{p.why.title}</p>
+            <p className={s.label}>{p.why.title}</p>
             <dl className={s.why}>
               {p.why.points.map((w) => <div key={w.head}><dt>{w.head}</dt><dd>{w.body}</dd></div>)}
             </dl>
           </>
         )}
 
-        {p.cases.length > 0 && <p className={`${s.label} ${s.casesHead}`}>TROUBLESHOOTING</p>}
-        <div className={s.cases}>
-          {p.cases.map((c) => (
-            <section key={c.title} className={`${s.case} card`}>
-              {c.fig && <CaseFigure fig={c.fig} />}
-              {c.metric && <p className={s.metric}><b>{c.metric.value}</b><span>{c.metric.label}</span></p>}
-              <h4 className={s.caseTitle}>{c.title}</h4>
-              <dl className={s.caseShort}>
-                <div><dt>문제</dt><dd>{c.short.problem}</dd></div>
-                <div><dt>원인</dt><dd>{c.short.cause}</dd></div>
-                <div><dt>해결</dt><dd>{c.short.solution}</dd></div>
-              </dl>
-              {/* 긴 설명은 접어 둠 */}
-              <details className={s.more}>
-                <summary>자세히</summary>
-                <dl className={s.caseBody}>
-                  <div><dt>PROBLEM</dt><dd>{c.problem}</dd></div>
-                  <div><dt>CAUSE</dt><dd>{c.cause}</dd></div>
-                  <div><dt>SOLUTION</dt><dd>{c.solution}</dd></div>
-                  <div><dt>RESULT</dt><dd>{c.result}</dd></div>
-                </dl>
-              </details>
-            </section>
-          ))}
+        {tab === 'cases' && (
+          <div className={s.cases}>
+            {p.cases.map((c) => (
+              <button key={c.title} type="button" className={`${s.case} card`} onClick={() => setOpen(c)} aria-haspopup="dialog">
+                {c.fig && <CaseFigure fig={c.fig} />}
+                {c.metric && <span className={s.metric}><b>{c.metric.value}</b><span>{c.metric.label}</span></span>}
+                <span className={s.caseTitle}>{c.title}</span>
+                <span className={s.caseShort}>
+                  <span><b>문제</b><span>{c.short.problem}</span></span>
+                  <span><b>원인</b><span>{c.short.cause}</span></span>
+                  <span><b>해결</b><span>{c.short.solution}</span></span>
+                </span>
+                <span className={s.open}>전체 이야기 보기</span>
+              </button>
+            ))}
+          </div>
+        )}
         </div>
       </div>
+      {open && <CasePanel c={open} project={p.name} onClose={() => setOpen(null)} />}
     </li>
+  )
+}
+
+// 트러블슈팅 전체 이야기: 오른쪽에서 밀려 나오는 패널. Esc·바깥 누르기·닫기 버튼으로 닫힘
+function CasePanel({ c, project, onClose }: { c: Case; project: string; onClose: () => void }) {
+  const box = useRef<HTMLDivElement>(null)
+  const [out, setOut] = useState(false)
+  const close = () => setOut(true)
+  useEffect(() => {
+    const back = document.activeElement as HTMLElement | null
+    box.current?.focus()
+    const html = document.documentElement
+    const prev = html.style.overflow
+    html.style.overflow = 'hidden'
+    const onKey = (e: globalThis.KeyboardEvent) => { if (e.key === 'Escape') setOut(true) }
+    addEventListener('keydown', onKey)
+    return () => { removeEventListener('keydown', onKey); html.style.overflow = prev; back?.focus() }
+  }, [])
+  useEffect(() => {
+    if (!out) return
+    const t = setTimeout(onClose, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 280)
+    return () => clearTimeout(t)
+  }, [out, onClose])
+  return createPortal(
+    <div className={`${s.scrim} ${out ? s.closing : ''}`} onClick={close}>
+      <div ref={box} className={s.sheet} role="dialog" aria-modal="true" aria-labelledby="case-panel-title" tabIndex={-1} onClick={(e) => e.stopPropagation()}>
+        <div className={s.sheetTop}>
+          <p className={s.sheetProject}>{project} · 트러블슈팅</p>
+          <button type="button" className={s.close} onClick={close} aria-label="닫기">닫기</button>
+        </div>
+        <h3 id="case-panel-title" className={s.sheetTitle}>{c.title}</h3>
+        {c.metric && <p className={s.metric}><b>{c.metric.value}</b><span>{c.metric.label}</span></p>}
+        {c.fig && <div className={s.sheetFig}><CaseFigure fig={c.fig} /></div>}
+        <dl className={s.caseBody}>
+          <div><dt>문제</dt><dd>{c.problem}</dd></div>
+          <div><dt>원인</dt><dd>{c.cause}</dd></div>
+          <div><dt>해결</dt><dd>{c.solution}</dd></div>
+          <div><dt>결과</dt><dd>{c.result}</dd></div>
+        </dl>
+      </div>
+    </div>,
+    document.body,
   )
 }
