@@ -1,4 +1,4 @@
-/* Figma 시안 없음. 섹션 공통 머리(eyebrow·display) + 굵직한 경험 4줄 + 학력·자격 한 줄 */
+/* 경험은 한 줄씩: 기간 · 역할 · 소속. 자세한 건 프로젝트 섹션에 */
 .timeline {
   background: var(--paper);
   padding: 120px 64px;
@@ -15,15 +15,15 @@
 
 .item {
   display: grid;
-  grid-template-columns: 180px 1fr;
+  grid-template-columns: 180px minmax(0, 1fr) auto;
+  align-items: baseline;
   gap: 32px;
-  padding: 28px 0;
+  padding: 22px 0;
   border-top: 1px solid var(--line);
 }
 .item:last-child { border-bottom: 1px solid var(--line); }
 
 .date {
-  padding-top: 8px;
   font: 700 12px/1 var(--type);
   letter-spacing: 0.06em;
   color: var(--accent);
@@ -31,11 +31,11 @@
 }
 .title {
   margin: 0;
-  font: 800 clamp(22px, 2.6vw, 30px) / 1.15 var(--display);
+  font: 800 clamp(19px, 2vw, 24px) / 1.2 var(--display);
   letter-spacing: -0.02em;
   color: var(--ink);
 }
-.org { margin: 6px 0 0; font: 700 13px/1.3 var(--type); color: var(--muted); }
+.org { margin: 0; font: 600 14px/1.3 var(--sans); color: var(--muted); text-align: right; }
 .desc { max-width: 640px; margin: 10px 0 0; font-size: 17px; line-height: 1.45; color: var(--ink); }
 
 /* 학력·자격: 타자기 한 줄 */
@@ -66,5 +66,6 @@
 
 @media (max-width: 700px) {
   .timeline { padding: 80px 16px; }
-  .item { grid-template-columns: 1fr; gap: 8px; }
+  .item { grid-template-columns: 1fr; gap: 6px; }
+  .org { text-align: left; }
 }

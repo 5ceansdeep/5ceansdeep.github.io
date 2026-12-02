@@ -6,6 +6,9 @@ import { SidePanel } from './SidePanel.tsx'
 
 const no = (i: number) => String(i + 1).padStart(2, '0')
 
+const main = projects.filter((p) => !p.minor)
+const minor = projects.filter((p) => p.minor)
+
 export default function Projects() {
   const list = useRef<HTMLOListElement>(null)
   const [seen, setSeen] = useState(false)
@@ -29,18 +32,21 @@ export default function Projects() {
         <h2 id="projects-title" className="display">Projects.</h2>
       </header>
       <ol ref={list} className={`${s.list} ${seen ? s.seen : ''}`}>
-        {projects.map((p, i) => <Entry key={p.name} p={p} i={i} />)}
+        {main.map((p, i) => <Entry key={p.name} p={p} i={i} />)}
       </ol>
+      {minor.length > 0 && (
+        <div className={s.others}>
+          <h3 className={s.othersHead}>그 밖의 프로젝트</h3>
+          <div className={s.minorGrid}>
+            {minor.map((p) => <MinorCard key={p.name} p={p} />)}
+          </div>
+        </div>
+      )}
     </section>
   )
 }
 
 function Entry({ p, i }: { p: Project; i: number }) {
-  // 기술 태그를 누르면 그 기술을 쓴 구현 줄만 형광펜. 한 번 더 누르면 해제
-  const [pick, setPick] = useState<string | null>(null)
-  const used = new Set(p.highlights.flatMap((h) => h.uses))
-  const tags = p.stack.filter((t) => used.has(t))
-  const rest = p.stack.filter((t) => !used.has(t))
   // 탭: 개요는 늘, 트러블슈팅·도구 선택은 있을 때만. 탭이 하나면 탭 줄을 안 그림
   const tabs = [
     { id: 'overview', label: '개요' },
@@ -78,6 +84,12 @@ function Entry({ p, i }: { p: Project; i: number }) {
       <div className={s.detail}>
         {/* 오른쪽: 큰 한 줄 소개 + 라벨 붙은 블록 2열 (왼쪽 STACK·수치, 오른쪽 구현 목록) */}
         <p className={s.headline}>{p.summary}</p>
+        {/* 큰 숫자는 두 개만, 한 줄 소개 바로 아래 */}
+        {p.stats && (
+          <dl className={s.stats}>
+            {p.stats.slice(0, 2).map((st) => <div key={st.label}><dt>{st.label}</dt><dd>{st.value}</dd></div>)}
+          </dl>
+        )}
         {tabs.length > 1 && (
           <div className={s.tabs} role="tablist" aria-label={`${p.name} 내용`}>
             {tabs.map((t, k) => (
@@ -89,49 +101,8 @@ function Entry({ p, i }: { p: Project; i: number }) {
         )}
         <div role={tabs.length > 1 ? 'tabpanel' : undefined} id={`${key}-${tab}-panel`} aria-labelledby={tabs.length > 1 ? `${key}-${tab}` : undefined} className={s.panel} key={tab}>
         {tab === 'overview' && <>
-        {p.screenshot && (p.screenshot.endsWith('.mp4')
-          ? <video className={s.shot} src={p.screenshot} aria-label={`${p.name} 화면`} autoPlay muted loop playsInline preload="none" />
-          : p.screenshot2
-            ? (
-              <div className={s.shots}>
-                <img className={s.shot} src={p.screenshot} alt={`${p.name} 화면`} loading="lazy" decoding="async" />
-                <img className={s.shot} src={p.screenshot2} alt={`${p.name} 화면 2`} loading="lazy" decoding="async" />
-              </div>
-            )
-            : <img className={s.shot} src={p.screenshot} alt={`${p.name} 화면`} loading="lazy" decoding="async" />)}
-        <div className={s.blocks}>
-          <div className={s.block}>
-            <div className={s.tagsHead}>
-              <p className={s.label}>STACK</p>
-              {tags.length > 0 && <p className={s.hint}>{pick ? `${pick}를 쓴 곳` : '눌러서 어디에 썼는지 보기'}</p>}
-            </div>
-            <div className={s.tags} role="group" aria-label="기술 스택: 누르면 쓰인 곳 강조">
-              {tags.map((t) => (
-                <button key={t} className={s.tag} aria-pressed={pick === t} onClick={() => setPick(pick === t ? null : t)}>{t}</button>
-              ))}
-              {rest.map((t) => <span key={t} className={`${s.tag} ${s.plain}`}>{t}</span>)}
-            </div>
-
-            {p.stats && (
-              <>
-                <p className={`${s.label} ${s.statsHead}`}>NUMBERS</p>
-                <dl className={s.stats}>
-                  {p.stats.map((st) => <div key={st.label}><dt>{st.label}</dt><dd>{st.value}</dd></div>)}
-                </dl>
-              </>
-            )}
-          </div>
-
-          <div className={s.block}>
-            <p className={s.label}>WHAT I BUILT</p>
-            <ul className={`${s.highlights} ${pick ? s.picking : ''}`}>
-              {p.highlights.map((h) => (
-                <li key={h.text} className={pick && h.uses.includes(pick) ? s.on : undefined}><span>{h.text}</span></li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
+        <Shots p={p} />
+        <Overview p={p} />
         </>}
 
         {tab === 'screens' && p.gallery && (
@@ -188,5 +159,68 @@ function CasePanel({ c, project, onClose }: { c: Case; project: string; onClose:
         <div><dt>결과</dt><dd>{c.result}</dd></div>
       </dl>
     </SidePanel>
+  )
+}
+
+// 큰 화면 캡처 (영상이면 자동 재생, 폰 화면 두 장이면 나란히)
+function Shots({ p }: { p: Project }) {
+  if (!p.screenshot) return null
+  if (p.screenshot.endsWith('.mp4')) return <video className={s.shot} src={p.screenshot} aria-label={`${p.name} 화면`} autoPlay muted loop playsInline preload="none" />
+  if (p.screenshot2) return (
+    <div className={s.shots}>
+      <img className={s.shot} src={p.screenshot} alt={`${p.name} 화면`} loading="lazy" decoding="async" />
+      <img className={s.shot} src={p.screenshot2} alt={`${p.name} 화면 2`} loading="lazy" decoding="async" />
+    </div>
+  )
+  return <img className={s.shot} src={p.screenshot} alt={`${p.name} 화면`} loading="lazy" decoding="async" />
+}
+
+// 라벨 없이: 핵심 3줄 + 기술은 쉼표 한 줄
+function Overview({ p }: { p: Project }) {
+  return (
+    <>
+      <ul className={s.highlights}>
+        {p.highlights.map((h) => <li key={h.text}>{h.text}</li>)}
+      </ul>
+      <p className={s.stackLine}>{p.stack.join(', ')}</p>
+    </>
+  )
+}
+
+// 그 밖의 프로젝트: 작은 카드. 누르면 오른쪽 패널에 화면과 내용
+function MinorCard({ p }: { p: Project }) {
+  const [open, setOpen] = useState(false)
+  return (
+    <>
+      <button type="button" className={`${s.minor} card`} onClick={() => setOpen(true)} aria-haspopup="dialog">
+        <span className={s.minorTop}>
+          {p.thumbnail && <img className={s.thumb} src={p.thumbnail} alt="" loading="lazy" decoding="async" />}
+          <span>
+            <span className={s.minorName}>{p.name}</span>
+            <span className={s.minorMeta}>{p.period} · {p.role}</span>
+          </span>
+        </span>
+        <span className={s.minorSummary}>{p.summary}</span>
+        <span className={s.open}>자세히 보기</span>
+      </button>
+      {open && (
+        <SidePanel kicker={`그 밖의 프로젝트 · ${p.period}`} title={p.name} onClose={() => setOpen(false)}>
+          <p className={s.panelMeta}>
+            <span>{p.role}</span>
+            {p.github && <a href={p.github} target="_blank" rel="noreferrer">GitHub ↗</a>}
+          </p>
+          <p className={s.panelSummary}>{p.summary}</p>
+          <div className={s.panelShots}><Shots p={p} /></div>
+          <Overview p={p} />
+          {p.gallery && (
+            <div className={`${s.gallery} ${s.panelGallery}`}>
+              {p.gallery.map((g, k) => (
+                <a key={g} href={g} target="_blank" rel="noreferrer"><img src={g} alt={`${p.name} 화면 ${k + 1}`} loading="lazy" decoding="async" /></a>
+              ))}
+            </div>
+          )}
+        </SidePanel>
+      )}
+    </>
   )
 }

@@ -160,14 +160,11 @@
 }
 
 /* 베타 수치: 큰 숫자 한 줄 */
-.statsHead { margin-top: 32px; }
 .stats {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px 16px;
-  margin: 14px 0 0;
-  padding: 16px 0 0;
-  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 48px;
+  margin: -8px 0 28px;
 }
 .stats div { display: flex; flex-direction: column-reverse; gap: 6px; }
 .stats dt { font: 13px/1.3 var(--sans); color: var(--muted); }
@@ -215,7 +212,7 @@
 }
 
 /* 카드(사원증·트러블슈팅)는 테마 상관없이 크림 바탕 + 진한 글자. 안쪽 토큰을 카드 기준으로 바꿔 끼움 */
-.case {
+.case, .minor {
   --accent: var(--card-ink);
   --ink: var(--card-ink);
   --muted: color-mix(in srgb, var(--card-ink) 65%, var(--card));
@@ -306,3 +303,38 @@ button.case:hover .open { color: var(--accent); }
 .panelBody div { padding: 14px 0; }
 .panelBody dt { font: 700 13px/1.4 var(--sans); letter-spacing: 0; color: var(--accent); }
 .panelBody dd { margin-top: 6px; font-size: 16px; line-height: 1.65; }
+
+/* 라벨 없는 개요: 핵심 3줄 + 기술 쉼표 한 줄 */
+.shot + .highlights, .shots + .highlights { margin-top: 28px; }
+.highlights li span { all: unset; }
+.stackLine { margin: 16px 0 0; font: 14px/1.6 var(--type); letter-spacing: 0.02em; color: var(--muted); }
+
+/* 그 밖의 프로젝트: 작은 카드 두 장 */
+.others { max-width: 760px; margin: 120px auto 0; padding-top: 56px; border-top: 1px solid var(--line); }
+.othersHead { margin: 0 0 20px; font: 800 clamp(22px, 2.6vw, 28px) / 1.2 var(--display); letter-spacing: -0.01em; color: var(--accent); }
+.minorGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 640px) { .minorGrid { grid-template-columns: 1fr; } }
+.minor {
+  appearance: none; font: inherit; text-align: left; cursor: pointer; width: 100%;
+  display: flex; flex-direction: column; gap: 12px;
+  padding: 20px;
+  border: 0; border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  transition: transform .2s, box-shadow .2s;
+}
+.minor:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(0, 0, 0, 0.24); }
+.minor:focus-visible { outline: 3px solid var(--pop); outline-offset: 3px; }
+.minorTop { display: flex; align-items: center; gap: 12px; }
+.minorTop > span { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.minorName { font: 400 26px/1.1 var(--serif); color: var(--ink); }
+.minorMeta { font-size: 14px; color: var(--muted); }
+.minorSummary { font-size: 16px; line-height: 1.45; color: var(--ink); }
+.minor .open { padding-top: 4px; }
+
+/* 패널 안 (그 밖의 프로젝트) */
+.panelMeta { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: -6px 0 12px; font-size: 15px; color: var(--muted); }
+.panelMeta a { color: var(--ink); }
+.panelSummary { margin: 0 0 20px; font: 700 19px/1.4 var(--display); color: var(--ink); }
+.panelShots .shot { max-height: 420px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18); }
+.panelShots + .highlights { margin-top: 24px; }
+.panelGallery { margin-top: 24px; }
