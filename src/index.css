@@ -22,7 +22,7 @@
   --card: color-mix(in srgb, #fcf7ef 95%, var(--paper));     /* 카드: 테마 바탕이 살짝 밴 크림 */
   --card-ink: var(--accent);                                 /* 카드 글자. 글자가 크림인 테마는 따로 지정 */
 }
-:root, [data-palette='blue'] { --paper: #2b60ee; --accent: #fcf7ef; --pop: #ffd166; --on-pop: #1c2bb5; --strap: #2a3aa8; /* 끈: 어두운 남색 (조명 때문에 60%로 깔려 #192364쯤으로 보임) */ --card-ink: #1c2bb5; }
+:root, [data-palette='blue'] { --paper: #2b60ee; --accent: #fcf7ef; --pop: #ffd166; --on-pop: #1c2bb5; --strap: #ffd166; --card-ink: #1c2bb5; }
 [data-palette='thermal'] { --paper: #e4dfc8; --accent: #2a1215; --pop: #f2953f; --on-pop: #2a1215; --strap: #d8402f; --card: #f6f2e4; } /* 열화상: 크림 바탕 + 고동 글자. 배경은 src/sections/Thermal.tsx 캔버스 */
 /* 열화상 테마: 섹션 바탕을 비워서 뒤의 움직이는 열화상 캔버스가 보이게. 종이 결(.paper::before)은 그대로 → 필름 입자 */
 [data-palette='thermal'] main > section {
@@ -111,6 +111,15 @@ html.rock, html.rock * { cursor: url('./assets/rock.svg') 11 1, grabbing !import
   letter-spacing: 0.06em;
   color: var(--accent);
 }
+/* 큰 제목(.display)은 첫 화면 이름과 Selected Work만. 나머지 섹션은 한 단계 작은 제목 */
+.title2 {
+  margin: 0;
+  font: 900 clamp(30px, 3.6vw, 44px) / 1.05 var(--display);
+  letter-spacing: -0.03em;
+  color: var(--accent);
+}
+/* 모든 섹션 내용은 가운데 760px 한 줄 기둥 */
+.col { max-width: 760px; margin: 0 auto; }
 .display {
   margin: 0;
   font: 900 clamp(48px, 9vw, 120px) / 0.85 var(--display);
