@@ -8,10 +8,12 @@ import Thermal from './sections/Thermal.tsx'
 import Ocean from './sections/Ocean.tsx'
 import Ascii from './sections/Ascii.tsx'
 import Eyecatch from './sections/Eyecatch.tsx'
+import TopNav from './sections/TopNav.tsx'
 
 export default function App() {
   return (
-    <main>
+    <main id="top">
+      <TopNav />
       <Landing />
       <Eyecatch ep={1} />
       <Projects />
