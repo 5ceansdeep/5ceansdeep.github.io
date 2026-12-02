@@ -128,13 +128,14 @@ export const projects: Project[] = [
     name: '회의실 예약 사이트',
     summary: '로그인 없이 외부인이 신청하고 관리자가 승인하는 공개 예약 서비스',
     period: '2026.11 — 진행 중',
-    role: 'Frontend · 기획 · 2인 개발',
+    role: '기획 · UX 설계 · Frontend (2인 개발)',
     stack: ['React', 'TypeScript', 'Vite', 'React Router', 'Tailwind CSS', 'Figma'], // 본인 담당(프론트·디자인)만. 백엔드는 팀원
     note: '회사 프로젝트라 화면·코드는 공개하지 않음',
     // 레포 비공개 → 링크 없음. 회사 프로젝트라 회사·고객사 이름, 내부 요구사항·수치는 빼고 맡은 역할만
     highlights: [
-      { text: 'PRD 공동 작성, 디자인 시스템과 Figma 프로토타입 제작', uses: ['Figma'] },
-      { text: 'API 응답 명세 설계와 ERD 검토', uses: [] },
+      { text: 'PRD를 직접 쓰고, Figma 와이어프레임으로 UX 설계', uses: ['Figma'] },
+      { text: '디자인 시스템과 Figma 프로토타입 제작, 디자인팀과 프론트 구현 조율', uses: ['Figma'] },
+      { text: 'API 명세와 ERD 작성에도 참여', uses: [] },
       { text: '날짜별 예약 현황 조회, 신청 폼 검증, 관리자 승인·거절 화면 개발', uses: ['React', 'TypeScript', 'Vite', 'React Router', 'Tailwind CSS'] },
     ],
     // 공개 사이트라 파일 경로, 백엔드 설정 이름, 내부 수치는 빼고 문제·원인·해결만 (원문은 프로젝트 문서 '회의실예약-트러블슈팅')
