@@ -39,10 +39,10 @@ export type Project = {
 export const projects: Project[] = [
   {
     name: 'CABINET',
-    summary: '문장으로 찾는 음악 추천 웹 서비스',
+    summary: '자연어 문장으로 찾는 음악 추천 웹 서비스',
     period: '2026.03 — 2026.11',
     role: '졸업작품 · 개인',
-    stack: ['Next.js', 'React Three Fiber', 'NestJS', 'TypeScript', 'React', 'Zustand', 'Tailwind CSS', 'Prisma', 'PostgreSQL', 'Gemini API', 'Vercel', 'Railway', 'Playwright'],
+    stack: ['Next.js', 'React Three Fiber', 'NestJS', 'TypeScript', 'React', 'Tailwind CSS', 'Prisma', 'PostgreSQL', 'Gemini API', 'Vercel', 'Railway', 'Playwright'],
     thumbnail: '/cabinet.webp',
     screenshot: '/cabinet-demo.mp4', // 로컬 실행 녹화: 편지 '친구들이랑 드라이브' → 디스크 도착 → 넘기기 → 재생
     github: 'https://github.com/5ceansdeep/cabinet',
@@ -70,9 +70,9 @@ export const projects: Project[] = [
         title: '어느 편지에나 같은 곡이 끼던 문제',
         fig: 'hub',
         metric: { value: '43 → 68%', label: '재현율' },
-        short: { problem: '어떤 편지에도 같은 곡 몇 개가 끼어듦', cause: '곡 설명이 비슷해 평균 근처 곡이 모든 요청과 가까움 (허브 문제)', solution: '곡 풀 평균 벡터를 빼고 다시 정규화' },
+        short: { problem: '어떤 편지에도 같은 곡 몇 개가 끼어듦', cause: '곡 설명이 다들 비슷한 "밤 감성"이라, 곡 풀 평균에 가까운 곡이 모든 편지와 가깝게 잡힘 (허브 문제)', solution: '곡 풀 평균 벡터를 빼고 다시 정규화' },
         problem: '평가 세트로 재현율을 재 보니, 어떤 편지를 넣어도 같은 곡 몇 개(나의 X에게, Everything, 너의 모든 순간)가 추천에 끼었다.',
-        cause: '곡 설명이 대부분 "밤, 혼자, 아련함" 쪽이라 곡 풀 평균에 가까운 곡이 모든 요청과 가깝게 잡혔다. 임베딩 검색에서 흔한 허브(hubness) 문제.',
+        cause: '반복해서 끼는 곡들의 설명을 열어 보니, Gemini가 쓴 곡 설명 대부분이 "밤, 혼자, 아련함" 쪽으로 비슷했다. 그래서 곡 풀 전체의 평균 벡터 근처에 몰린 곡은 어떤 편지 벡터와도 코사인 유사도가 높게 나왔다. 편지와 잘 맞아서가 아니라 모든 곡과 조금씩 닮아서 뽑힌 것이다. 임베딩 검색에서 이런 곡을 허브(hubness)라고 부르는, 이미 이름이 붙은 문제라는 걸 확인하고 검색 분야에서 쓰는 처방을 가져왔다.',
         solution: '곡 풀 평균 벡터를 요청과 곡 양쪽에서 빼고 다시 정규화한 뒤 코사인 유사도를 계산해 공통 성분을 지웠다. 점수는 뜻(임베딩)만 쓰는 방식(61%)과 뜻과 소리를 반씩 섞는 방식(68%)을 같은 평가 세트로 비교해 높은 쪽을 골랐다.',
         result: '재현율 43% → 68% (정답이 하나라도 든 편지 24/30 → 29/30)',
       },
@@ -89,12 +89,11 @@ export const projects: Project[] = [
       {
         title: '재정렬 응답이 늦으면 결과 화면이 멈추던 문제',
         fig: 'timeout',
-        metric: { value: '1 / 107', label: '1단계 순서로 대체된 요청 (베타)' },
         short: { problem: 'LLM 재정렬이 늦으면 결과 화면이 멈춤', cause: '재정렬 응답을 받아야 10곡을 보여 주는 구조', solution: '6초가 넘으면 1단계 순서로 대체' },
         problem: '2단계 LLM 재정렬 응답이 늦어지면 결과 화면이 그 응답을 기다리며 멈췄다.',
         cause: '추천 한 번에 LLM을 두 번(편지 해석, 재정렬) 부르는데, 재정렬 결과가 와야 10곡을 보여 주는 구조였다.',
         solution: '재정렬에 6초 제한을 두고, 넘기거나 실패하면 1단계 점수 순서를 그대로 쓰게 했다. LLM은 후보 30곡의 번호로만 답하게 해 후보에 없는 곡을 지어낼 수도 없게 했다.',
-        result: '베타 기간 107건 중 1건만 1단계 순서로 대체됨',
+        result: '재정렬이 늦거나 실패해도 결과 화면이 멈추지 않고 10곡을 바로 보여 줌',
       },
       {
         title: '곡 풀이 늘수록 재현율이 떨어지던 문제',
@@ -113,16 +112,15 @@ export const projects: Project[] = [
     summary: '흩어진 교내 공지를 한곳에서 보는 학내 공지 통합 플랫폼',
     period: '2025.03 — 2026.01',
     role: 'Frontend · 기획 · 창업동아리 멋진으른',
-    stack: ['React Native', 'React', 'Figma'],
+    stack: ['React Native', 'React'],
     thumbnail: '/ttiring.webp',
     screenshot: '/ttiring-list.webp', // 장학금 공지 목록 (폰 화면)
     screenshot2: '/ttiring-detail.webp', // 공지 상세 (폰 화면)
     highlights: [
-      { text: '여러 기관 사이트의 공지를 한곳에서 조회·필터·알림', uses: [] },
-      { text: '사용자 설문과 페르소나로 MVP 기능 우선순위 결정, DAU·MAU·리텐션 지표 설계', uses: [] },
-      { text: 'Figma로 앱 UI 설계', uses: ['Figma'] },
+      { text: '학교 안 여러 부서 페이지에 따로 올라오던 공지를 하나의 플랫폼에 모으는 것이 목표', uses: [] },
+      { text: '사용자 설문과 페르소나로 MVP 기능 우선순위 결정, 일간·월간 활성 사용자(DAU·MAU)와 재방문율(리텐션) 지표 설계', uses: [] },
       { text: 'React Native 앱 프론트엔드 개발, 백엔드 팀원과 API 협업', uses: ['React Native', 'React'] },
-      { text: '인천대학교 창업지원단 프로젝트(제9기 INU Startup Frontier)로 선정되어 싱가포르 SWITCH 박람회 참관', uses: [] },
+      { text: '이 프로젝트로 인천대학교 창업지원단 제9기 INU Startup Frontier에 선정되어 싱가포르 연수 (SWITCH 박람회 참관)', uses: [] },
       { text: '싱가포르 연수에서 유학생 대상 다국어 확장 검토', uses: [] },
     ],
     cases: [],
@@ -141,7 +139,6 @@ export const projects: Project[] = [
       { text: '음성을 노트로 바꿔 공부에 쓰고 싶어서 시작한 프로젝트', uses: [] },
       { text: '음성 파일 업로드, Speech-to-Text 변환, 요약 유형 선택 화면 구현', uses: ['React', 'JavaScript'] },
       { text: '백엔드와 API 연동, 인증 토큰 관리와 CORS 문제 해결', uses: ['React', 'JavaScript'] },
-      { text: 'Vercel 배포 문제 해결', uses: ['Vercel'] },
       { text: '웹 개발 동아리 ComWith 소모임 토이 프로젝트, 소규모 프로젝트 최우수 선정', uses: [] },
     ],
     cases: [],
@@ -152,7 +149,7 @@ export const projects: Project[] = [
     period: '2026.08 — 현재',
     role: 'SI 현장실습 · 일학습병행',
     stack: ['Spring Boot', 'MyBatis', 'JSP', 'jQuery', 'DHTMLX', 'Claude Code', 'Playwright', 'Gitblit'],
-    note: '회사 프로젝트라 화면·코드는 공개하지 않음',
+    note: '회사 소유 프로젝트라 화면·코드는 공개하지 않음',
     // 회사명·고객사·내부 수치(작업 건수, 결함 수)는 빼고 기술적 이력만
     highlights: [
       { text: '운영 중인 레거시 시스템에 전자기록 유효성 점검 신규 모듈 추가', uses: ['Spring Boot', 'MyBatis', 'JSP'] },
@@ -170,12 +167,14 @@ export const projects: Project[] = [
     period: '2026.11 — 진행 중',
     role: '기획 · UX 설계 · Frontend (2인 개발)',
     stack: ['React', 'TypeScript', 'Vite', 'React Router', 'Tailwind CSS', 'Playwright', 'Figma'], // 본인 담당(프론트·디자인)만. 백엔드는 팀원
-    note: '회사 프로젝트라 화면·코드는 공개하지 않음',
+    note: '회사 소유 프로젝트라 화면·코드는 공개하지 않음',
     // 레포 비공개 → 링크 없음. 회사 프로젝트라 회사·고객사 이름, 내부 요구사항·수치는 빼고 맡은 역할만
     highlights: [
       { text: 'PRD를 직접 쓰고, Figma 와이어프레임으로 UX 설계', uses: ['Figma'] },
       { text: '디자인 시스템과 Figma 프로토타입 제작, 디자인팀과 프론트 구현 조율', uses: ['Figma'] },
-      { text: 'API 명세와 ERD 작성에도 참여', uses: [] },
+      { text: 'Figma 화면을 기준으로 API 응답 본문 설계에 참여: 화면에 바로 쓰는 시간 묶음 문자열(time_ranges)을 슬롯 배열과 함께 받고, 실패 응답은 code로 분기하고 message는 그대로 띄우는 공통 형식으로 맞춤', uses: [] },
+      { text: '다른 이용자의 예약 팝업은 공개를 고른 예약만 이름이 보이게 하고, 비공개는 서버가 값을 비워 보내도록 명세에 정함 (개발자 도구로도 보이지 않게)', uses: [] },
+      { text: 'ERD 작성에도 참여', uses: [] },
       { text: '날짜별 예약 현황 조회, 신청 폼 검증, 관리자 승인·거절 화면 개발', uses: ['React', 'TypeScript', 'Vite', 'React Router', 'Tailwind CSS'] },
       { text: 'e2e 테스트: 백엔드 없이 /api/ 응답을 가로채 날짜·시간 케이스를 재현', uses: ['Playwright'] },
     ],
