@@ -131,12 +131,13 @@ export default function Thermal() {
       <canvas ref={ref} aria-hidden className={s.field} />
       {/* 열화상 카메라 화면 장식: 커서 십자선 온도계, 왼쪽 아래 온도 눈금 */}
       <div ref={probe} className={s.probe} aria-hidden><span className={s.cross} /><span className={s.reading} /></div>
+      {/* 왼쪽 아래 온도 눈금은 뺌
       <div className={s.scale} aria-hidden>
         <span>{temp(1).toFixed(0)}°C</span>
         <i />
         <span>{temp(0).toFixed(0)}°C</span>
         <b>IR · ε 0.95</b>
-      </div>
+      </div> */}
     </>
   )
 }
