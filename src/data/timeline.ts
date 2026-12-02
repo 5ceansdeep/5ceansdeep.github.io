@@ -12,7 +12,7 @@ export const timeline: Event[] = [
     date: '2026.08 — 현재',
     title: 'SI Developer · 일학습병행(OJT)',
     org: 'IT 서비스 기업 현장실습',
-    desc: '건설사업관리시스템(PMIS) 구축 프로젝트에서 Spring Boot·MyBatis·JSP 레거시에 전자기록 유효성 점검 기능을 붙여 50여 개 화면으로 넓힘. 요구사항을 규칙으로 정리해 AI 코딩 도구로 구현하고, Playwright 자동 화면 테스트와 직접 검토로 확인. Gitblit 형상관리, QA 서버 반영까지 맡음. 회사 코드·화면은 공개하지 않음',
+    desc: '건설사업관리시스템(PMIS) 구축 프로젝트에서 Spring Boot·MyBatis·JSP 레거시에 전자기록 유효성 점검 기능을 붙여 50여 개 화면으로 넓힘. 요구사항을 규칙으로 정리해 AI 코딩 도구로 구현하고, Playwright 자동 화면 테스트와 직접 검토로 확인. Gitblit으로 형상관리하고, 품질(QA) 서버에 원격 접속해 Eclipse로 최신 코드를 받아 실행. 회사 코드·화면은 공개하지 않음',
   },
   {
     date: '2026.10',

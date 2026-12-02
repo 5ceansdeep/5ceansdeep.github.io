@@ -1,8 +1,11 @@
 // 새 프로젝트는 배열에 추가하면 카드가 하나 더 생김
 // 트러블슈팅: 문제 → 원인 → 해결(왜 그 방법인지) → 결과. 원인·수치는 커밋·문서에 남은 것만
 // 카드에는 짧은 줄(short)과 결과 수치(metric)만 보이고, 긴 설명은 '자세히'를 눌러야 펼쳐짐
+import type { Fig } from '../sections/CaseFigure.tsx'
+
 export type Case = {
   title: string
+  fig?: Fig // 카드 위 작은 그림 (전 → 후)
   metric?: { value: string; label: string } // 카드 위에 크게
   short: { problem: string; cause: string; solution: string } // 한 줄씩
   problem: string
@@ -51,7 +54,7 @@ export const projects: Project[] = [
       { text: '서랍 저장, 서버에서 그리는 1080×1920 공유 카드와 QR, 유튜브 재생목록 연동', uses: ['Next.js'] },
       { text: '10일 베타 로그로 재생은 많고 끝까지 듣기는 드물다는 사용 패턴 확인', uses: [] },
       { text: 'API 키는 백엔드에만, IP당 분당 10회 제한', uses: ['NestJS'] },
-      { text: 'main 푸시 자동 배포, vitest 68개와 Playwright', uses: ['Vercel', 'Railway', 'Playwright'] },
+      { text: 'main 푸시 자동 배포, 단위 테스트 68개(vitest)와 Playwright 화면 테스트', uses: ['Vercel', 'Railway', 'Playwright'] },
     ],
     // 베타 10일 (10/2~10/11), 서버 로그와 설문 기준
     stats: [
@@ -63,6 +66,7 @@ export const projects: Project[] = [
     cases: [
       {
         title: '어느 편지에나 같은 곡이 끼던 문제',
+        fig: 'hub',
         metric: { value: '43 → 68%', label: '재현율' },
         short: { problem: '어떤 편지에도 같은 곡 몇 개가 끼어듦', cause: '곡 설명이 비슷해 평균 근처 곡이 모든 요청과 가까움 (허브 문제)', solution: '곡 풀 평균 벡터를 빼고 다시 정규화' },
         problem: '평가 세트로 재현율을 재 보니, 어떤 편지를 넣어도 같은 곡 몇 개(나의 X에게, Everything, 너의 모든 순간)가 추천에 끼었다.',
@@ -72,8 +76,9 @@ export const projects: Project[] = [
       },
       {
         title: '폰에서 누른 디스크가 날아가던 문제',
+        fig: 'tap',
         metric: { value: '탭 → 재생', label: '헤드리스 터치 테스트로 재현 후 수정 확인' },
-        short: { problem: '재생하려고 탭한 디스크가 던져짐', cause: 'demand 렌더링에서 깨어난 첫 프레임의 dt가 쉰 시간 전부', solution: '누른 시각부터 실제 경과 시간으로 게이지 계산' },
+        short: { problem: '재생하려고 탭한 디스크가 던져짐', cause: '쉬다 깨어난 첫 프레임의 프레임 간격(dt)이 쉰 시간 전체로 잡힘', solution: '누른 시각부터 실제 경과 시간으로 게이지 계산' },
         problem: '안드로이드 베타 테스트에서 "폰에서 누른 디스크가 날아가요"라는 피드백이 왔다. 재생하려고 디스크를 탭하면 꾹 눌러 던질 때처럼 날아가 목록에서 빠졌다.',
         cause: '꾹 누르기 게이지를 프레임 간격(dt)을 더해 채웠는데, 필요할 때만 그리는 frameloop="demand"에서는 쉬다 깨어난 첫 프레임의 dt가 쉰 시간 전부였다. 탭하며 손가락이 살짝 움직이면(pointermove) 장면이 깨어나 게이지가 한 번에 찼다. 브라우저가 스크롤로 손놀림을 가져가면 pointerup 대신 pointercancel이 와서 누르는 상태가 남는 문제도 있었다.',
         solution: '렌더링 방식(frameloop="demand")은 그대로 두고, 게이지를 누른 시각부터의 실제 경과 시간(performance.now)으로 계산하게 바꿨다. pointercancel을 받아 누르는 상태를 정리하고, 캔버스에 touch-action: none을 줬다.',
@@ -81,6 +86,7 @@ export const projects: Project[] = [
       },
       {
         title: '재정렬 응답이 늦으면 결과 화면이 멈추던 문제',
+        fig: 'timeout',
         metric: { value: '1 / 107', label: '1단계 순서로 대체된 요청 (베타)' },
         short: { problem: 'LLM 재정렬이 늦으면 결과 화면이 멈춤', cause: '재정렬 응답을 받아야 10곡을 보여 주는 구조', solution: '6초가 넘으면 1단계 순서로 대체' },
         problem: '2단계 LLM 재정렬 응답이 늦어지면 결과 화면이 그 응답을 기다리며 멈췄다.',
@@ -90,6 +96,7 @@ export const projects: Project[] = [
       },
       {
         title: '곡 풀이 늘수록 재현율이 떨어지던 문제',
+        fig: 'answers',
         metric: { value: '24 → 64%', label: '1단계 재현율 (평가 기준 보정)' },
         short: { problem: '곡이 늘수록 재현율이 내려감', cause: '정답표가 옛 곡 풀 기준이라 새 곡을 못 잡음', solution: '알고리즘은 두고 정답 100곡 추가' },
         problem: '같은 평가 세트인데 곡 풀이 304곡 → 394곡 → 604곡으로 늘자 재현율이 46% → 41% → 33%로 내려갔고, 898곡에서는 1단계 재현율이 24%까지 떨어졌다.',
@@ -109,7 +116,8 @@ export const projects: Project[] = [
     screenshot: '/saymary-coaching.webp',
     github: 'https://github.com/5ceansdeep/saymary_frontend',
     highlights: [
-      { text: '음성 파일 업로드, 텍스트 변환, 요약 유형 선택 화면 구현', uses: ['React', 'JavaScript'] },
+      { text: '음성을 노트로 바꿔 공부에 쓰고 싶어서 시작한 프로젝트', uses: [] },
+      { text: '음성 파일 업로드, Speech-to-Text 변환, 요약 유형 선택 화면 구현', uses: ['React', 'JavaScript'] },
       { text: '백엔드와 API 연동, 인증 토큰 관리와 CORS 문제 해결', uses: ['React', 'JavaScript'] },
       { text: 'Vercel 배포 문제 해결', uses: ['Vercel'] },
       { text: '웹 개발 동아리 ComWith 소모임 토이 프로젝트, 소규모 프로젝트 최우수 선정', uses: [] },
