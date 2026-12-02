@@ -32,7 +32,7 @@ export type Project = {
   live?: string
   highlights: Highlight[] // 한 줄 핵심어로 짧게
   stats?: { value: string; label: string }[] // 큰 숫자 줄
-  why?: { title: string; points: { head: string; body: string }[] } // 도구를 고른 이유 같은 결정 기록
+  why?: { title: string; points: { head: string; body: string }[] }[] // 설계와 도구 선택 같은 결정 기록 (묶음 여러 개)
   cases: Case[] // 트러블슈팅
 }
 
@@ -51,12 +51,7 @@ export const projects: Project[] = [
     highlights: [
       { text: '편지 한 통을 받아 곡 10개를 3D 디스크로', uses: ['Next.js', 'React', 'TypeScript'] },
       { text: '869곡 → 임베딩 선별 30곡 → LLM 재정렬 10곡', uses: ['Gemini API', 'NestJS', 'Prisma', 'PostgreSQL'] },
-      { text: '누르면 30초 미리듣기, 위로 던지면 제외', uses: ['React Three Fiber', 'React'] },
-      { text: '움직일 때만 렌더링, 서랍 수백 개는 InstancedMesh', uses: ['React Three Fiber'] },
-      { text: '서랍 저장, 서버에서 그리는 1080×1920 공유 카드와 QR, 유튜브 재생목록 연동', uses: ['Next.js'] },
       { text: '10일 베타 로그로 재생은 많고 끝까지 듣기는 드물다는 사용 패턴 확인', uses: [] },
-      { text: 'API 키는 백엔드에만, IP당 분당 10회 제한', uses: ['NestJS'] },
-      { text: 'main 푸시 자동 배포, 백엔드 단위 테스트 68개(vitest), 화면은 헤드리스 브라우저(Playwright)로 확인', uses: ['Vercel', 'Railway', 'Playwright'] },
     ],
     // 베타 10일 (10/2~10/11), 서버 로그와 설문 기준
     stats: [
@@ -119,9 +114,7 @@ export const projects: Project[] = [
     highlights: [
       { text: '학교 안 여러 부서 페이지에 따로 올라오던 공지를 하나의 플랫폼에 모으는 것이 목표', uses: [] },
       { text: '사용자 설문과 페르소나로 MVP 기능 우선순위 결정, 일간·월간 활성 사용자(DAU·MAU)와 재방문율(리텐션) 지표 설계', uses: [] },
-      { text: 'React Native 앱 프론트엔드 개발, 백엔드 팀원과 API 협업', uses: ['React Native', 'React'] },
       { text: '이 프로젝트로 인천대학교 창업지원단 제9기 INU Startup Frontier에 선정되어 싱가포르 연수 (SWITCH 박람회 참관)', uses: [] },
-      { text: '싱가포르 연수에서 유학생 대상 다국어 확장 검토', uses: [] },
     ],
     cases: [],
   },
@@ -138,7 +131,6 @@ export const projects: Project[] = [
     highlights: [
       { text: '음성을 노트로 바꿔 공부에 쓰고 싶어서 시작한 프로젝트', uses: [] },
       { text: '음성 파일 업로드, Speech-to-Text 변환, 요약 유형 선택 화면 구현', uses: ['React', 'JavaScript'] },
-      { text: '백엔드와 API 연동, 인증 토큰 관리와 CORS 문제 해결', uses: ['React', 'JavaScript'] },
       { text: '웹 개발 동아리 ComWith 소모임 토이 프로젝트, 소규모 프로젝트 최우수 선정', uses: [] },
     ],
     cases: [],
@@ -152,12 +144,9 @@ export const projects: Project[] = [
     note: '회사 소유 프로젝트라 화면·코드는 공개하지 않음',
     // 회사명·고객사·내부 수치(작업 건수, 결함 수)는 빼고 기술적 이력만
     highlights: [
-      { text: '운영 중인 레거시 시스템에 신규 모듈 추가', uses: ['Spring Boot', 'MyBatis', 'JSP'] },
-      { text: '50여 개 화면으로 확장 적용', uses: ['JSP', 'jQuery', 'DHTMLX'] },
-      { text: '화면별 첨부파일·점검 이력 데이터 처리 결함 수정, 조회 쿼리 오류 대응', uses: ['MyBatis'] },
+      { text: '운영 중인 레거시 시스템에 신규 모듈을 추가하고 50여 개 화면으로 확장 적용', uses: ['Spring Boot', 'MyBatis', 'JSP', 'jQuery', 'DHTMLX'] },
       { text: '요구사항을 규칙으로 정리해 AI 코딩 도구로 구현, 스킬·룰·훅으로 컨텍스트 관리', uses: [] },
       { text: '화면 흐름은 Playwright로 자동 검증하고 사용자 흐름은 직접 검토', uses: ['Playwright'] },
-      { text: 'Gitblit 형상관리와 품질(QA) 서버 반영 경험', uses: ['Gitblit'] },
     ],
     cases: [],
   },
@@ -170,15 +159,20 @@ export const projects: Project[] = [
     note: '회사 소유 프로젝트라 화면·코드는 공개하지 않음',
     // 레포 비공개 → 링크 없음. 회사 프로젝트라 회사·고객사 이름, 내부 요구사항·수치는 빼고 맡은 역할만
     highlights: [
-      { text: 'PRD를 직접 쓰고, Figma 와이어프레임으로 UX 설계', uses: ['Figma'] },
-      { text: '디자인 시스템과 Figma 프로토타입 제작, 디자인팀과 프론트 구현 조율', uses: ['Figma'] },
-      { text: 'Figma 화면을 기준으로 API 응답 본문 설계에 참여: 화면에 바로 쓰는 시간 묶음 문자열(time_ranges)을 슬롯 배열과 함께 받고, 실패 응답은 code로 분기하고 message는 그대로 띄우는 공통 형식으로 맞춤', uses: [] },
-      { text: '다른 이용자의 예약 팝업은 공개를 고른 예약만 이름이 보이게 하고, 비공개는 서버가 값을 비워 보내도록 명세에 정함 (개발자 도구로도 보이지 않게)', uses: [] },
-      { text: 'ERD 작성에도 참여', uses: [] },
+      { text: 'PRD를 직접 쓰고, Figma 와이어프레임으로 UX 설계, 디자인팀과 프론트 구현 조율', uses: ['Figma'] },
       { text: '날짜별 예약 현황 조회, 신청 폼 검증, 관리자 승인·거절 화면 개발', uses: ['React', 'TypeScript', 'Vite', 'React Router', 'Tailwind CSS'] },
       { text: 'e2e 테스트: 백엔드 없이 /api/ 응답을 가로채 날짜·시간 케이스를 재현', uses: ['Playwright'] },
     ],
-    why: {
+    why: [
+      {
+        title: '응답 설계',
+        points: [
+          { head: '화면에 바로 쓰는 형태', body: 'Figma 화면을 기준으로 API 응답 본문 설계에 참여했다. 30분 슬롯 배열과 함께 화면에 바로 띄우는 시간 묶음 문자열(time_ranges)을 받고, 실패 응답은 code로 분기하고 message는 그대로 띄우는 공통 형식으로 맞췄다.' },
+          { head: '비공개 예약', body: '다른 이용자의 예약 팝업은 공개를 고른 예약만 이름이 보인다. 비공개는 서버가 값을 비워 보내도록 명세에 정해, 개발자 도구로도 보이지 않게 했다.' },
+          { head: 'ERD', body: 'ERD 작성에도 참여했다.' },
+        ],
+      },
+      {
       title: 'WHY PLAYWRIGHT',
       points: [
         { head: 'API 가로채기', body: 'e2e는 백엔드 없이 /api/ 요청을 가로채 가짜 응답으로 날짜·시간 케이스를 재현한다. route()가 이걸 기본 기능으로 지원해서 선택을 거의 결정했다.' },
@@ -186,7 +180,8 @@ export const projects: Project[] = [
         { head: '스크립트 하나로', body: '러너나 설정 없이 .mjs 하나를 npm run e2e로 돌린다. 라이브러리로도 바로 쓸 수 있다. Cypress는 자체 러너와 브라우저 안 실행 방식이라 이 용도엔 과했다.' },
         { head: '설치 한 번', body: 'playwright install이 브라우저까지 받아 준다. Selenium은 드라이버 버전을 따로 맞춰야 해서 관리 비용이 든다.' },
       ],
-    },
+      },
+    ],
     // 공개 사이트라 파일 경로, 백엔드 설정 이름, 내부 수치는 빼고 문제·원인·해결만 (원문은 프로젝트 문서 '회의실예약-트러블슈팅')
     cases: [
       {

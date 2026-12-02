@@ -3,6 +3,7 @@
 export type AiCase = {
   where: string // 어디서
   title: string
+  summary: string // 목록에 보이는 한 줄. 자세한 건 points (오른쪽 패널)
   points: string[] // 한 줄씩, 한 일만
   tools: string[]
 }
@@ -14,6 +15,7 @@ export const aiCases: AiCase[] = [
   {
     where: '현장실습',
     title: '컨텍스트를 규칙으로 관리 (/refresh)',
+    summary: '길어진 세션을 CONTEXT.md 한 장으로 정리해 다음 세션이 이어받게 하는 스킬을 직접 만듦',
     points: [
       '코드가 방대해 작업할수록 맥락과 예외 케이스가 늘어나서, 규칙에 따라 컨텍스트를 정리하는 스킬 /refresh를 직접 만듦',
       '/refresh는 길어진 세션의 내용을 CONTEXT.md 한 장으로 다시 씀: 지금 상태, 남은 일과 결정 대기 항목, 이번에 고친 규칙 문서',
@@ -25,6 +27,7 @@ export const aiCases: AiCase[] = [
   {
     where: '현장실습',
     title: '작업 환경을 .claude 폴더 하나에',
+    summary: '규칙, 스킬, 훅을 파일로 나눠 AI가 같은 실수를 반복하지 않게 함',
     points: [
       'CLAUDE.md와 rules 폴더에 공통 규칙, 업무 규칙, 커밋과 주석 규칙을 파일별로 나눠 적고 AI가 작업 전에 먼저 읽게 함',
       '반복 업무는 스킬로: /test는 화면 테스트, /commit은 커밋 전 점검(브랜치, 줄바꿈, 주석, 변경 범위)',
@@ -37,6 +40,7 @@ export const aiCases: AiCase[] = [
   {
     where: '현장실습',
     title: '만드는 AI와 검토하는 AI를 분리',
+    summary: '검토는 컨텍스트가 분리된 서브에이전트에게, 화면은 Playwright로 자동 검증',
     points: [
       '코드를 짜는 AI와 검토하는 AI를 서브에이전트로 나눔. 검토 쪽은 작성한 대화와 컨텍스트가 분리돼 있어 작성자의 가정에 끌려가지 않음',
       '/test 스킬은 git diff로 바뀐 화면을 찾아 성공 기준을 정하고, Playwright 스크립트로 로그인부터 화면 흐름까지 자동 검증한 뒤 사람이 직접 볼 부분만 보고',
@@ -48,6 +52,7 @@ export const aiCases: AiCase[] = [
   {
     where: '현장실습',
     title: 'AI 없이도 다룰 수 있게',
+    summary: 'AI가 짠 코드로 문제를 내는 연습 도구 /quiz를 직접 만듦',
     points: [
       '실습하며 든 걱정: AI가 짠 코드를 내가 설명하지 못하면, AI를 쓸 수 없는 폐쇄망 현장이나 급한 장애 상황에서 직접 고칠 수 없음',
       '그래서 실제 프로젝트 코드에서 문제를 뽑아 주는 연습 도구 /quiz를 직접 만듦. VS Code 확장 화면에서 빈칸과 객관식을 풀고, 회차 마지막엔 핵심 몇 줄을 직접 작성',
@@ -58,6 +63,7 @@ export const aiCases: AiCase[] = [
   {
     where: 'CABINET',
     title: '서비스 안에 LLM 넣기',
+    summary: '낱말 사전으로는 문장 뜻을 못 읽어서, LLM으로 곡 설명과 편지를 같은 틀로 맞춤',
     points: [
       'LLM이 필요했던 이유: 처음엔 낱말 사전으로 편지를 음악 태그에 대응했는데, 한국 곡은 분위기 태그가 거의 없고 사전에 없는 말은 모두 같은 태그로 떨어져 "안녕하세요"와 "집에 가고 싶어요"가 같은 곡을 냄',
       '그래서 Gemini가 곡마다 가사와 소리를 읽고 "감정, 상황, 가사, 소리" 틀로 설명을 쓰게 하고, 편지도 같은 틀로 풀어 쓴 뒤 임베딩해 비교. 형식이 같아야 말투 차이가 점수를 흐리지 않음',
