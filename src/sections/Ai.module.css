@@ -8,19 +8,29 @@
 .lede { max-width: 640px; margin: 20px 0 0; font-size: clamp(19px, 2vw, 24px); line-height: 1.4; color: var(--ink); }
 
 .list { max-width: 960px; margin: 0; padding: 0; list-style: none; }
+.list > li { border-top: 1px solid var(--line); }
+.list > li:last-child { border-bottom: 1px solid var(--line); }
 .item {
+  appearance: none; width: 100%; background: none; border: 0; cursor: pointer;
+  font: inherit; color: inherit; text-align: left;
   display: grid;
-  grid-template-columns: 180px 1fr;
+  grid-template-columns: 180px 1fr auto;
+  align-items: baseline;
   gap: 32px;
-  padding: 28px 0;
-  border-top: 1px solid var(--line);
+  padding: 26px 0;
+  transition: background .2s, padding .2s;
 }
-.item:last-child { border-bottom: 1px solid var(--line); }
+.item:hover { background: color-mix(in srgb, var(--accent) 6%, transparent); padding-inline: 12px; }
+.item:focus-visible { outline: 2px solid var(--pop); outline-offset: 2px; }
+.body { display: block; }
+.summary { display: block; margin-top: 8px; font-size: 17px; line-height: 1.45; color: var(--muted); }
+.more { font: 600 14px/1 var(--sans); color: var(--muted); white-space: nowrap; }
+.item:hover .more { color: var(--pop); }
 
 .where { margin: 0; padding-top: 8px; font: 700 12px/1 var(--type); letter-spacing: 0.06em; color: var(--accent); }
-.title { margin: 0; font: 800 clamp(22px, 2.6vw, 30px) / 1.15 var(--display); letter-spacing: -0.02em; color: var(--ink); }
+.title { display: block; margin: 0; font: 800 clamp(22px, 2.6vw, 30px) / 1.15 var(--display); letter-spacing: -0.02em; color: var(--ink); }
 
-.points { margin: 12px 0 0; padding-left: 1.1em; max-width: 680px; }
+.points { margin: 4px 0 0; padding-left: 1.1em; max-width: 680px; }
 .points li { font-size: 17px; line-height: 1.45; color: var(--ink); }
 .points li + li { margin-top: 6px; }
 .points li::marker { color: var(--accent); }
@@ -39,5 +49,6 @@
 @media (max-width: 700px) {
   .ai { padding: 80px 16px; }
   .item { grid-template-columns: 1fr; gap: 8px; }
+  .more { display: none; }
   .where { padding-top: 0; }
 }

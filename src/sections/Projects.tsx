@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
-import { createPortal } from 'react-dom'
 import { projects, type Project, type Case } from '../data/projects.ts'
 import s from './Projects.module.css'
 import { CaseFigure } from './CaseFigure.tsx'
+import { SidePanel } from './SidePanel.tsx'
 
 const no = (i: number) => String(i + 1).padStart(2, '0')
 
@@ -44,8 +44,9 @@ function Entry({ p, i }: { p: Project; i: number }) {
   // 탭: 개요는 늘, 트러블슈팅·도구 선택은 있을 때만. 탭이 하나면 탭 줄을 안 그림
   const tabs = [
     { id: 'overview', label: '개요' },
+    ...(p.gallery ? [{ id: 'screens', label: '화면' }] : []),
     ...(p.cases.length ? [{ id: 'cases', label: `트러블슈팅 ${p.cases.length}` }] : []),
-    ...(p.why ? [{ id: 'why', label: '기술 선택' }] : []),
+    ...(p.why ? [{ id: 'why', label: '설계·기술 선택' }] : []),
   ]
   const [tab, setTab] = useState('overview')
   const [open, setOpen] = useState<Case | null>(null)
@@ -60,28 +61,19 @@ function Entry({ p, i }: { p: Project; i: number }) {
 
   return (
     <li className={s.entry}>
-      {/* 사원증 모양 카드: 이름·기간·역할·링크 */}
-      {/* card·card-slot: 테마별 카드 모양(src/theme-cards.css)이 잡는 이름 */}
-      <article className={`${s.badge} card`}>
-        {/* <span className={`${s.slot} card-slot`} aria-hidden /> 끈 구멍: 카드 비율이 어색해서 뺌 */}
-        {/* 첫 화면 사원증처럼: 왼쪽 번호·이름, 오른쪽 증명사진 자리에 대표 그림 */}
-        <div className={s.idRow}>
-          <div>
-            <p className={s.no}>PROJECT No.{no(i)}</p>
-            <h3 className={s.name}>{p.name}</h3>
-          </div>
-          {p.thumbnail && <img className={s.thumb} src={p.thumbnail} alt="" loading="lazy" decoding="async" />}
+      {/* 한 단: 이름 · 기간 · 역할 · 링크를 한 줄로 */}
+      <header className={s.top}>
+        {p.thumbnail && <span className={s.thumbTile}><img className={s.thumb} src={p.thumbnail} alt="" loading="lazy" decoding="async" /></span>}
+        <div className={s.titleBox}>
+          <h3 className={s.name}><span className={s.no}>{no(i)}</span>{p.name}</h3>
+          <p className={s.meta}>
+            <span>{p.period}</span><span>{p.role}</span>
+            {p.github && <a href={p.github} target="_blank" rel="noreferrer">GitHub ↗</a>}
+            {p.live && <a href={p.live} target="_blank" rel="noreferrer">Live ↗</a>}
+          </p>
+          {p.note && <p className={s.note}>{p.note}</p>}
         </div>
-        <dl className={s.info}>
-          <div><dt>PERIOD</dt><dd>{p.period}</dd></div>
-          <div><dt>ROLE</dt><dd>{p.role}</dd></div>
-        </dl>
-        {p.note && <p className={s.note}>{p.note}</p>}
-        <div className={s.links}>
-          {p.github && <a className={s.btn} href={p.github} target="_blank" rel="noreferrer">GitHub ↗</a>}
-          {p.live && <a className={`${s.btn} ${s.primary}`} href={p.live} target="_blank" rel="noreferrer">Live ↗</a>}
-        </div>
-      </article>
+      </header>
 
       <div className={s.detail}>
         {/* 오른쪽: 큰 한 줄 소개 + 라벨 붙은 블록 2열 (왼쪽 STACK·수치, 오른쪽 구현 목록) */}
@@ -107,19 +99,11 @@ function Entry({ p, i }: { p: Project; i: number }) {
               </div>
             )
             : <img className={s.shot} src={p.screenshot} alt={`${p.name} 화면`} loading="lazy" decoding="async" />)}
-        {p.gallery && (
-          <div className={s.gallery}>
-            {p.gallery.map((g, i) => (
-              <a key={g} href={g} target="_blank" rel="noreferrer"><img src={g} alt={`${p.name} 다른 화면 ${i + 1}`} loading="lazy" decoding="async" /></a>
-            ))}
-          </div>
-        )}
-
         <div className={s.blocks}>
           <div className={s.block}>
             <div className={s.tagsHead}>
               <p className={s.label}>STACK</p>
-              <p className={s.hint}>{pick ? `${pick}를 쓴 곳` : '눌러서 어디에 썼는지 보기'}</p>
+              {tags.length > 0 && <p className={s.hint}>{pick ? `${pick}를 쓴 곳` : '눌러서 어디에 썼는지 보기'}</p>}
             </div>
             <div className={s.tags} role="group" aria-label="기술 스택: 누르면 쓰인 곳 강조">
               {tags.map((t) => (
@@ -150,14 +134,22 @@ function Entry({ p, i }: { p: Project; i: number }) {
 
         </>}
 
-        {tab === 'why' && p.why && (
-          <>
-            <p className={s.label}>{p.why.title}</p>
-            <dl className={s.why}>
-              {p.why.points.map((w) => <div key={w.head}><dt>{w.head}</dt><dd>{w.body}</dd></div>)}
-            </dl>
-          </>
+        {tab === 'screens' && p.gallery && (
+          <div className={s.gallery}>
+            {p.gallery.map((g, k) => (
+              <a key={g} href={g} target="_blank" rel="noreferrer"><img src={g} alt={`${p.name} 화면 ${k + 1}`} loading="lazy" decoding="async" /></a>
+            ))}
+          </div>
         )}
+
+        {tab === 'why' && p.why && p.why.map((grp, k) => (
+          <div key={grp.title} className={k ? s.whyNext : undefined}>
+            <p className={s.label}>{grp.title}</p>
+            <dl className={s.why}>
+              {grp.points.map((w) => <div key={w.head}><dt>{w.head}</dt><dd>{w.body}</dd></div>)}
+            </dl>
+          </div>
+        ))}
 
         {tab === 'cases' && (
           <div className={s.cases}>
@@ -183,44 +175,18 @@ function Entry({ p, i }: { p: Project; i: number }) {
   )
 }
 
-// 트러블슈팅 전체 이야기: 오른쪽에서 밀려 나오는 패널. Esc·바깥 누르기·닫기 버튼으로 닫힘
+// 트러블슈팅 전체 이야기: 오른쪽 패널
 function CasePanel({ c, project, onClose }: { c: Case; project: string; onClose: () => void }) {
-  const box = useRef<HTMLDivElement>(null)
-  const [out, setOut] = useState(false)
-  const close = () => setOut(true)
-  useEffect(() => {
-    const back = document.activeElement as HTMLElement | null
-    box.current?.focus()
-    const html = document.documentElement
-    const prev = html.style.overflow
-    html.style.overflow = 'hidden'
-    const onKey = (e: globalThis.KeyboardEvent) => { if (e.key === 'Escape') setOut(true) }
-    addEventListener('keydown', onKey)
-    return () => { removeEventListener('keydown', onKey); html.style.overflow = prev; back?.focus() }
-  }, [])
-  useEffect(() => {
-    if (!out) return
-    const t = setTimeout(onClose, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 280)
-    return () => clearTimeout(t)
-  }, [out, onClose])
-  return createPortal(
-    <div className={`${s.scrim} ${out ? s.closing : ''}`} onClick={close}>
-      <div ref={box} className={s.sheet} role="dialog" aria-modal="true" aria-labelledby="case-panel-title" tabIndex={-1} onClick={(e) => e.stopPropagation()}>
-        <div className={s.sheetTop}>
-          <p className={s.sheetProject}>{project} · 트러블슈팅</p>
-          <button type="button" className={s.close} onClick={close} aria-label="닫기">닫기</button>
-        </div>
-        <h3 id="case-panel-title" className={s.sheetTitle}>{c.title}</h3>
-        {c.metric && <p className={s.metric}><b>{c.metric.value}</b><span>{c.metric.label}</span></p>}
-        {c.fig && <div className={s.sheetFig}><CaseFigure fig={c.fig} /></div>}
-        <dl className={s.caseBody}>
-          <div><dt>문제</dt><dd>{c.problem}</dd></div>
-          <div><dt>원인</dt><dd>{c.cause}</dd></div>
-          <div><dt>해결</dt><dd>{c.solution}</dd></div>
-          <div><dt>결과</dt><dd>{c.result}</dd></div>
-        </dl>
-      </div>
-    </div>,
-    document.body,
+  return (
+    <SidePanel kicker={`${project} · 트러블슈팅`} title={c.title} onClose={onClose}>
+      {c.metric && <p className={s.metric}><b>{c.metric.value}</b><span>{c.metric.label}</span></p>}
+      {c.fig && <div className={s.sheetFig}><CaseFigure fig={c.fig} /></div>}
+      <dl className={`${s.caseBody} ${s.panelBody}`}>
+        <div><dt>문제</dt><dd>{c.problem}</dd></div>
+        <div><dt>원인</dt><dd>{c.cause}</dd></div>
+        <div><dt>해결</dt><dd>{c.solution}</dd></div>
+        <div><dt>결과</dt><dd>{c.result}</dd></div>
+      </dl>
+    </SidePanel>
   )
 }

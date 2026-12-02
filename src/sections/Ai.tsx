@@ -1,7 +1,11 @@
-import { aiCases, aiLede } from '../data/ai.ts'
+import { useState } from 'react'
+import { aiCases, aiLede, type AiCase } from '../data/ai.ts'
+import { SidePanel } from './SidePanel.tsx'
 import s from './Ai.module.css'
 
+// 목록에는 제목과 한 줄 요약만. 누르면 오른쪽 패널에 한 일과 도구
 export default function Ai() {
+  const [open, setOpen] = useState<AiCase | null>(null)
   return (
     <section id="ai" className={`paper ${s.ai}`} aria-labelledby="ai-title">
       <div className={s.head}>
@@ -11,16 +15,24 @@ export default function Ai() {
       </div>
       <ol className={s.list}>
         {aiCases.map((c) => (
-          <li key={c.title} className={s.item}>
-            <p className={s.where}>{c.where}</p>
-            <div>
-              <h3 className={s.title}>{c.title}</h3>
-              <ul className={s.points}>{c.points.map((t) => <li key={t}>{t}</li>)}</ul>
-              <p className={s.tools}>{c.tools.map((t) => <span key={t}>{t}</span>)}</p>
-            </div>
+          <li key={c.title}>
+            <button type="button" className={s.item} onClick={() => setOpen(c)} aria-haspopup="dialog">
+              <span className={s.where}>{c.where}</span>
+              <span className={s.body}>
+                <span className={s.title}>{c.title}</span>
+                <span className={s.summary}>{c.summary}</span>
+              </span>
+              <span className={s.more} aria-hidden>자세히</span>
+            </button>
           </li>
         ))}
       </ol>
+      {open && (
+        <SidePanel kicker={`With AI · ${open.where}`} title={open.title} onClose={() => setOpen(null)}>
+          <ul className={s.points}>{open.points.map((t) => <li key={t}>{t}</li>)}</ul>
+          <p className={s.tools}>{open.tools.map((t) => <span key={t}>{t}</span>)}</p>
+        </SidePanel>
+      )}
     </section>
   )
 }

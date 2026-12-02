@@ -1,0 +1,32 @@
+/* 오른쪽 패널 */
+.scrim {
+  position: fixed; inset: 0; z-index: 60;
+  background: rgba(0, 0, 0, 0.38);
+  display: flex; justify-content: flex-end;
+  animation: scrim-in .28s ease-out;
+}
+.sheet {
+  --accent: var(--card-ink);
+  --ink: var(--card-ink);
+  --muted: color-mix(in srgb, var(--card-ink) 65%, var(--card));
+  --line: color-mix(in srgb, var(--card-ink) 18%, var(--card));
+  width: min(560px, 100%); height: 100%; overflow-y: auto; overscroll-behavior: contain;
+  padding: 28px 32px 48px;
+  background: var(--card); color: var(--ink);
+  box-shadow: -12px 0 40px rgba(0, 0, 0, 0.25);
+  animation: sheet-in .32s cubic-bezier(.2, .8, .2, 1);
+  outline: none;
+}
+.closing { animation: scrim-out .28s ease-in forwards; }
+.closing .sheet { animation: sheet-out .28s ease-in forwards; }
+@keyframes scrim-in { from { opacity: 0; } }
+@keyframes scrim-out { to { opacity: 0; } }
+@keyframes sheet-in { from { transform: translateX(100%); } }
+@keyframes sheet-out { to { transform: translateX(100%); } }
+.sheetTop { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; }
+.kicker { margin: 0; font: 600 14px/1.3 var(--sans); color: var(--muted); }
+.close { appearance: none; cursor: pointer; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--ink); font: 600 14px/1 var(--sans); }
+.close:hover { background: var(--ink); color: var(--card); }
+.title { margin: 0 0 16px; font: 800 26px/1.25 var(--display); letter-spacing: -0.01em; }
+@media (max-width: 600px) { .sheet { padding: 20px 20px 40px; } .title { font-size: 22px; } }
+@media (prefers-reduced-motion: reduce) { .scrim, .sheet, .closing, .closing .sheet { animation: none; } }
