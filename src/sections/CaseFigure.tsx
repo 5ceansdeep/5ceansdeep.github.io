@@ -34,44 +34,45 @@ function Hub() {
 }
 
 function Tap() {
-  // 전: 쉬다 깨어난 첫 프레임 간격이 쉰 시간 전부 → 게이지가 한 번에 참 / 후: 누른 시각부터 실제 시간
-  const gauge = (x: number, fill: number, label: string) => (
+  // 같은 짧은 탭인데: 전에는 게이지가 한 번에 가득 차 던져졌고, 고친 뒤에는 조금만 차서 재생됨
+  const row = (y: number, tag: string, fill: number, result: string) => (
     <g>
-      <rect x={x} y={52} width={100} height={10} rx={5} fill="none" stroke="var(--accent)" strokeWidth="1.2" />
-      <rect x={x} y={52} width={100 * fill} height={10} rx={5} fill="var(--accent)" />
-      <T x={x + 50} y={80}>{label}</T>
+      <T x={14} y={y + 4} anchor="start">{tag}</T>
+      <rect x={34} y={y - 8} width={46} height={16} rx={8} fill="none" stroke="var(--accent)" strokeWidth="1.2" />
+      <T x={57} y={y + 3}>짧은 탭</T>
+      <path d={`M86 ${y} H100`} stroke="var(--muted)" strokeWidth="1.5" /><path d={`M96 ${y - 4} L100 ${y} L96 ${y + 4}`} stroke="var(--muted)" strokeWidth="1.5" fill="none" />
+      <rect x={106} y={y - 6} width={100} height={12} rx={6} fill="none" stroke="var(--accent)" strokeWidth="1.2" />
+      <rect x={106} y={y - 6} width={100 * fill} height={12} rx={6} fill="var(--accent)" />
+      <path d={`M212 ${y} H226`} stroke="var(--muted)" strokeWidth="1.5" /><path d={`M222 ${y - 4} L226 ${y} L222 ${y + 4}`} stroke="var(--muted)" strokeWidth="1.5" fill="none" />
+      <text x={232} y={y + 4} fontSize="11" fontWeight="700" fill="var(--accent)">{result}</text>
     </g>
   )
   return (
     <svg viewBox="0 0 300 90" className={s.fig} aria-hidden>
-      <line x1={18} y1={30} x2={118} y2={30} stroke="var(--muted)" />
-      {[18, 26].map((x) => <line key={x} x1={x} y1={24} x2={x} y2={36} stroke="var(--accent)" />)}
-      <line x1={110} y1={24} x2={110} y2={36} stroke="var(--accent)" />
-      <T x={68} y={20}>쉬는 동안 안 그림</T>
-      {gauge(18, 1, '탭 한 번에 가득 → 던짐')}
-      <Arrow />
-      <g transform="translate(160 0)">
-        <circle cx={22} cy={30} r={4} fill="var(--accent)" />
-        <line x1={22} y1={30} x2={46} y2={30} stroke="var(--accent)" strokeWidth="2" />
-        <T x={68} y={20} >누른 순간부터 잰 시간</T>
-        {gauge(18, 0.15, '짧은 탭 → 재생')}
-      </g>
+      {row(22, '전', 1, '던짐')}
+      <T x={156} y={41}>쉰 시간까지 더해져 게이지 가득</T>
+      {row(64, '후', 0.12, '재생')}
+      <T x={156} y={83}>누른 순간부터 잰 시간만큼</T>
     </svg>
   )
 }
 
 function Timeout() {
-  // 6초 선을 넘는 재정렬은 기다리지 않고 1단계 순서로
+  // 재정렬 응답이 6초 안에 오면 그 순서, 6초를 넘기면 기다리지 않고 1단계 순서로 바로 보여 줌
+  const X0 = 50, X6 = 200 // 0초, 6초 위치
   return (
     <svg viewBox="0 0 300 90" className={s.fig} aria-hidden>
-      <line x1={20} y1={78} x2={280} y2={78} stroke="var(--muted)" />
-      <line x1={200} y1={10} x2={200} y2={80} stroke="var(--accent)" strokeDasharray="3 3" />
-      <T x={200} y={8}>6초</T>
-      <rect x={20} y={20} width={120} height={14} rx={3} fill="var(--accent)" />
-      <T x={148} y={31} anchor="start">재정렬 순서</T>
-      <rect x={20} y={48} width={180} height={14} rx={3} fill="var(--accent)" opacity=".35" />
-      <rect x={200} y={48} width={60} height={14} rx={3} fill="none" stroke="var(--muted)" strokeDasharray="2 2" />
-      <T x={206} y={74} anchor="start">→ 1단계 순서로</T>
+      <line x1={X6} y1={8} x2={X6} y2={70} stroke="var(--accent)" strokeDasharray="3 3" />
+      <line x1={X0} y1={70} x2={X6 + 30} y2={70} stroke="var(--muted)" />
+      <T x={X0} y={82}>0초</T>
+      <T x={X6} y={82}>6초</T>
+      <T x={14} y={26} anchor="start">빠를 때</T>
+      <rect x={X0} y={17} width={90} height={12} rx={3} fill="var(--accent)" />
+      <text x={X0 + 96} y={27} fontSize="10" fontWeight="700" fill="var(--accent)">재정렬 순서</text>
+      <T x={14} y={53} anchor="start">늦을 때</T>
+      <rect x={X0} y={44} width={X6 - X0} height={12} rx={3} fill="var(--accent)" opacity=".35" />
+      <rect x={X6} y={44} width={40} height={12} rx={3} fill="none" stroke="var(--muted)" strokeDasharray="2 2" />
+      <text x={X6 + 6} y={40} fontSize="10" fontWeight="700" fill="var(--accent)">→ 1단계 순서로</text>
     </svg>
   )
 }
