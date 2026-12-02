@@ -145,7 +145,7 @@ export const projects: Project[] = [
   },
   {
     name: 'PMIS 신규 모듈',
-    summary: '운영 중인 건설사업관리시스템에 신규 모듈 추가',
+    summary: '건설사업관리시스템(PMIS)에 신규 모듈 추가',
     period: '2026.08 — 현재',
     role: 'SI 현장실습 · 일학습병행',
     stack: ['Spring Boot', 'MyBatis', 'JSP', 'jQuery', 'DHTMLX', 'Playwright', 'Gitblit'],
