@@ -26,6 +26,7 @@ export type Project = {
   thumbnail?: string // public/ 기준 경로. 사원증 증명사진 자리(작게)
   screenshot?: string // public/ 기준 경로. 오른쪽 큰 제목 아래 넓은 화면 캡처
   screenshot2?: string // 옆에 나란히 놓을 두 번째 화면 (폰 화면처럼 세로로 긴 것)
+  gallery?: string[] // 큰 화면 아래 작게 띄우는 다른 화면들 (누르면 원본)
   note?: string // 사원증 카드 맨 아래 작은 안내 한 줄 (예: 화면 비공개 사유)
   github?: string
   live?: string
@@ -108,6 +109,44 @@ export const projects: Project[] = [
     ],
   },
   {
+    name: '띠링인캠퍼스',
+    summary: '흩어진 교내 공지를 한곳에서 보는 학내 공지 통합 플랫폼',
+    period: '2025.03 — 2026.01',
+    role: 'Frontend · 기획 · 창업동아리 멋진으른',
+    stack: ['React Native', 'React', 'Figma'],
+    thumbnail: '/ttiring.webp',
+    screenshot: '/ttiring-list.webp', // 장학금 공지 목록 (폰 화면)
+    screenshot2: '/ttiring-detail.webp', // 공지 상세 (폰 화면)
+    highlights: [
+      { text: '여러 기관 사이트의 공지를 한곳에서 조회·필터·알림', uses: [] },
+      { text: '사용자 설문과 페르소나로 MVP 기능 우선순위 결정, DAU·MAU·리텐션 지표 설계', uses: [] },
+      { text: 'Figma로 앱 UI 설계', uses: ['Figma'] },
+      { text: 'React Native 앱 프론트엔드 개발, 백엔드 팀원과 API 협업', uses: ['React Native', 'React'] },
+      { text: '인천대학교 창업지원단 프로젝트(제9기 INU Startup Frontier)로 선정되어 싱가포르 SWITCH 박람회 참관', uses: [] },
+      { text: '싱가포르 연수에서 유학생 대상 다국어 확장 검토', uses: [] },
+    ],
+    cases: [],
+  },
+  {
+    name: 'Saymary',
+    summary: 'AI 음성 요약 서비스',
+    period: '2025.07 — 2025.09', // GitHub 레포 커밋 기간 기준
+    role: 'Frontend · 웹 소모임 토이 프로젝트',
+    stack: ['React', 'JavaScript', 'Create React App', 'Vercel'],
+    thumbnail: '/saymary.webp',
+    screenshot: '/saymary-coaching.webp',
+    gallery: ['/saymary-summary.webp', '/saymary-forgot.webp'],
+    github: 'https://github.com/5ceansdeep/saymary_frontend',
+    highlights: [
+      { text: '음성을 노트로 바꿔 공부에 쓰고 싶어서 시작한 프로젝트', uses: [] },
+      { text: '음성 파일 업로드, Speech-to-Text 변환, 요약 유형 선택 화면 구현', uses: ['React', 'JavaScript'] },
+      { text: '백엔드와 API 연동, 인증 토큰 관리와 CORS 문제 해결', uses: ['React', 'JavaScript'] },
+      { text: 'Vercel 배포 문제 해결', uses: ['Vercel'] },
+      { text: '웹 개발 동아리 ComWith 소모임 토이 프로젝트, 소규모 프로젝트 최우수 선정', uses: [] },
+    ],
+    cases: [],
+  },
+  {
     name: 'PMIS 신규 모듈',
     summary: '운영 중인 건설사업관리시스템에 전자기록 유효성 점검 모듈 추가',
     period: '2026.08 — 현재',
@@ -122,24 +161,6 @@ export const projects: Project[] = [
       { text: '요구사항을 규칙으로 정리해 AI 코딩 도구로 구현, 스킬·룰·훅으로 컨텍스트 관리', uses: ['Claude Code'] },
       { text: '화면 흐름은 Playwright로 자동 검증하고 사용자 흐름은 직접 검토', uses: ['Playwright'] },
       { text: 'Gitblit 형상관리와 품질(QA) 서버 반영 경험', uses: ['Gitblit'] },
-    ],
-    cases: [],
-  },
-  {
-    name: 'Saymary',
-    summary: 'AI 음성 요약 서비스',
-    period: '2025.07 — 2025.09', // GitHub 레포 커밋 기간 기준
-    role: 'Frontend · 웹 소모임 토이 프로젝트',
-    stack: ['React', 'JavaScript', 'Create React App', 'Vercel'],
-    thumbnail: '/saymary.webp',
-    screenshot: '/saymary-coaching.webp',
-    github: 'https://github.com/5ceansdeep/saymary_frontend',
-    highlights: [
-      { text: '음성을 노트로 바꿔 공부에 쓰고 싶어서 시작한 프로젝트', uses: [] },
-      { text: '음성 파일 업로드, Speech-to-Text 변환, 요약 유형 선택 화면 구현', uses: ['React', 'JavaScript'] },
-      { text: '백엔드와 API 연동, 인증 토큰 관리와 CORS 문제 해결', uses: ['React', 'JavaScript'] },
-      { text: 'Vercel 배포 문제 해결', uses: ['Vercel'] },
-      { text: '웹 개발 동아리 ComWith 소모임 토이 프로젝트, 소규모 프로젝트 최우수 선정', uses: [] },
     ],
     cases: [],
   },
@@ -226,24 +247,5 @@ export const projects: Project[] = [
         result: '곡선이 매끄럽게 보임',
       },
     ],
-  },
-  {
-    name: '띠링인캠퍼스',
-    summary: '흩어진 교내 공지를 한곳에서 보는 학내 공지 통합 플랫폼',
-    period: '2025.03 — 2026.01',
-    role: 'Frontend · 기획 · 창업동아리 멋진으른',
-    stack: ['React Native', 'React', 'Figma'],
-    thumbnail: '/ttiring.webp',
-    screenshot: '/ttiring-list.webp', // 장학금 공지 목록 (폰 화면)
-    screenshot2: '/ttiring-detail.webp', // 공지 상세 (폰 화면)
-    highlights: [
-      { text: '여러 기관 사이트의 공지를 한곳에서 조회·필터·알림', uses: [] },
-      { text: '사용자 설문과 페르소나로 MVP 기능 우선순위 결정, DAU·MAU·리텐션 지표 설계', uses: [] },
-      { text: 'Figma로 앱 UI 설계', uses: ['Figma'] },
-      { text: 'React Native 앱 프론트엔드 개발, 백엔드 팀원과 API 협업', uses: ['React Native', 'React'] },
-      { text: '인천대학교 창업지원단 프로젝트(제9기 INU Startup Frontier)로 선정되어 싱가포르 SWITCH 박람회 참관', uses: [] },
-      { text: '싱가포르 연수에서 유학생 대상 다국어 확장 검토', uses: [] },
-    ],
-    cases: [],
   },
 ]
