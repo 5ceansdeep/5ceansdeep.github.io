@@ -491,9 +491,11 @@ function useBack(palette?: string) {
         g.font = mono(10, 700)
         g.fillText(label, 34, y)
         g.fillStyle = C.ink
-        g.font = serif(20)
+        let fs = 20 // 긴 값(학교·학과)은 카드 폭에 맞게 줄임
+        g.font = serif(fs)
+        while (fs > 12 && g.measureText(value).width > W - 68) g.font = serif(--fs)
         g.fillText(value, 34, y + 14)
-        y += 44
+        y += 40
       }
 
       // 바코드: 이름으로 만든 고정 패턴 (매번 같은 모양)
