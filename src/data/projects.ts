@@ -23,7 +23,7 @@ export type Project = {
   period: string
   role: string
   stack: string[] // 중요한 순서로
-  thumbnail?: string // public/ 기준 경로. 사원증 증명사진 자리(작게)
+  logo?: string // 프로젝트의 실제 로고만. 없으면 비워 둠 (만든 그림·아이콘 쓰지 않기)
   screenshot?: string // public/ 기준 경로. 오른쪽 큰 제목 아래 넓은 화면 캡처
   screenshot2?: string // 옆에 나란히 놓을 두 번째 화면 (폰 화면처럼 세로로 긴 것)
   gallery?: string[] // 큰 화면 아래 작게 띄우는 다른 화면들 (누르면 원본)
@@ -34,7 +34,7 @@ export type Project = {
   stats?: { value: string; label: string }[] // 큰 숫자 줄
   why?: { title: string; points: { head: string; body: string }[] }[] // 설계와 도구 선택 같은 결정 기록 (묶음 여러 개)
   cases: Case[] // 트러블슈팅
-  minor?: boolean // '그 밖의 프로젝트' 작은 카드로 (누르면 오른쪽 패널)
+  clips?: { src: string; label: string }[] // 큰 화면 아래 작은 실행 영상들 (로컬 녹화)
 }
 
 export const projects: Project[] = [
@@ -44,15 +44,20 @@ export const projects: Project[] = [
     period: '2026.03 — 2026.11',
     role: '졸업작품 · 개인',
     stack: ['Next.js', 'React Three Fiber', 'NestJS', 'TypeScript', 'React', 'Tailwind CSS', 'Prisma', 'PostgreSQL', 'Gemini API', 'Vercel', 'Railway', 'Playwright'],
-    thumbnail: '/cabinet.webp',
+    logo: '/cabinet-logo.webp', // CABINET 공유 카드의 간판 로고 (Anton 글꼴, 앱 코드 그대로 그림)
+    clips: [
+      { src: '/cabinet-open.mp4', label: '서랍 열기' },
+      { src: '/cabinet-email.mp4', label: '이메일 입력' },
+      { src: '/cabinet-letter.mp4', label: '편지 쓰기' },
+    ],
     screenshot: '/cabinet-demo.mp4', // 로컬 실행 녹화: 편지 '친구들이랑 드라이브' → 디스크 도착 → 넘기기 → 재생
     github: 'https://github.com/5ceansdeep/cabinet',
     // live: 'https://cabinet-flame-zeta.vercel.app', // 백엔드 내려가 있음. 다시 켜면 주석 해제
     // 출처: 졸업 발표 자료(2026.11), cabinet 레포 docs/recommend-journey.md, 커밋 efa606d
     highlights: [
-      { text: '편지 한 통을 받아 곡 10개를 3D 디스크로', uses: ['Next.js', 'React', 'TypeScript'] },
+      { text: '편지 한 통을 받아 곡 10개를 3D 디스크로', uses: ['Next.js', 'React Three Fiber', 'React', 'TypeScript', 'Tailwind CSS'] },
       { text: '869곡 → 임베딩 선별 30곡 → LLM 재정렬 10곡', uses: ['Gemini API', 'NestJS', 'Prisma', 'PostgreSQL'] },
-      { text: '10일 베타 로그로 재생은 많고 끝까지 듣기는 드물다는 사용 패턴 확인', uses: [] },
+      { text: '10일 베타 로그로 재생은 많고 끝까지 듣기는 드물다는 사용 패턴 확인', uses: ['Vercel', 'Railway'] },
     ],
     // 베타 10일 (10/2~10/11), 서버 로그와 설문 기준
     stats: [
@@ -109,30 +114,12 @@ export const projects: Project[] = [
     period: '2025.03 — 2026.01',
     role: 'Frontend · 기획 · 창업동아리 멋진으른',
     stack: ['React Native', 'React'],
-    thumbnail: '/ttiring.webp',
     screenshot: '/ttiring-list.webp', // 장학금 공지 목록 (폰 화면)
     screenshot2: '/ttiring-detail.webp', // 공지 상세 (폰 화면)
     highlights: [
       { text: '학교 안 여러 부서 페이지에 따로 올라오던 공지를 하나의 플랫폼에 모으는 것이 목표', uses: [] },
       { text: '사용자 설문과 페르소나로 MVP 기능 우선순위 결정, 일간·월간 활성 사용자(DAU·MAU)와 재방문율(리텐션) 지표 설계', uses: [] },
       { text: '이 프로젝트로 인천대학교 창업지원단 제9기 INU Startup Frontier에 선정되어 싱가포르 연수 (SWITCH 박람회 참관)', uses: [] },
-    ],
-    cases: [],
-  },
-  {
-    name: 'Saymary',
-    summary: 'AI 음성 요약 서비스',
-    period: '2025.07 — 2025.09', // GitHub 레포 커밋 기간 기준
-    role: 'Frontend · 웹 소모임 토이 프로젝트',
-    stack: ['React', 'JavaScript', 'Create React App', 'Vercel'],
-    thumbnail: '/saymary.webp',
-    screenshot: '/saymary-coaching.webp',
-    gallery: ['/saymary-upload.webp', '/saymary-coaching-select.webp', '/saymary-archive.webp', '/saymary-login.webp'],
-    github: 'https://github.com/5ceansdeep/saymary_frontend',
-    highlights: [
-      { text: '음성을 노트로 바꿔 공부에 쓰고 싶어서 시작한 프로젝트', uses: [] },
-      { text: '음성 파일 업로드, Speech-to-Text 변환, 요약 유형 선택 화면 구현', uses: ['React', 'JavaScript'] },
-      { text: '웹 개발 동아리 ComWith 소모임 토이 프로젝트, 소규모 프로젝트 최우수 선정', uses: [] },
     ],
     cases: [],
   },
