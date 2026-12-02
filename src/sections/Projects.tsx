@@ -38,8 +38,8 @@ export default function Projects() {
   return (
     <section id="projects" className={`paper ${s.projects}`} aria-labelledby="projects-title">
       <header className={s.header}>
-        <p className="eyebrow">01 — Selected Work</p>
-        <h2 id="projects-title" className="display">Projects.</h2>
+        <p className="eyebrow">01 — Projects</p>
+        <h2 id="projects-title" className="display">Selected Work.</h2>
       </header>
       <div ref={list} className={`${s.stage} ${seen ? s.seen : ''}`} aria-roledescription="carousel" aria-label="프로젝트">
         <div className={s.arrowCol}>
@@ -56,11 +56,6 @@ export default function Projects() {
           <ol className={s.list}>
             <Entry key={projects[cur].name} p={projects[cur]} i={cur} dir={dir} />
           </ol>
-          <nav className={s.dots} aria-label="프로젝트 바로가기">
-            {projects.map((p, k) => (
-              <button key={p.name} type="button" aria-current={k === cur ? 'true' : undefined} onClick={() => show(k, k > cur ? 1 : -1)}>{p.name}</button>
-            ))}
-          </nav>
         </div>
         <div className={s.arrowCol}>
           <button type="button" className={s.arrow} onClick={() => go(1)} aria-label={`다음 프로젝트: ${next.name}`}>
@@ -95,9 +90,12 @@ function Entry({ p, i, dir }: { p: Project; i: number; dir: 1 | -1 }) {
     <li className={`${s.entry} ${dir > 0 ? s.fromRight : s.fromLeft}`}>
       {/* 한 단: 이름 · 기간 · 역할 · 링크를 한 줄로 */}
       <header className={s.top}>
-        {p.thumbnail && <span className={s.thumbTile}><img className={s.thumb} src={p.thumbnail} alt="" loading="lazy" decoding="async" /></span>}
         <div className={s.titleBox}>
-          <h3 className={s.name}><span className={s.no}>{no(i)}</span>{p.name}</h3>
+          {/* 실제 로고가 있으면 이름 자리에 로고 (CABINET 간판). 없으면 이름 글자 */}
+          <h3 className={s.name}>
+            <span className={s.no}>{no(i)}</span>
+            {p.logo ? <img className={s.logo} src={p.logo} alt={p.name} decoding="async" /> : p.name}
+          </h3>
           <p className={s.meta}>
             <span>{p.period}</span><span>{p.role}</span>
             {p.github && <a href={p.github} target="_blank" rel="noreferrer">GitHub ↗</a>}
@@ -202,13 +200,34 @@ function Shots({ p }: { p: Project }) {
 }
 
 // 라벨 없이: 핵심 3줄 + 기술은 쉼표 한 줄
+// 핵심 3줄 + 기술 태그. 태그를 누르면 그 기술을 쓴 줄에 형광펜 (한 번 더 누르면 해제)
 function Overview({ p }: { p: Project }) {
+  const [pick, setPick] = useState<string | null>(null)
+  const used = new Set(p.highlights.flatMap((h) => h.uses))
+  const tags = p.stack.filter((t) => used.has(t))
+  const rest = p.stack.filter((t) => !used.has(t))
   return (
     <>
-      <ul className={s.highlights}>
-        {p.highlights.map((h) => <li key={h.text}>{h.text}</li>)}
+      {p.clips && (
+        <div className={s.clips}>
+          {p.clips.map((c) => (
+            <figure key={c.src}>
+              <video src={c.src} aria-label={`${p.name} ${c.label}`} autoPlay muted loop playsInline preload="none" />
+              <figcaption>{c.label}</figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
+      <ul className={`${s.highlights} ${pick ? s.picking : ''}`}>
+        {p.highlights.map((h) => <li key={h.text} className={pick && h.uses.includes(pick) ? s.on : undefined}><span>{h.text}</span></li>)}
       </ul>
-      <p className={s.stackLine}>{p.stack.join(', ')}</p>
+      <div className={s.tags} role="group" aria-label="기술 스택: 누르면 쓰인 곳 강조">
+        {tags.map((t) => (
+          <button key={t} type="button" className={s.tag} aria-pressed={pick === t} onClick={() => setPick(pick === t ? null : t)}>{t}</button>
+        ))}
+        {rest.map((t) => <span key={t} className={`${s.tag} ${s.plain}`}>{t}</span>)}
+      </div>
+      {tags.length > 0 && <p className={s.hint}>{pick ? `${pick}를 쓴 곳에 표시했어요` : '기술을 누르면 쓴 곳에 형광펜이 켜져요'}</p>}
     </>
   )
 }

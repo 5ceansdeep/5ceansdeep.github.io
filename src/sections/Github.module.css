@@ -1,9 +1,8 @@
-/* GitHub 활동 패널. Figma 시안 없음 → 랜딩 톤(번진 하늘빛 + 굵은 제목 + 타자기 라벨) */
+/* GitHub 활동: 섹션이 아니라 얇은 띠 (숫자 한 줄 + 잔디) */
 .github {
-  padding: 120px 64px;
-  background:
-    radial-gradient(45% 40% at 85% 20%, color-mix(in srgb, var(--sky) 55%, transparent), transparent 70%),
-    var(--paper);
+  padding: 48px 64px;
+  background: var(--paper);
+  border-block: 1px solid var(--line);
 }
 .inner { max-width: 1152px; }
 
@@ -48,14 +47,11 @@
 /* 잔디 그래프 */
 .graph {
   margin: 0;
-  padding: 24px;
-  background: var(--surface);
-  box-shadow: 8px 10px 24px color-mix(in srgb, var(--ink) 12%, transparent);
 }
 .scroll { overflow-x: auto; padding-bottom: 4px; }
 .months, .cells {
   display: grid;
-  grid-auto-columns: 12px;
+  grid-auto-columns: 10px;
   gap: 3px;
   width: max-content;
 }
@@ -66,11 +62,11 @@
   color: var(--muted);
 }
 .months span { white-space: nowrap; }
-.cells { grid-template-rows: repeat(7, 12px); grid-auto-flow: column; }
+.cells { grid-template-rows: repeat(7, 10px); grid-auto-flow: column; }
 .cell {
   display: inline-block;
-  width: 12px;
-  height: 12px;
+  width: 10px;
+  height: 10px;
   border-radius: 2px;
   background: var(--line);
 }
@@ -130,5 +126,14 @@
 .placeholder .btn { margin-top: 12px; }
 
 @media (max-width: 700px) {
-  .github { padding: 80px 16px; }
+  .github { padding: 36px 16px; }
 }
+
+/* 얇은 띠 */
+.bar { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; margin: 0; font-size: 15px; color: var(--muted); }
+.line b { font: 800 20px/1 var(--display); color: var(--ink); }
+.label { font: 700 13px/1 var(--type); letter-spacing: 0.06em; color: var(--accent); }
+.link { font: 600 14px/1 var(--sans); color: var(--ink); text-underline-offset: 3px; }
+.link:hover { color: var(--pop); }
+.bar + .graph { margin-top: 16px; }

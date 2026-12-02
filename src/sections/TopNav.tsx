@@ -3,10 +3,9 @@ import s from './TopNav.module.css'
 
 // 얇은 고정 메뉴. 첫 화면(사원증)에서는 숨기고, 아래로 내려가면 나타남. 지금 보는 섹션에 밑줄
 const LINKS = [
-  { id: 'projects', label: 'Projects' },
+  { id: 'projects', label: 'Selected Work' },
   { id: 'ai', label: 'With AI' },
-  { id: 'history', label: 'History' },
-  { id: 'contact', label: '연락처' },
+  { id: 'contact', label: 'Contact' },
 ]
 
 export default function TopNav() {
@@ -21,7 +20,7 @@ export default function TopNav() {
   }, [])
 
   useEffect(() => {
-    const els = LINKS.slice(0, 3).map((l) => document.getElementById(l.id)).filter(Boolean) as HTMLElement[]
+    const els = LINKS.map((l) => document.getElementById(l.id)).filter(Boolean) as HTMLElement[]
     const io = new IntersectionObserver((es) => {
       for (const e of es) if (e.isIntersecting) setHere(e.target.id)
     }, { rootMargin: '-45% 0px -50% 0px' })
