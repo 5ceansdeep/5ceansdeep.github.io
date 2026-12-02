@@ -54,7 +54,7 @@ export const projects: Project[] = [
       { text: '서랍 저장, 서버에서 그리는 1080×1920 공유 카드와 QR, 유튜브 재생목록 연동', uses: ['Next.js'] },
       { text: '10일 베타 로그로 재생은 많고 끝까지 듣기는 드물다는 사용 패턴 확인', uses: [] },
       { text: 'API 키는 백엔드에만, IP당 분당 10회 제한', uses: ['NestJS'] },
-      { text: 'main 푸시 자동 배포, 단위 테스트 68개(vitest)와 Playwright 화면 테스트', uses: ['Vercel', 'Railway', 'Playwright'] },
+      { text: 'main 푸시 자동 배포, 백엔드 단위 테스트 68개(vitest), 화면은 헤드리스 브라우저(Playwright)로 확인', uses: ['Vercel', 'Railway', 'Playwright'] },
     ],
     // 베타 10일 (10/2~10/11), 서버 로그와 설문 기준
     stats: [
