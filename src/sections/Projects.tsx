@@ -79,6 +79,13 @@ function Entry({ p, i }: { p: Project; i: number }) {
               </div>
             )
             : <img className={s.shot} src={p.screenshot} alt={`${p.name} 화면`} loading="lazy" decoding="async" />)}
+        {p.gallery && (
+          <div className={s.gallery}>
+            {p.gallery.map((g, i) => (
+              <a key={g} href={g} target="_blank" rel="noreferrer"><img src={g} alt={`${p.name} 다른 화면 ${i + 1}`} loading="lazy" decoding="async" /></a>
+            ))}
+          </div>
+        )}
 
         <div className={s.blocks}>
           <div className={s.block}>
