@@ -227,3 +227,37 @@
 .why div { padding-top: 10px; border-top: 1px solid var(--line); }
 .why dt { font: 700 13px/1.3 var(--type); color: var(--accent); }
 .why dd { margin: 6px 0 0; font-size: 15px; line-height: 1.5; }
+
+/* 트러블슈팅 그림 애니메이션: 5초마다 한 번, 순서대로 */
+.fig { --loop: 5s; }
+.aBefore, .aAfter, .aJump, .aSlow, .aTap, .aShowEarly, .aShowLate, .aFast, .aFastLabel, .aLong, .aCut {
+  animation-duration: var(--loop); animation-iteration-count: infinite; animation-timing-function: ease-out;
+}
+.aJump, .aSlow, .aFast, .aLong { transform-box: fill-box; transform-origin: left center; }
+.aTap { transform-box: fill-box; transform-origin: center; animation-name: fig-tap; }
+.aBefore { animation-name: fig-before; }
+.aAfter { animation-name: fig-after; }
+.aJump { animation-name: fig-jump; }
+.aSlow { animation-name: fig-slow; }
+.aShowEarly { animation-name: fig-show-early; }
+.aShowLate { animation-name: fig-show-late; }
+.aFast { animation-name: fig-fast; }
+.aFastLabel { animation-name: fig-fast-label; }
+.aLong { animation-name: fig-long; }
+.aCut { animation-name: fig-cut; }
+
+@keyframes fig-tap { 0%, 6%, 14%, 100% { transform: scale(1); } 10% { transform: scale(1.12); } }
+@keyframes fig-before { 0% { opacity: 0; } 20%, 90% { opacity: .7; } 100% { opacity: 0; } }
+@keyframes fig-after { 0%, 40% { opacity: 0; } 60%, 90% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes fig-jump { 0%, 11% { transform: scaleX(0); } 13%, 92% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+@keyframes fig-slow { 0%, 11% { transform: scaleX(0); } 45%, 92% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+@keyframes fig-show-early { 0%, 16% { opacity: 0; } 20%, 92% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes fig-show-late { 0%, 46% { opacity: 0; } 50%, 92% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes fig-fast { 0%, 5% { transform: scaleX(0); } 28%, 92% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+@keyframes fig-fast-label { 0%, 28% { opacity: 0; } 32%, 92% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes fig-long { 0%, 5% { transform: scaleX(0); } 55%, 92% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+@keyframes fig-cut { 0%, 55% { opacity: 0; } 60%, 92% { opacity: 1; } 100% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .aBefore, .aAfter, .aJump, .aSlow, .aTap, .aShowEarly, .aShowLate, .aFast, .aFastLabel, .aLong, .aCut { animation: none; }
+}
