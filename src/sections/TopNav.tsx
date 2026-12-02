@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import s from './TopNav.module.css'
 
-// 얇은 고정 메뉴. 첫 화면(사원증)에서는 숨기고, 아래로 내려가면 나타남. 지금 보는 섹션에 밑줄
+// 떠 있는 캡슐 메뉴. 첫 화면(사원증)에서는 숨기고, 아래로 내려가면 나타남. 지금 보는 섹션은 밝게 채움
 const LINKS = [
   { id: 'projects', label: 'Selected Work' },
   { id: 'ai', label: 'With AI' },

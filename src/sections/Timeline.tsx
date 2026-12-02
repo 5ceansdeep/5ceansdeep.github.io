@@ -2,7 +2,7 @@ import { timeline } from '../data/timeline.ts'
 import { profile } from '../data/profile.ts'
 import s from './Timeline.module.css'
 
-// 맺음말: 경력·활동 세 줄 + 연락처와 링크로 페이지를 닫음
+// 맺음말: 현장실습 한 줄 + 연락처와 링크로 페이지를 닫음
 export default function Timeline() {
   return (
     <section id="contact" className={`paper ${s.timeline}`} aria-labelledby="contact-title">
@@ -10,7 +10,7 @@ export default function Timeline() {
         <p className="eyebrow">03 — Contact</p>
         <h2 id="contact-title" className="title2">Contact</h2>
 
-        <ol className={s.list} aria-label="경력과 활동">
+        <ol className={s.list} aria-label="경력">
           {timeline.map((e) => (
             <li key={e.date + e.title} className={s.item}>
               <time className={s.date}>{e.date}</time>

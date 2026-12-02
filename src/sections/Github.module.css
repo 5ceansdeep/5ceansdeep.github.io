@@ -137,3 +137,5 @@
 .link { font: 600 14px/1 var(--sans); color: var(--ink); text-underline-offset: 3px; }
 .link:hover { color: var(--pop); }
 .bar + .graph { margin-top: 16px; }
+.title { margin: 0 0 10px; font: 800 22px/1.2 var(--display); letter-spacing: -0.02em; color: var(--ink); }
+.bar { align-items: flex-end; }

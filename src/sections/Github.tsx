@@ -42,17 +42,19 @@ export default function Github() {
     <section id="github" className={`paper ${s.github}`} aria-label="GitHub 활동">
       <div className="col">
         <div className={s.bar}>
-          <p className={s.line}>
-            <span className={s.label}>GitHub</span>
-            {typeof data === 'object' && <>
-              <span><b>{data.total}</b> contributions · 최근 1년</span>
-              {data.user && <span><b>{data.user.public_repos}</b> public repos</span>}
-              {data.user && <span>since <b>{new Date(data.user.created_at).getFullYear()}</b></span>}
-            </>}
-            {data === 'loading' && <span aria-busy="true">불러오는 중…</span>}
-            {data === 'error' && <span role="status">지금은 불러오지 못했어요</span>}
-          </p>
-          <a className={s.link} href={PROFILE_URL} target="_blank" rel="noreferrer">@{profile.github} ↗</a>
+          <div>
+            <h3 className={s.title}>GitHub 활동</h3>
+            <p className={s.line}>
+              {typeof data === 'object' && <>
+                <span>최근 1년 기여 <b>{data.total}</b>회</span>
+                {data.user && <span>공개 저장소 <b>{data.user.public_repos}</b>개</span>}
+                {data.user && <span><b>{new Date(data.user.created_at).getFullYear()}</b>년부터</span>}
+              </>}
+              {data === 'loading' && <span aria-busy="true">불러오는 중…</span>}
+              {data === 'error' && <span role="status">지금은 불러오지 못했어요</span>}
+            </p>
+          </div>
+          <a className={s.link} href={PROFILE_URL} target="_blank" rel="noreferrer">GitHub 프로필 보기 ↗</a>
         </div>
         {typeof data === 'object' && <Graph days={data.days} />}
       </div>
