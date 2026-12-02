@@ -133,7 +133,7 @@ export const projects: Project[] = [
     stack: ['React', 'JavaScript', 'Create React App', 'Vercel'],
     thumbnail: '/saymary.webp',
     screenshot: '/saymary-coaching.webp',
-    gallery: ['/saymary-summary.webp', '/saymary-forgot.webp'],
+    gallery: ['/saymary-upload.webp', '/saymary-coaching-select.webp', '/saymary-archive.webp', '/saymary-login.webp'],
     github: 'https://github.com/5ceansdeep/saymary_frontend',
     highlights: [
       { text: '음성을 노트로 바꿔 공부에 쓰고 싶어서 시작한 프로젝트', uses: [] },
