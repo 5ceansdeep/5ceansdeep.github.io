@@ -22,6 +22,7 @@ export type Project = {
   summary: string
   period: string
   role: string
+  part?: string // 내가 맡은 일 (인원수는 쓰지 않음)
   stack: string[] // 중요한 순서로
   logo?: string // 프로젝트의 실제 로고만. 없으면 비워 둠 (만든 그림·아이콘 쓰지 않기)
   screenshot?: string // public/ 기준 경로. 오른쪽 큰 제목 아래 넓은 화면 캡처
@@ -34,6 +35,7 @@ export type Project = {
   stats?: { value: string; label: string }[] // 큰 숫자 줄
   why?: { title: string; points: { head: string; body: string }[] }[] // 설계와 도구 선택 같은 결정 기록 (묶음 여러 개)
   cases: Case[] // 트러블슈팅
+  feedback?: { said: string; fixed: string }[] // 사용자 의견 → 고친 것 (출처가 있는 것만)
   clips?: { src: string; label: string }[] // 큰 화면 아래 작은 실행 영상들 (로컬 녹화)
 }
 
@@ -41,8 +43,9 @@ export const projects: Project[] = [
   {
     name: 'CABINET',
     summary: '자연어 문장으로 찾는 음악 추천 웹 서비스',
-    period: '2026.03 — 2026.11',
+    period: '2026.07 — 2026.10',
     role: '졸업작품 · 개인',
+    part: '기획, 디자인, 프론트엔드, 백엔드, 배포, 베타 운영까지 전부',
     stack: ['Next.js', 'React Three Fiber', 'NestJS', 'TypeScript', 'React', 'Tailwind CSS', 'Prisma', 'PostgreSQL', 'Gemini API', 'Vercel', 'Railway', 'Playwright'],
     logo: '/cabinet-logo.webp', // CABINET 공유 카드의 간판 로고 (Anton 글꼴, 앱 코드 그대로 그림)
     clips: [
@@ -58,6 +61,13 @@ export const projects: Project[] = [
       { text: '편지 한 통을 받아 곡 10개를 3D 디스크로', uses: ['Next.js', 'React Three Fiber', 'React', 'TypeScript', 'Tailwind CSS'] },
       { text: '869곡 → 임베딩 선별 30곡 → LLM 재정렬 10곡', uses: ['Gemini API', 'NestJS', 'Prisma', 'PostgreSQL'] },
       { text: '10일 베타 로그로 재생은 많고 끝까지 듣기는 드물다는 사용 패턴 확인', uses: ['Vercel', 'Railway'] },
+    ],
+    // 졸업작품 보고서 표 11 (베타 피드백 반영 내용)
+    feedback: [
+      { said: '"서랍에 넣기"가 한 곡만 넣는 줄 알았어요', fixed: '버튼 문구를 "N곡 모두 서랍에 넣기"로 변경' },
+      { said: '넘기자마자 소리가 나왔으면 해요', fixed: '넘기면 바로 재생, 30초가 끝나면 다음 곡으로 이어 듣기' },
+      { said: 'PC에서 키보드로만 넘길 수 있어요', fixed: '마우스 휠로 디스크 넘기기 추가' },
+      { said: '공유 카드가 "만드는 중"에서 멈춰요', fixed: '결과 화면과 같은 카드 화면을 쓰고, 공유가 막히면 내려받기로 대체' },
     ],
     // 베타 10일 (10/2~10/11), 서버 로그와 설문 기준
     stats: [
@@ -113,6 +123,7 @@ export const projects: Project[] = [
     summary: '흩어진 교내 공지를 한곳에서 보는 학내 공지 통합 플랫폼',
     period: '2025.03 — 2026.01',
     role: 'Frontend · 기획 · 창업동아리 멋진으른',
+    part: '기획, 프론트엔드 (React Native 앱)',
     stack: ['React Native', 'React'],
     screenshot: '/ttiring-list.webp', // 장학금 공지 목록 (폰 화면)
     screenshot2: '/ttiring-detail.webp', // 공지 상세 (폰 화면)
@@ -128,6 +139,7 @@ export const projects: Project[] = [
     summary: '건설사업관리시스템(PMIS)에 신규 모듈 추가',
     period: '2026.08 — 현재',
     role: 'SI 현장실습 · 일학습병행',
+    part: '요구사항 분석, AI 도구를 활용한 구현, Playwright 화면 테스트 검증, QA 서버 반영',
     stack: ['Spring Boot', 'MyBatis', 'JSP', 'jQuery', 'DHTMLX', 'Playwright', 'Gitblit'],
     note: '회사 소유 프로젝트라 화면·코드는 공개하지 않음',
     // 회사명·고객사·내부 수치(작업 건수, 결함 수)는 빼고 기술적 이력만
@@ -143,6 +155,7 @@ export const projects: Project[] = [
     summary: '로그인 없이 외부인이 신청하고 관리자가 승인하는 공개 예약 서비스',
     period: '2026.11 — 진행 중',
     role: '기획 · UX 설계 · Frontend',
+    part: 'PRD, 디자인 시스템, API 명세, Figma, 프론트엔드',
     stack: ['React', 'TypeScript', 'Vite', 'React Router', 'Tailwind CSS', 'Playwright', 'Figma'], // 본인 담당(프론트·디자인)만. 백엔드는 팀원
     note: '회사 소유 프로젝트라 화면·코드는 공개하지 않음',
     // 레포 비공개 → 링크 없음. 회사 프로젝트라 회사·고객사 이름, 내부 요구사항·수치는 빼고 맡은 역할만
