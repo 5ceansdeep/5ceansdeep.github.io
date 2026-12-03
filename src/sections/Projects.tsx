@@ -101,6 +101,7 @@ function Entry({ p, i, dir }: { p: Project; i: number; dir: 1 | -1 }) {
             {p.github && <a href={p.github} target="_blank" rel="noreferrer">GitHub ↗</a>}
             {p.live && <a href={p.live} target="_blank" rel="noreferrer">Live ↗</a>}
           </p>
+          {p.part && <p className={s.part}><b>담당</b>{p.part}</p>}
           {p.note && <p className={s.note}>{p.note}</p>}
         </div>
       </header>
@@ -228,6 +229,16 @@ function Overview({ p }: { p: Project }) {
         {rest.map((t) => <span key={t} className={`${s.tag} ${s.plain}`}>{t}</span>)}
       </div>
       {tags.length > 0 && <p className={s.hint}>{pick ? `${pick}를 쓴 곳에 표시했어요` : '기술을 누르면 쓴 곳에 형광펜이 켜져요'}</p>}
+      {p.feedback && (
+        <div className={s.feedback}>
+          <p className={s.fbTitle}>베타 사용자 의견을 듣고 고친 것</p>
+          <ul>
+            {p.feedback.map((f) => (
+              <li key={f.said}><span className={s.said}>{f.said}</span><span className={s.fixed}>{f.fixed}</span></li>
+            ))}
+          </ul>
+        </div>
+      )}
     </>
   )
 }

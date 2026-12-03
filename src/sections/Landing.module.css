@@ -48,6 +48,37 @@
 .br { bottom: 76px; right: 32px; /* 아래는 Color 버튼 자리 */ }
 .hint { top: 60%; left: calc(50% + 150px); padding: 5px 8px; background: var(--pop); color: var(--on-pop); }
 
+/* 정체성 한 줄 */
+.tagline {
+  position: absolute;
+  z-index: 6;
+  top: 22vh;
+  right: 32px;
+  margin: 0;
+  text-align: right;
+  font: 800 clamp(22px, 2.6vw, 40px) / 1.2 var(--sans);
+  letter-spacing: -0.02em;
+  color: var(--accent);
+  word-break: keep-all;
+  pointer-events: none;
+}
+.tagline p { margin: 0; }
+.tagline .sub { margin-top: 14px; font: 500 15px/1.5 var(--sans); letter-spacing: 0; color: color-mix(in srgb, var(--accent) 70%, var(--sky)); }
+
+.flat {
+  position: absolute; z-index: 4; left: 50%; top: 18vh;
+  display: grid; grid-template-columns: 1fr auto; gap: 8px 16px;
+  width: min(260px, 70vw); padding: 22px; translate: -50% 0;
+  background: #f4f3f1; border-radius: 8px; box-shadow: 0 18px 40px rgb(0 0 0 / 0.25);
+  color: #3438c8; font-family: var(--serif);
+}
+.flat p, .flat a { color: #3438c8; }
+.flatRole { margin: 0; font-size: 20px; line-height: 1.15; }
+.flatPhoto { width: 72px; height: 88px; object-fit: cover; }
+.flatName { grid-column: 1 / -1; margin: 48px 0 0; padding-top: 10px; border-top: 1px solid rgb(0 0 0 / 0.1); font-size: 24px; }
+.flatLinks { grid-column: 1 / -1; display: flex; gap: 14px; margin: 0; font-size: 14px; }
+.flatLinks a { color: inherit; }
+
 .srOnly {
   position: absolute;
   width: 1px;
@@ -60,4 +91,6 @@
   .hint { display: none; }
   .br { display: none; } /* 폰에선 이름과 Color 버튼에 겹침 */
   .name { bottom: 72px; } /* Color 버튼(오른쪽 아래 고정) 위로 */
+  .tagline { top: 64px; left: 32px; right: auto; text-align: left; font-size: 22px; }
+  .tagline .sub { font-size: 13px; margin-top: 8px; }
 }
