@@ -58,6 +58,7 @@ html[data-palette='ascii'] .card::after {
 }
 /* 카드 끝 깜빡이는 입력 커서(▌)는 뺌 */
 html[data-palette='ascii'] .card-slot { display: none; }
+html[data-palette='ascii'] .card img { mix-blend-mode: normal !important; filter: grayscale(1) contrast(1.1); }
 
 /* 장식(::before/::after) 기준점. 사원증은 데스크톱에서 sticky라 그대로 두고, 나머지·폰(static)만 relative */
 html[data-palette] section.card { position: relative; }
