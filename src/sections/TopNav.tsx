@@ -36,6 +36,7 @@ export default function TopNav() {
           <li key={l.id}><a href={`#${l.id}`} aria-current={here === l.id ? 'true' : undefined}>{l.label}</a></li>
         ))}
       </ul>
+      <a className={s.pdf} href="/resume.pdf" download="오수현_이력서.pdf">이력서 PDF ↓</a>
     </nav>
   )
 }

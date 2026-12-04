@@ -25,11 +25,18 @@
 }
 .links a:hover { color: var(--paper); }
 .links a[aria-current='true'] { color: var(--ink); background: var(--paper); }
-.links a:focus-visible, .home:focus-visible { outline: 2px solid var(--pop); outline-offset: 2px; }
+.pdf {
+  margin-left: 4px; padding: 10px 14px; border-radius: 999px;
+  background: var(--pop); color: var(--on-pop);
+  font: 700 14px/1 var(--sans); white-space: nowrap; text-decoration: none;
+}
+.pdf:hover { filter: brightness(1.08); }
+.pdf:focus-visible, .links a:focus-visible, .home:focus-visible { outline: 2px solid var(--pop); outline-offset: 2px; }
 @media (max-width: 560px) {
   .nav { padding: 4px; top: 10px; }
   .home { display: none; }
   .links a { padding: 9px 12px; font-size: 13px; }
+  .pdf { padding: 9px 12px; font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) { .nav { transition: none; } }
 :global(html) { scroll-behavior: smooth; }

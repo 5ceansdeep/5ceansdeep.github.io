@@ -63,8 +63,9 @@ const SHAPES: Shape[] = [
 ]
 const SPAWN_MS = 2200 // 새 그림 떨어뜨리는 간격
 const GRAVITY = 900 // px/s²
-const MAX_GRAINS = 3500 // 바닥에 남는 글자 알갱이 최대 수 (넘으면 오래된 것부터 지움)
-const GRAIN_LIFE = 40 // 초, 바닥에 쌓인 알갱이가 사라지기까지 (바닥이 페이지 맨 끝이라 내려가 볼 때까지 남아 있게)
+const MAX_GRAINS = 1200 // 바닥에 남는 글자 알갱이 최대 수 (넘으면 오래된 것부터 지움)
+const GRAIN_LIFE = 12 // 초, 바닥에 쌓인 알갱이가 사라지기까지 (바닥이 페이지 맨 끝이라 내려가 볼 때까지 남아 있게)
+const MAX_PILE = 36 // px, 바닥 더미 최대 높이. 이보다 높이 쌓이면 옆 칸으로 흘러내리거나 사라짐 (글자까지 기둥처럼 올라오지 않게)
 const MAX_SPEED = 260 // px/s, 그림 낙하 최고 속도. 페이지가 길어서 끝없이 빨라지지 않게
 // 글자 뒤 반투명 블록은 쓰지 않음 (그림이 본문 뒤로 그대로 지나감)
 const MAX_PIECES = 14 // 동시에 떨어지는 그림 수 (화면 밖에서 떨어지는 중인 것 포함)
@@ -182,9 +183,13 @@ export default function Ascii() {
           q.vx *= 0.98
           if (q.x < 0 || q.x > w) q.vx *= -0.5
           const k = col(q.x)
-          if (q.y + C >= floor[k]) { // 닿음 → 그 칸 위에 얹고 칸 높이를 올림
-            q.y = floor[k] - C * 0.7
-            floor[k] -= C * 0.35
+          if (q.y + C >= floor[k]) { // 닿음 → 더 낮은 옆 칸이 있으면 그쪽으로 흘러내림 (모래처럼 퍼지게)
+            let t = k
+            for (const d of [-1, 1, -2, 2]) { const n = k + d; if (n >= 0 && n < floor.length && floor[n] > floor[t] + C * 0.5) t = n }
+            if (floor[t] <= bottomY - MAX_PILE) { grains.splice(i, 1); continue } // 이미 꽉 찬 자리면 그냥 사라짐
+            q.x = t * C
+            q.y = floor[t] - C * 0.7
+            floor[t] -= C * 0.35
             q.rest = 1
           }
         } else {

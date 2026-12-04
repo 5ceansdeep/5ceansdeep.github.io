@@ -41,6 +41,8 @@ export default function Landing() {
 
       <p className={`${s.label} ${s.tl}`}>Built By</p>
       <p className={`${s.label} ${s.tr}`}>“5ceansdeep”</p>
+      {/* 첫 화면에서 바로 받을 수 있게 (상단 메뉴는 내려가야 나타나서) */}
+      <a className={s.pdf} href="/resume.pdf" download="오수현_이력서.pdf">이력서 PDF ↓</a>
       <p className={`${s.label} ${s.hint}`}>drag me ↙</p>
       <p className={`${s.label} ${s.br}`}>2026 Frontend Works</p>
     </section>

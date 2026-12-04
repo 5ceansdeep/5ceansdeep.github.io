@@ -44,7 +44,15 @@
   pointer-events: none;
 }
 .tl { top: 28px; left: 32px; }
-.tr { top: 28px; right: 32px; }
+.tr { top: 72px; right: 32px; }
+.pdf {
+  position: absolute; z-index: 7; top: 20px; right: 32px;
+  padding: 10px 16px; border-radius: 999px;
+  background: var(--pop); color: var(--on-pop);
+  font: 700 14px/1 var(--sans); text-decoration: none; white-space: nowrap;
+}
+.pdf:hover { filter: brightness(1.08); }
+.pdf:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .br { bottom: 76px; right: 32px; /* 아래는 Color 버튼 자리 */ }
 .hint { top: 60%; left: calc(50% + 150px); padding: 5px 8px; background: var(--pop); color: var(--on-pop); }
 
