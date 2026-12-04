@@ -54,7 +54,7 @@
 [data-palette='ocean'] .display { text-shadow: 0 0 18px rgba(120, 255, 230, 0.35); }
 /* 첫 화면 사원증(3D 캔버스)이 물속처럼 일렁임 */
 /* ponytail: SVG 변위 필터라 화면 전체 크기에서 무거울 수 있음. 버벅이면 scale을 줄이거나 animate를 빼기 */
-[data-palette='ocean'] main > section:first-child canvas { filter: url(#water); }
+[data-palette='ocean'] main > section:first-of-type canvas { filter: url(#water); }
 
 /* ── 아스키(비트맵): 옅은 하늘 바탕 + 울트라마린 한 색 + 전부 고정폭 글꼴. 떨어지며 부서지는 아스키 그림은 src/sections/Ascii.tsx ── */
 [data-palette='ascii'] { --paper: #eef2fc; --accent: #1c1ca8; --pop: #1c1ca8; --on-pop: #eef2fc; --strap: #1c1ca8; --card: #f8faff; --card-ink: #1c1ca8; }
@@ -65,7 +65,7 @@ html[data-palette='ascii'] { --display: var(--type); --sans: var(--type); --seri
 [data-palette='ascii'] .eyebrow::before { content: '> '; }
 [data-palette='ascii'] .display { letter-spacing: -0.02em; }
 /* 첫 화면 큰 이름은 모든 테마에서 Instrument Serif 유지 */
-[data-palette='ascii'] main > section:first-child :is(h1, p[aria-hidden]) { font-family: 'Instrument Serif', serif; }
+[data-palette='ascii'] main > section:first-of-type :is(h1, p[aria-hidden]) { font-family: 'Instrument Serif', serif; }
 
 :root {
   /* 영문 폰트 뒤에 항상 Pretendard: 한글이 폰트마다 다른 시스템 글꼴(바탕·굴림·맑은 고딕)로 섞이지 않게 */
