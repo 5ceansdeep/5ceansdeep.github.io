@@ -89,6 +89,7 @@ function Entry({ p, i, dir }: { p: Project; i: number; dir: 1 | -1 }) {
   return (
     <li className={`${s.entry} ${dir > 0 ? s.fromRight : s.fromLeft}`}>
       {/* 한 단: 이름 · 기간 · 역할 · 링크를 한 줄로 */}
+      <div className={s.side}>
       <header className={s.top}>
         <div className={s.titleBox}>
           {/* 실제 로고가 있으면 이름 자리에 로고 (CABINET 간판). 없으면 이름 글자 */}
@@ -106,8 +107,6 @@ function Entry({ p, i, dir }: { p: Project; i: number; dir: 1 | -1 }) {
         </div>
       </header>
 
-      <div className={s.detail}>
-        {/* 오른쪽: 큰 한 줄 소개 + 라벨 붙은 블록 2열 (왼쪽 STACK·수치, 오른쪽 구현 목록) */}
         <p className={s.headline}>{p.summary}</p>
         {/* 큰 숫자는 두 개만, 한 줄 소개 바로 아래 */}
         {p.stats && (
@@ -124,10 +123,14 @@ function Entry({ p, i, dir }: { p: Project; i: number; dir: 1 | -1 }) {
             ))}
           </div>
         )}
-        <div role={tabs.length > 1 ? 'tabpanel' : undefined} id={`${key}-${tab}-panel`} aria-labelledby={tabs.length > 1 ? `${key}-${tab}` : undefined} className={s.panel} key={tab}>
+        {/* 개요 글(구현 목록, 기술 태그, 피드백)은 왼쪽 단 안에서 스크롤 */}
+        {tab === 'overview' && <div className={s.sideScroll}><Overview p={p} /></div>}
+      </div>
+
+        <div role={tabs.length > 1 ? 'tabpanel' : undefined} id={`${key}-${tab}-panel`} aria-labelledby={tabs.length > 1 ? `${key}-${tab}` : undefined} className={`${s.panel} ${s.view}`} key={tab}>
         {tab === 'overview' && <>
         <Shots p={p} />
-        <Overview p={p} />
+        <Clips p={p} />
         </>}
 
         {tab === 'screens' && p.gallery && (
@@ -165,7 +168,6 @@ function Entry({ p, i, dir }: { p: Project; i: number; dir: 1 | -1 }) {
           </div>
         )}
         </div>
-      </div>
       {open && <CasePanel c={open} project={p.name} onClose={() => setOpen(null)} />}
     </li>
   )
@@ -209,16 +211,6 @@ function Overview({ p }: { p: Project }) {
   const rest = p.stack.filter((t) => !used.has(t))
   return (
     <>
-      {p.clips && (
-        <div className={s.clips}>
-          {p.clips.map((c) => (
-            <figure key={c.src}>
-              <video src={c.src} aria-label={`${p.name} ${c.label}`} autoPlay muted loop playsInline preload="none" />
-              <figcaption>{c.label}</figcaption>
-            </figure>
-          ))}
-        </div>
-      )}
       <ul className={`${s.highlights} ${pick ? s.picking : ''}`}>
         {p.highlights.map((h) => <li key={h.text} className={pick && h.uses.includes(pick) ? s.on : undefined}><span>{h.text}</span></li>)}
       </ul>
@@ -240,5 +232,20 @@ function Overview({ p }: { p: Project }) {
         </div>
       )}
     </>
+  )
+}
+
+// 작은 실행 영상들 (오른쪽 단, 큰 화면 아래)
+function Clips({ p }: { p: Project }) {
+  if (!p.clips) return null
+  return (
+        <div className={s.clips}>
+          {p.clips.map((c) => (
+            <figure key={c.src}>
+              <video src={c.src} aria-label={`${p.name} ${c.label}`} autoPlay muted loop playsInline preload="none" />
+              <figcaption>{c.label}</figcaption>
+            </figure>
+          ))}
+        </div>
   )
 }

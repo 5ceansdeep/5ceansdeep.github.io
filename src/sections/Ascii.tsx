@@ -66,9 +66,7 @@ const GRAVITY = 900 // px/s²
 const MAX_GRAINS = 3500 // 바닥에 남는 글자 알갱이 최대 수 (넘으면 오래된 것부터 지움)
 const GRAIN_LIFE = 40 // 초, 바닥에 쌓인 알갱이가 사라지기까지 (바닥이 페이지 맨 끝이라 내려가 볼 때까지 남아 있게)
 const MAX_SPEED = 260 // px/s, 그림 낙하 최고 속도. 페이지가 길어서 끝없이 빨라지지 않게
-// 글자·카드·사진 자리는 그림을 지워서, 그림이 본문 '뒤로' 지나가는 것처럼 (글자 위에 안 겹치게)
-const KEEP_CLEAR = 'main > section :is(h1, h2, h3, h4, p, li, dt, dd, a, button, summary, img, .card)'
-const CLEAR_PAD = 6 // px, 지우는 칸 여유
+// 글자 뒤 반투명 블록은 쓰지 않음 (그림이 본문 뒤로 그대로 지나감)
 const MAX_PIECES = 14 // 동시에 떨어지는 그림 수 (화면 밖에서 떨어지는 중인 것 포함)
 
 // 도형 → 칸별 단계(2차원 배열). 칸이 정사각형이라 줄 수 = 칸 수 × 비율
@@ -131,16 +129,6 @@ export default function Ascii() {
     resetFloor()
     addEventListener('resize', resetFloor)
 
-    // 비워 둘 자리(페이지 좌표). 레이아웃이 바뀌니 1초마다 다시 잼
-    let clear: { x: number; y: number; w: number; h: number }[] = []
-    const measure = () => {
-      clear = [...document.querySelectorAll(KEEP_CLEAR)].map((el) => {
-        const r = el.getBoundingClientRect()
-        return { x: r.left - CLEAR_PAD, y: r.top + scrollY - CLEAR_PAD, w: r.width + CLEAR_PAD * 2, h: r.height + CLEAR_PAD * 2 }
-      }).filter((r) => r.w > CLEAR_PAD * 2 && r.h > CLEAR_PAD * 2)
-    }
-    measure()
-    const remeasure = setInterval(measure, 1000)
 
     const spawn = () => {
       const art = ARTS[Math.floor(Math.random() * ARTS.length)]
@@ -209,19 +197,9 @@ export default function Ascii() {
         drawCell(g, q.lv, Math.round(q.x), Math.round(sy))
       }
       g.globalAlpha = 1
-      // 본문 자리 지우기 (화면에 보이는 것만)
-      // 글자 자리는 잘라내지 않고 옅게만 (그림 모양은 그대로 보이게)
-      g.globalCompositeOperation = 'destination-out'
-      g.globalAlpha = 0.8
-      for (const r of clear) {
-        const sy = r.y - scrollY
-        if (sy < h && sy + r.h > 0) g.fillRect(r.x, sy, r.w, r.h)
-      }
-      g.globalCompositeOperation = 'source-over'
-      g.globalAlpha = 1
     }
     raf = requestAnimationFrame(frame)
-    return () => { clearInterval(remeasure); cancelAnimationFrame(raf); removeEventListener('resize', size); removeEventListener('resize', resetFloor) }
+    return () => { cancelAnimationFrame(raf); removeEventListener('resize', size); removeEventListener('resize', resetFloor) }
   }, [on])
 
   if (!on) return null

@@ -373,3 +373,41 @@ button.case:hover .open { color: var(--accent); }
 .said { color: var(--muted); }
 .fixed { color: var(--ink); }
 @media (max-width: 700px) { .feedback li { grid-template-columns: 1fr; } }
+
+/* ── 프로젝트 한 장이 한 화면에 들어오게 ──
+   좁은 화면: 위에서 아래로 (머리 → 큰 화면 → 개요 글)
+   넓은 화면: 왼쪽 단(머리, 소개, 숫자, 탭, 개요 글) + 오른쪽 단(화면, 영상, 다른 탭 내용). 각 단은 안에서 스크롤 */
+.entry { display: flex; flex-direction: column; }
+.side { display: contents; }
+.view { order: 1; }
+.sideScroll { order: 2; }
+.stage { scroll-margin-top: 84px; }
+
+@media (min-width: 1100px) and (min-height: 620px) {
+  .stage { grid-template-columns: minmax(64px, 1fr) minmax(0, 1320px) minmax(64px, 1fr); }
+  .header { max-width: 1320px; }
+  .entry {
+    max-width: none;
+    display: grid;
+    grid-template-columns: minmax(360px, 5fr) minmax(0, 7fr);
+    gap: 48px;
+    height: calc(100svh - 112px);
+  }
+  .side { display: flex; flex-direction: column; min-height: 0; }
+  .top { margin-bottom: 14px; }
+  .logo { height: 48px; }
+  .headline { font-size: clamp(22px, 1.9vw, 28px); margin-bottom: 16px; }
+  .stats { margin: 0 0 16px; }
+  .stats dd { font-size: clamp(28px, 2.4vw, 36px); }
+  .tabs { margin-bottom: 4px; }
+  .sideScroll { flex: 1; min-height: 0; overflow-y: auto; padding: 0 10px 12px 0; scrollbar-width: thin; }
+  .sideScroll .highlights { margin-top: 0; }
+  .view { min-height: 0; overflow-y: auto; display: flex; flex-direction: column; justify-content: center; gap: 14px; scrollbar-width: thin; }
+  .view > .shot, .view > .shots { flex: none; }
+  .view .shot { max-height: calc(100svh - 340px); width: auto; max-width: 100%; margin: 0 auto; object-fit: contain; }
+  .view .shots { justify-content: center; }
+  .view .clips { margin: 0; }
+  .view .clips video { max-height: 150px; object-fit: cover; }
+  .view .cases, .view .gallery { align-self: stretch; }
+  .view:has(.cases), .view:has(.why), .view:has(.gallery) { justify-content: flex-start; }
+}
