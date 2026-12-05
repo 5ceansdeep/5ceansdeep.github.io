@@ -411,3 +411,10 @@ button.case:hover .open { color: var(--accent); }
   .view .cases, .view .gallery { align-self: stretch; }
   .view:has(.cases), .view:has(.why), .view:has(.gallery) { justify-content: flex-start; }
 }
+
+/* 프로젝트는 위아래로 쌓고 스크롤로 넘김. 사이에 여백과 가는 선 */
+.list > .stage + .stage { margin-top: 14vh; padding-top: 14vh; border-top: 1px solid var(--line); }
+/* 지금 장 표시 (화살표로 넘김) */
+.pager { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 16px; padding-bottom: 10px; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--muted); }
+.pager span[aria-current] { color: var(--ink); font-weight: 700; box-shadow: 0 2px 0 var(--pop); }
+.stage:focus { outline: none; }

@@ -7,21 +7,8 @@ import { SidePanel } from './SidePanel.tsx'
 const no = (i: number) => String(i + 1).padStart(2, '0')
 
 export default function Projects() {
-  const list = useRef<HTMLDivElement>(null)
+  const list = useRef<HTMLOListElement>(null)
   const [seen, setSeen] = useState(false)
-  // 한 번에 프로젝트 하나. 양옆 화살표로 넘김 (끝에서 처음으로 돌아감)
-  const [cur, setCur] = useState(0)
-  const [dir, setDir] = useState<1 | -1>(1)
-  const n = projects.length
-  const show = (k: number, d: 1 | -1) => {
-    setDir(d)
-    setCur(k)
-    // 프로젝트 머리가 화면 위로 지나가 있으면 머리로 올려 줌
-    const top = list.current!.getBoundingClientRect().top
-    if (top < 0) list.current!.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
-  }
-  const go = (d: 1 | -1) => show((cur + d + n) % n, d)
-  const prev = projects[(cur - 1 + n) % n], next = projects[(cur + 1) % n]
 
   // 목록 윗부분이 화면에 들어오면 카드가 올라옴 (한 번만)
   useEffect(() => {
@@ -35,59 +22,65 @@ export default function Projects() {
     return () => io.disconnect()
   }, [])
 
+  // 프로젝트는 위아래로 쌓여 있어 스크롤로 넘김. 프로젝트 안의 개요, 트러블슈팅은 양옆 화살표로 넘김
   return (
     <section id="projects" className={`paper ${s.projects}`} aria-labelledby="projects-title">
       <header className={s.header}>
         <p className="eyebrow">01 — Projects</p>
         <h2 id="projects-title" className="display">Selected Work.</h2>
       </header>
-      <div ref={list} className={`${s.stage} ${seen ? s.seen : ''}`} aria-roledescription="carousel" aria-label="프로젝트">
-        <div className={s.arrowCol}>
-          <button type="button" className={s.arrow} onClick={() => go(-1)} aria-label={`이전 프로젝트: ${prev.name}`}>
-            <svg viewBox="0 0 40 120" aria-hidden><path d="M34 4 L 6 62 L 34 116" /></svg>
-          </button>
-        </div>
-        <div className={s.slide}>
-          <p className={s.counter} aria-live="polite">
-            <button type="button" className={s.miniArrow} onClick={() => go(-1)} aria-label={`이전 프로젝트: ${prev.name}`}>←</button>
-            <span>{no(cur)} / {no(n - 1)}</span>
-            <button type="button" className={s.miniArrow} onClick={() => go(1)} aria-label={`다음 프로젝트: ${next.name}`}>→</button>
-          </p>
-          <ol className={s.list}>
-            <Entry key={projects[cur].name} p={projects[cur]} i={cur} dir={dir} />
-          </ol>
-        </div>
-        <div className={s.arrowCol}>
-          <button type="button" className={s.arrow} onClick={() => go(1)} aria-label={`다음 프로젝트: ${next.name}`}>
-            <svg viewBox="0 0 40 120" aria-hidden><path d="M6 4 L 36 62 L 6 116" /></svg>
-          </button>
-        </div>
-      </div>
+      <ol ref={list} className={`${s.list} ${seen ? s.seen : ''}`}>
+        {projects.map((p, i) => <Entry key={p.name} p={p} i={i} />)}
+      </ol>
     </section>
   )
 }
 
-function Entry({ p, i, dir }: { p: Project; i: number; dir: 1 | -1 }) {
-  // 탭: 개요는 늘, 트러블슈팅·도구 선택은 있을 때만. 탭이 하나면 탭 줄을 안 그림
+function Entry({ p, i }: { p: Project; i: number }) {
+  // 장: 개요는 늘, 화면, 트러블슈팅, 설계·기술 선택은 있을 때만. 양옆 화살표로 한 장씩 (끝에서 처음으로)
   const tabs = [
     { id: 'overview', label: '개요' },
     ...(p.gallery ? [{ id: 'screens', label: '화면' }] : []),
     ...(p.cases.length ? [{ id: 'cases', label: `트러블슈팅 ${p.cases.length}` }] : []),
     ...(p.why ? [{ id: 'why', label: '설계·기술 선택' }] : []),
   ]
-  const [tab, setTab] = useState('overview')
+  const [k, setK] = useState(0)
+  const [dir, setDir] = useState<1 | -1>(1)
   const [open, setOpen] = useState<Case | null>(null)
-  const tabRefs = useRef<(HTMLButtonElement | null)[]>([])
-  const key = `p${i}`
-  const onTabKey = (e: KeyboardEvent, k: number) => {
-    const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0
-    if (!d) return
-    const n = (k + d + tabs.length) % tabs.length
-    setTab(tabs[n].id); tabRefs.current[n]?.focus()
+  const box = useRef<HTMLLIElement>(null)
+  const tab = tabs[k].id
+  const m = tabs.length
+  const go = (d: 1 | -1) => {
+    setDir(d)
+    setK((k + d + m) % m)
+    // 프로젝트 머리가 화면 위로 지나가 있으면 머리로 올려 줌
+    if (box.current!.getBoundingClientRect().top < 0) box.current!.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+  }
+  const prevL = tabs[(k - 1 + m) % m].label, nextL = tabs[(k + 1) % m].label
+  const onKey = (e: KeyboardEvent) => {
+    if (e.target !== e.currentTarget) return
+    if (e.key === 'ArrowRight') go(1)
+    if (e.key === 'ArrowLeft') go(-1)
   }
 
   return (
-    <li className={`${s.entry} ${dir > 0 ? s.fromRight : s.fromLeft}`}>
+    <li ref={box} className={s.stage} aria-roledescription="carousel" aria-label={p.name} tabIndex={-1} onKeyDown={onKey}>
+      <div className={s.arrowCol}>
+        {m > 1 && (
+          <button type="button" className={s.arrow} onClick={() => go(-1)} aria-label={`이전: ${prevL}`}>
+            <svg viewBox="0 0 40 120" aria-hidden><path d="M34 4 L 6 62 L 34 116" /></svg>
+          </button>
+        )}
+      </div>
+      <div className={s.slide}>
+      {m > 1 && (
+        <p className={s.counter}>
+          <button type="button" className={s.miniArrow} onClick={() => go(-1)} aria-label={`이전: ${prevL}`}>←</button>
+          <span>{tabs[k].label}</span>
+          <button type="button" className={s.miniArrow} onClick={() => go(1)} aria-label={`다음: ${nextL}`}>→</button>
+        </p>
+      )}
+      <div className={s.entry}>
       {/* 한 단: 이름 · 기간 · 역할 · 링크를 한 줄로 */}
       <div className={s.side}>
       <header className={s.top}>
@@ -114,20 +107,17 @@ function Entry({ p, i, dir }: { p: Project; i: number; dir: 1 | -1 }) {
             {p.stats.slice(0, 2).map((st) => <div key={st.label}><dt>{st.label}</dt><dd>{st.value}</dd></div>)}
           </dl>
         )}
-        {tabs.length > 1 && (
-          <div className={s.tabs} role="tablist" aria-label={`${p.name} 내용`}>
-            {tabs.map((t, k) => (
-              <button key={t.id} ref={(el) => { tabRefs.current[k] = el }} role="tab" id={`${key}-${t.id}`} aria-controls={`${key}-${t.id}-panel`}
-                aria-selected={tab === t.id} tabIndex={tab === t.id ? 0 : -1} className={s.tab}
-                onClick={() => setTab(t.id)} onKeyDown={(e) => onTabKey(e, k)}>{t.label}</button>
-            ))}
-          </div>
+        {/* 지금 장 표시 (누르는 탭이 아님, 넘기기는 양옆 화살표) */}
+        {m > 1 && (
+          <p className={s.pager} aria-live="polite">
+            {tabs.map((t2, j) => <span key={t2.id} aria-current={j === k ? 'step' : undefined}>{t2.label}</span>)}
+          </p>
         )}
         {/* 개요 글(구현 목록, 기술 태그, 피드백)은 왼쪽 단 안에서 스크롤 */}
         {tab === 'overview' && <div className={s.sideScroll}><Overview p={p} /></div>}
       </div>
 
-        <div role={tabs.length > 1 ? 'tabpanel' : undefined} id={`${key}-${tab}-panel`} aria-labelledby={tabs.length > 1 ? `${key}-${tab}` : undefined} className={`${s.panel} ${s.view}`} key={tab}>
+        <div className={`${s.panel} ${s.view} ${dir > 0 ? s.fromRight : s.fromLeft}`} key={tab}>
         {tab === 'overview' && <>
         <Shots p={p} />
         <Clips p={p} />
@@ -168,6 +158,15 @@ function Entry({ p, i, dir }: { p: Project; i: number; dir: 1 | -1 }) {
           </div>
         )}
         </div>
+      </div>
+      </div>
+      <div className={s.arrowCol}>
+        {m > 1 && (
+          <button type="button" className={s.arrow} onClick={() => go(1)} aria-label={`다음: ${nextL}`}>
+            <svg viewBox="0 0 40 120" aria-hidden><path d="M6 4 L 36 62 L 6 116" /></svg>
+          </button>
+        )}
+      </div>
       {open && <CasePanel c={open} project={p.name} onClose={() => setOpen(null)} />}
     </li>
   )
