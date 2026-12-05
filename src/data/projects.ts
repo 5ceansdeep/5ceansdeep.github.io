@@ -119,39 +119,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    name: '띠링인캠퍼스',
-    summary: '흩어진 교내 공지를 한곳에서 보는 학내 공지 통합 플랫폼',
-    period: '2025.03 — 2026.01',
-    role: 'Frontend · 기획 · 창업동아리 멋진으른',
-    part: '기획, 프론트엔드 (React Native 앱)',
-    stack: ['React Native', 'React'],
-    screenshot: '/ttiring-list.webp', // 장학금 공지 목록 (폰 화면)
-    screenshot2: '/ttiring-detail.webp', // 공지 상세 (폰 화면)
-    highlights: [
-      { text: '학교 안 여러 부서 페이지에 따로 올라오던 공지를 하나의 플랫폼에 모으는 것이 목표', uses: [] },
-      { text: '사용자 설문과 페르소나로 MVP 기능 우선순위 결정, 일간·월간 활성 사용자(DAU·MAU)와 재방문율(리텐션) 지표 설계', uses: [] },
-      { text: '이 프로젝트로 인천대학교 창업지원단 제9기 INU Startup Frontier에 선정되어 싱가포르 연수 (SWITCH 박람회 참관)', uses: [] },
-    ],
-    cases: [],
-  },
-  {
-    name: 'PMIS 신규 모듈',
-    summary: '건설사업관리시스템(PMIS)에 신규 모듈 추가',
-    period: '2026.08 — 현재',
-    role: 'SI 현장실습 · 일학습병행',
-    part: '요구사항 분석, AI 도구를 활용한 구현, Playwright 화면 테스트 검증, QA 서버 반영',
-    stack: ['Spring Boot', 'MyBatis', 'JSP', 'jQuery', 'DHTMLX', 'Playwright', 'Gitblit'],
-    note: '회사 소유 프로젝트라 화면·코드는 공개하지 않음',
-    // 회사명·고객사·내부 수치(작업 건수, 결함 수)는 빼고 기술적 이력만
-    highlights: [
-      { text: '운영 중인 레거시 시스템에 신규 모듈을 추가하고 50여 개 화면으로 확장 적용', uses: ['Spring Boot', 'MyBatis', 'JSP', 'jQuery', 'DHTMLX'] },
-      { text: '요구사항을 규칙으로 정리해 AI 코딩 도구로 구현, 스킬·룰·훅으로 컨텍스트 관리', uses: [] },
-      { text: '화면 흐름은 Playwright로 자동 검증하고 사용자 흐름은 직접 검토', uses: ['Playwright'] },
-    ],
-    cases: [],
-  },
-  {
-    name: '회의실 예약 사이트',
+    name: '회의실 예약 서비스',
     summary: '로그인 없이 외부인이 신청하고 관리자가 승인하는 공개 예약 서비스',
     period: '2026.11 — 진행 중',
     role: '기획 · UX 설계 · Frontend',
@@ -242,5 +210,21 @@ export const projects: Project[] = [
         result: '곡선이 매끄럽게 보임',
       },
     ],
+  },
+  {
+    name: 'PMIS 신규 모듈 개발',
+    summary: '건설사업관리시스템(PMIS)에 신규 모듈 추가',
+    period: '2026.08 — 현재',
+    role: 'SI 현장실습 · 일학습병행',
+    part: '요구사항 분석, AI 도구를 활용한 구현, Playwright 화면 테스트 검증, QA 서버 반영',
+    stack: ['Spring Boot', 'MyBatis', 'JSP', 'jQuery', 'DHTMLX', 'Playwright', 'Gitblit'],
+    note: '회사 소유 프로젝트라 화면·코드는 공개하지 않음',
+    // 회사명·고객사·내부 수치(작업 건수, 결함 수)는 빼고 기술적 이력만
+    highlights: [
+      { text: '운영 중인 레거시 시스템에 신규 모듈을 추가하고 50여 개 화면으로 확장 적용', uses: ['Spring Boot', 'MyBatis', 'JSP', 'jQuery', 'DHTMLX'] },
+      { text: '요구사항을 규칙으로 정리해 AI 코딩 도구로 구현, 스킬·룰·훅으로 컨텍스트 관리', uses: [] },
+      { text: '화면 흐름은 Playwright로 자동 검증하고 사용자 흐름은 직접 검토', uses: ['Playwright'] },
+    ],
+    cases: [],
   },
 ]
