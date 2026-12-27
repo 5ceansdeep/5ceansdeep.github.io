@@ -10,9 +10,15 @@ export type Event = {
 export const timeline: Event[] = [
   {
     date: '2026.08 — 현재',
-    title: 'SI Developer · 일학습병행(OJT)',
-    org: 'IT 서비스 기업 현장실습',
-    desc: 'SI 기업에서 일학습병행 인턴 6개월 과정. 건설사업관리시스템(PMIS) 구축 프로젝트 참여',
+    title: 'Web Developer · 일학습병행(OJT)',
+    org: 'IT 기업 현장실습',
+    desc: '일학습병행 인턴 6개월 과정. 운영 중인 건설사업관리시스템(PMIS)에 신규 기능 추가',
+  },
+  {
+    date: '2026.12.18',
+    title: '정보처리기사',
+    org: '자격증 취득',
+    desc: '국가기술자격',
   },
   {
     date: '2023.03 — 2027.02',

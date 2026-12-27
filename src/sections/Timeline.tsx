@@ -10,7 +10,7 @@ export default function Timeline() {
         <p className="eyebrow">03 — Contact</p>
         <h2 id="contact-title" className="title2">Contact</h2>
 
-        <ol className={s.list} aria-label="경력과 학력">
+        <ol className={s.list} aria-label="경력, 자격증, 학력">
           {timeline.map((e) => (
             <li key={e.date + e.title} className={s.item}>
               <time className={s.date}>{e.date}</time>
